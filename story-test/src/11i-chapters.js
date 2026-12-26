@@ -22,8 +22,8 @@ const chGoal=t=>{$('chGoal').textContent=t||''};
 const chOuch=()=>{flinch.v+=3.6;hunt.shake=.03;sBite();const e=$('ouch');e.classList.remove('go');void e.offsetWidth;e.classList.add('go')};
 // put every bit of chapter screen furniture away
 // a story scene: W, Space or the Skip button runs it at speed
-function chCut(on){chap.cut=on;ff=1;$('skip').hidden=!on}
-function chClear(){chCut(false);hp();slipM.visible=canM.visible=false;chap.tvOff=false;for(const i of['chPad','chMeters','chKeys','chWay','ripL','ripR'])$(i).hidden=true;swarmOff();$('chL').firstChild.data='Slap left';$('chR').firstChild.data='Slap right';$('chW').firstChild.data='Walk';chap.hold=false;chap.sx=0;chap.d=null;chGoal('');document.body.classList.remove('ch2','ch3');chap.lock=false;chap.go=chap.goHit=false;torch.intensity=0;phoneM.visible=false;phoneH.material.opacity=0;camera.near=.05;camera.updateProjectionMatrix();mos.visible=true;belly.visible=false;ring.material.opacity=0}
+function chCut(on){chap.cut=on;chap.cutT=T;ff=1;$('skip').hidden=!on}
+function chClear(){chCut(false);chap.keep=false;roamOff();hp();slipM.visible=canM.visible=false;chap.tvOff=false;for(const i of['chPad','chMeters','chKeys','chWay','ripL','ripR'])$(i).hidden=true;swarmOff();$('chL').firstChild.data='Slap left';$('chR').firstChild.data='Slap right';$('chW').firstChild.data='Walk';chap.hold=false;chap.sx=0;chap.d=null;chGoal('');document.body.classList.remove('ch2','ch3');chap.lock=false;chap.go=chap.goHit=false;torch.intensity=0;phoneM.visible=false;phoneH.material.opacity=0;camera.near=.05;camera.updateProjectionMatrix();mos.visible=true;belly.visible=false;ring.material.opacity=0}
 // the black card between chapters. Resolves when it is over; a tap or a key skips the wait
 async function chCard(n){const c=CHAPS[n];$('cardN').textContent='Chapter '+n;$('cardT').textContent=c.t;$('cardA').textContent=c.at;$('cardS').textContent=c.s;$('fade').style.transitionDuration='0s';$('fade').style.opacity=1;$('chCard').hidden=false;tone(196,.9,.10,'sine');tone(294,1.2,.08,'sine',.25);
   await new Promise(r=>{chCard.r=r;wait(2.4).then(r)});$('chCard').hidden=true}
@@ -33,14 +33,12 @@ function startChap(n){audio();duelOff();chap.on=true;chap.n=n;night=CH;if(n>chap
 function chMenu(){chap.on=false;chap.n=0;night=save.open;reset();chClear();lightStage(0);$('chHud').hidden=true;$('chCard').hidden=true;$('chEnd').hidden=true;document.body.classList.remove('story');$('top').hidden=true;$('title').hidden=false;chRow()}
 function chRow(){$('chRow').replaceChildren(...[1,2,3].map(n=>{const b=document.createElement('button'),shut=n>chap.open;b.disabled=shut;const x=document.createElement('b'),y=document.createElement('span');x.textContent='Chapter '+n;y.textContent=shut?'Locked':CHAPS[n].t;b.append(x,y);b.onclick=()=>{chap.lost=0;startChap(n)};return b}));$('chRow').hidden=chap.open<2}
 
-/* ---- chapter 1: one last race, and one mosquito ---- */
-async function chapOne(){await chCard(1);chCut(true);shot([.16,1.62,-1.33],[-.16,1.04,1.9],50);shot([.05,1.50,-1.25],[-.17,1.06,1.9],44,5);await fade(0,.6);say('One last race. Then straight to bed.');await wait(1.7);mo.mode='ear';say('Zzzzzzz');await wait(.9);say('');mo.mode='away';
-  await tvAct();chCut(false);chGoal('Finish the race');chKeys('<b>A</b><b>D</b>steer<b>W</b>swat')}
+/* ---- chapter 1 is in 11j. Its last scene, on the sofa, uses these two ---- */
 function chKeys(h){$('chKeys').hidden=touch;$('chKeys').innerHTML=h}
 // the teaching, called by tvStep whenever the mosquito changes what it is doing
 function chTv(a){if(a.told===a.st+a.hits)return;a.told=a.st+a.hits;
   if(a.st==='drift'&&!a.hits)hint('It is buzzing, so it is flying. Wait.',1700);
-  else if(a.st==='block'&&!a.hits)hint('Silence. It landed! '+(touch?'Tap it!':'Press W!'),1700)}
+  else if(a.st==='block'&&!a.hits)hint('Silence. It landed! '+(touch?'Tap it!':'Press Space!'),1700)}
 async function chOneEnd(a){a.st='fall';a.done=true;race.cars.length=0;to(face,'frown',0,.3);sWin();$('acts').hidden=$('chKeys').hidden=true;$('tap').hidden=true;chGoal('');hint('Got it.',900);await wait(.9);chCut(true);await fade(1,.25);endAct();seat();paused=1;lamp.on=0;settle();mo.mode='act';mo.loud=0;mo.c=V(-3,2.4,3);mo.p.copy(mo.c);
   look.t.set(-.1,1.0,1.7);face.smile=.8;shot([.34,1.18,1.30],[-.30,1.02,.05],32);shot([.22,1.15,1.12],[-.30,1.05,.05],29,5);await fade(0,.25);say('Silence. Finally. Seven hours of sleep.');await wait(1.7);say('');
   // and then all the others
@@ -207,6 +205,6 @@ $('chEndA').onclick=()=>{chap.lost=0;startChap(1)};$('chEndM').onclick=chMenu;
 /* ---- controls. Three keys or three buttons in the dark, one in the air ---- */
 for(const[i,d]of[['chL',()=>darkHit('left')],['chR',()=>darkHit('right')],['chW',()=>chap.go=true]]){const e=$(i),up=()=>{if(i==='chW')chap.go=false};e.addEventListener('pointerdown',q=>{q.preventDefault();try{e.setPointerCapture(q.pointerId)}catch(x){}d()});e.addEventListener('pointerup',up);e.addEventListener('pointercancel',up);e.addEventListener('contextmenu',q=>q.preventDefault())}
 addEventListener('blur',()=>{chap.go=chap.hold=false});
-addEventListener('keydown',e=>{if(!chap.on)return;if(chap.cut&&$('chCard').hidden&&!e.repeat&&/KeyW|ArrowUp|Space/.test(e.code)){e.preventDefault();ff=7;return}if(!$('chCard').hidden){if(/Space|Enter|KeyW/.test(e.code)&&!e.repeat)chCard.r&&chCard.r();return}if(/^Arrow|Space/.test(e.code)&&$('chEnd').hidden)e.preventDefault();if(e.repeat||chap.n!==2)return;if(e.code==='ArrowLeft'||e.code==='KeyA')darkHit('left');if(e.code==='ArrowRight'||e.code==='KeyD')darkHit('right')});
+addEventListener('keydown',e=>{if(!chap.on)return;if(chap.cut&&$('chCard').hidden&&!e.repeat&&/KeyW|ArrowUp|Space/.test(e.code)){e.preventDefault();if(!chap.keep&&T-chap.cutT>1.2)ff=7;return}if(!$('chCard').hidden){if(/Space|Enter|KeyW/.test(e.code)&&!e.repeat)chCard.r&&chCard.r();return}if(/^Arrow|Space/.test(e.code)&&$('chEnd').hidden)e.preventDefault();if(e.repeat||chap.n!==2)return;if(e.code==='ArrowLeft'||e.code==='KeyA')darkHit('left');if(e.code==='ArrowRight'||e.code==='KeyD')darkHit('right')});
 // in the air: press anywhere to fly, slide sideways to steer
 {let d=null;$('stage').addEventListener('pointerdown',e=>{if(act?.kind==='fly'&&!d){d=[e.clientX,e.pointerId];chap.hold=true;chap.sx=0}});addEventListener('pointermove',e=>{if(d&&e.pointerId===d[1])chap.sx=cl((e.clientX-d[0])/110,-1.2,1.2)});const up=e=>{if(d&&e.pointerId===d[1]){d=null;chap.hold=false;chap.sx=0}};addEventListener('pointerup',up);addEventListener('pointercancel',up)}

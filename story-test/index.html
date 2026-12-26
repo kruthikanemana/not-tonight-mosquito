@@ -141,6 +141,7 @@ body.story #rigb,body.story #hud,body.story #tag,body.story #keys,body.story #ac
 #chWay{position:fixed;left:50%;top:50%;pointer-events:none;display:grid;justify-items:center;gap:4px;font-weight:800;font-size:14px;text-shadow:0 2px 6px #000}#chWayA{width:24px;height:24px;background:#ffd257;clip-path:polygon(50% 0,100% 100%,50% 74%,0 100%)}
 #ripL,#ripR{position:fixed;top:0;bottom:0;width:34vw;opacity:0;pointer-events:none}#ripL{left:0;background:radial-gradient(ellipse 100% 62% at 0 50%,#ffb454cc,#ff7a5955 45%,transparent 75%)}#ripR{right:0;background:radial-gradient(ellipse 100% 62% at 100% 50%,#ffb454cc,#ff7a5955 45%,transparent 75%)}
 #ripL.now{background:radial-gradient(ellipse 100% 70% at 0 50%,#ff2f24ee,#ff2f2466 50%,transparent 78%)}#ripR.now{background:radial-gradient(ellipse 100% 70% at 100% 50%,#ff2f24ee,#ff2f2466 50%,transparent 78%)}
+body.ch1 #aim,body.ch1 #bL,body.ch1 #bR,body.ch1 #climb,body.ch1 #walk span{display:none!important}body.ch1 #pads{bottom:env(safe-area-inset-bottom)}body.ch1 #hits{position:absolute;right:18px;left:auto;bottom:30px;padding:0}body.ch1 #hits #bHit{width:122px;height:122px;border-radius:50%;padding:0;font-size:25px;border:4px solid #fff1dc88}body.ch1 #hits #bHit:active{transform:scale(.94)}body.ch1 #say{bottom:178px!important}@media (hover:hover) and (pointer:fine){body.ch1 #say{bottom:74px!important}}
 body.ch2 #say{bottom:128px}body.ch3 #say{bottom:96px}
 @media (max-height:480px){#chEnd{gap:7px;padding:10px}#chEnd h2{font-size:34px}#chEnd #chGrade{font-size:44px}#chEnd p{font-size:15px;max-width:none}#chPad button{min-height:62px}body.ch2 #say{bottom:92px!important}body.ch3 #say{bottom:48px!important}#chHud{max-width:44vw}}
 </style>
@@ -811,7 +812,7 @@ function mosquito(dt){let c;const t=T;
   const vt=mo.mode==='act'?mo.loud:mo.mode==='ear'?1:mo.mode==='tease'?.4:mo.mode==='flee'?.3:.0;mo.vol+=(vt-mo.vol)*(1-Math.exp(-dt*5));
   if(bz&&AC){const n=AC.currentTime;bz.g.gain.setTargetAtTime(ff>1?0:mo.vol*.17,n,.03);const f=560+70*Math.sin(t*2.7)+45*Math.sin(t*7.1)+mo.v.length()*60;bz.o.forEach(([o,m])=>o.frequency.setTargetAtTime(f*m,n,.02));if(bz.pn.pan)bz.pn.pan.setTargetAtTime(mo.mode==='act'?mo.pan||0:mo.mode==='ear'?.75:.2*Math.sin(t),n,.05);eng.eg.gain.setTargetAtTime(paused||ff>1?0:.045,n,.1);eng.e.frequency.setTargetAtTime(62+10*Math.sin(t*.7),n,.1)}}
 const cam={p:V(.16,1.62,-1.33),l:V(-.16,1.04,1.9),f:50,follow:null},orbit={x:0,y:0,tx:0,ty:0};
-function shot(p,l,f,d=0){cam.follow=null;const a=cam.p.clone(),b=cam.l.clone(),c=cam.f;if(!d){cam.p.set(...p);cam.l.set(...l);cam.f=f;return wait(0)}return tween(d,k=>{cam.p.copy(a).lerp(V(...p),k);cam.l.copy(b).lerp(V(...l),k);cam.f=mix(c,f,k)})}
+function shot(p,l,f,d=0){cam.follow=null;const me=shot.n=(shot.n||0)+1,a=cam.p.clone(),b=cam.l.clone(),c=cam.f;if(!d){cam.p.set(...p);cam.l.set(...l);cam.f=f;return wait(0)}return tween(d,k=>{if(shot.n!==me)return;cam.p.copy(a).lerp(V(...p),k);cam.l.copy(b).lerp(V(...l),k);cam.f=mix(c,f,k)})}
 function cameraStep(dt){const k=1-Math.exp(-dt*6);orbit.x+=(orbit.tx-orbit.x)*k;orbit.y+=(orbit.ty-orbit.y)*k;const o=cam.p.clone().sub(cam.l);o.applyQuaternion(Q().setFromAxisAngle(Y,orbit.x));o.y+=orbit.y*o.length();
   camera.position.copy(cam.l).add(o);if(!calm)camera.position.add(V(.008*Math.sin(T*.53),.006*Math.sin(T*.71),.008*Math.sin(T*.47)));
   if(!cam.free)camera.position.x=cl(camera.position.x,-2.55,2.5);if(!cam.free)camera.position.z=cl(camera.position.z,-1.35,2.6);camera.position.y=cl(camera.position.y,.3,2.5);camera.lookAt(cam.l);
@@ -1007,7 +1008,7 @@ function lose(){const run0=run;duelBank();hunt.over=true;hunt.lost=true;hunt.cut
    Off to bed: lights out, eyes closed, and then the neck.
    Either way the rest come back and the hunt goes on.
    ============================================================ */
-const ACTS={get swats(){return 3},laneTime:1.25,hover:1.7,dents:4,ear:[1.9,1.7,1.5]}; // swats to win, seconds between cars, seconds to swat, crashes before a moon is lost, seconds per ear
+const ACTS={get swats(){return chap.on?2:3},laneTime:1.25,hover:1.7,dents:4,ear:[1.9,1.7,1.5]}; // swats to win, seconds between cars, seconds to swat, crashes before a moon is lost, seconds per ear
 let act=null,skipQuiet=false;
 const fade=(v,d=.45)=>{$('fade').style.transitionDuration=d+'s';$('fade').style.opacity=v;return wait(d+.05)};
 const bedCol=bedP.color.clone(),warmCol=lampL.color.clone(),moonCol=new THREE.Color(0xc4d2ff),holdBat=()=>mk(body(-.30,1.00+.008*Math.sin(T*1.9),.20),bdir(.05,-.12,1),bdir(1,0,-.05),bdir(-.8,-.8,-.2),[1.25,1.3,1.35,1.4],.9);
@@ -1044,13 +1045,13 @@ function raceStep(dt){race.shake*=Math.exp(-dt*6);const k=(K.KeyD||K.ArrowRight?
 const acts=()=>{$('actT').textContent=act?.kind==='tv'?'Swat it '+(ACTS.swats-act.hits)+' more':act?.kind==='bed'?'Slap it '+(ACTS.swats-act.hits)+' more':'';pips('actP',act?act.hits:0,ACTS.swats);$('actD').textContent=act?.kind==='tv'?`Crashes ${race.dents} of ${ACTS.dents}`:''};
 async function tvAct(){const b=hunt.kind;await fade(1);seat();hunt.kind=b;face.smile=.9;lightStage(0);padT.p.set(SX,1.035,.475);padT.q.copy(qe(.10,0,0));bones.head.scale.setScalar(.01);P.pitch=-.06;P.sp=.10;pad.position.copy(padT.p);pad.quaternion.copy(padT.q);makeHand('L',grip(1));makeHand('R',grip(-1));settle();
   Object.assign(race,{on:true,cars:[],next:2.2,dents:0,shake:0});steerT=0;P.steer=0;steerIn.held=false;cam.free=true;mo.mode='act';mo.c=V(.6,1.9,1.6);mo.p.copy(mo.c);mo.loud=0;mos.scale.setScalar(2.6);
-  act={kind:'tv',hits:0,st:'gone',t:chap.on?1.8:3.2,done:false,step:tvStep,hit:tvSwat};$('acts').hidden=false;acts();await fade(0);hint(chap.on?touch?'Slide your finger to steer.':'A and D to steer.':touch?'Hold left or right to steer. Dodge the cars.':'A and D, or the mouse, to steer. Dodge the cars.',3000)}
+  act={kind:'tv',hits:0,st:'gone',t:chap.on?1.8:3.2,done:false,step:tvStep,hit:tvSwat};$('acts').hidden=false;acts();await fade(0);hint(chap.on?touch?'Slide your finger to steer.':'Steer with the arrows, or A and D.':touch?'Hold left or right to steer. Dodge the cars.':'A and D, or the mouse, to steer. Dodge the cars.',3000)}
 function tvStep(dt){eyeP.set(SX,1.27,.0);amb.intensity=1.15;const as=camera.aspect,h=1.04/2.86;camera.position.copy(eyeP).add(V(Math.sin(T*63),Math.sin(T*71),0).multiplyScalar(calm?0:.012*race.shake));camera.lookAt(-.15,1.00,2.87);camera.fov=Math.atan(Math.max(h/as,.44))*360/Math.PI;camera.updateProjectionMatrix();
   raceStep(dt);const a=act;a.t-=dt;look.t.set(-.1,1.28,2.87);
   // a point on the line from her eyes to the picture, near enough to be in the way
   const near=(px,py,k=.56)=>{const p=tvAt(px,py);return eyeP.clone().add(p.sub(eyeP).setLength(k))};
   if(a.st==='gone'){mo.c.copy(near(320+560*Math.sin(T*.7),-60,.95));mo.loud=.12;if(a.t<0&&!a.done){a.st='drift';a.t=(chap.on?1:1.5)+Math.random()*(chap.on?.6:1);if(!a.said&&!chap.on){a.said=1;to(face,'smile',0,.3);to(face,'frown',.7,.4);hint('Oh, come on. Move!',1500)}}}
-  else if(a.st==='drift'){mo.c.copy(near(320+230*Math.sin(T*1.9),180+110*Math.sin(T*2.7)));mo.loud=.6;if(a.t<0){a.st='block';a.t=chap.on?[2.4,1.8,1.5][a.hits]:ACTS.hover;a.fake=chap.on&&a.hits===2&&a.faked!==a.hits;if(a.fake){a.faked=a.hits;a.t=.42}const c=race.cars.find(c=>c.d>2);a.at=[320+(c?c.l*60:P.steer*110),c?190:250]}}
+  else if(a.st==='drift'){mo.c.copy(near(320+230*Math.sin(T*1.9),180+110*Math.sin(T*2.7)));mo.loud=.6;if(a.t<0){a.st='block';a.t=chap.on?[2.6,2.0][a.hits]:ACTS.hover;a.fake=chap.on&&a.hits===1&&a.faked!==a.hits;if(a.fake){a.faked=a.hits;a.t=.42}const c=race.cars.find(c=>c.d>2);a.at=[320+(c?c.l*60:P.steer*110),c?190:250]}}
   else if(a.st==='block'){mo.c.copy(near(a.at[0]+14*Math.sin(T*5),a.at[1]+10*Math.sin(T*6)));mo.loud=chap.on?0:1;if(a.t<0){a.st='drift';a.t=(a.fake?.6:chap.on?.8:1.3)+Math.random()*(chap.on?.5:1);if(a.fake)hint('It tricked me! It only pretended.',1500)}}
   else if(a.st==='fall'){mo.c.copy(mo.p).add(V(0,-.5,0));mo.loud=0}
   if(chap.on){chTv(a);if(a.st==='drift')mo.loud=1}$('tap').hidden=chap.on&&a.hits?a.done:a.st!=='block';$('tap').textContent='Swat!';ringAt(mo.p,a.st==='block'?a.t/ACTS.hover:-1,.42)}
@@ -1060,7 +1061,7 @@ function tvSwat(direct){const a=act;if(a.done||a.st==='fall'||a.busy)return;cons
   moveHand('R',()=>mk(mo.p.clone().add(V(-.03,-.09,.02)),V(.15,.9,.25),V(.2,0,.95),V(-.8,-.6,-.1),[.10,.08,.10,.14],.05),.10).then(()=>{if(act===a)moveHand('R',grip(-1),.35)});
   if(!ok){hint(chap.on?'Too soon. It was still buzzing.':'Too soon. Wait for the ring.',900);a.t=Math.max(a.t,.5);return}
   a.hits++;sSlap();sChain(a.hits);flash.position.copy(mo.p);flash.material.color.set(0xffe2b0);tween(.3,k=>flash.material.opacity=(1-k)*.5,t=>t);acts();
-  if(a.hits<ACTS.swats){mo.v.set((Math.random()-.5)*5,2.5,2);a.st='gone';a.t=chap.on?.7:2+Math.random();hint((chap.on?['','Got it! It is still moving.','Last one. Do not trust it.']:['','Got it! It is still moving.','Once more!'])[a.hits],1100)}
+  if(a.hits<ACTS.swats){mo.v.set((Math.random()-.5)*5,2.5,2);a.st='gone';a.t=chap.on?.7:2+Math.random();hint((chap.on?['','Got it! No. It is still moving. Do not trust it.']:['','Got it! It is still moving.','Once more!'])[a.hits],1100)}
   else if(chap.on)chOneEnd(a);else{a.st='fall';a.done=true;race.cars.length=0;tvDone(a)}}
 async function tvDone(a){hunt.kills++;duelKill();save.paths.game=true;count('kills');to(face,'frown',0,.3);to(face,'smile',1,.4);sWin();hint('Got it! Clear road at last.',1900);await wait(3.2);if(act!==a)return;mo.loud=0;const n=hunt.stash.length;a.st='gone';a.t=99;mo.p.set(-.9,1.5,.6);mo.loud=1;say('Zzzzzzz');await wait(1.1);if(act!==a)return;say('');
   backToHunt(-1.0,1.05,.75,n===1?'One more was hiding. Finish it.':n+' more were hiding. Finish this.')}
@@ -1204,7 +1205,7 @@ const letGo=b=>{if(b.spot){b.spot.by=null;b.spot=null}},takeOff=(b,t=3+Math.rand
   goRoom=(b,r)=>{letGo(b);b.st='move';b.t=9;b.to=r;b.path=PASS[b.room][r].map(q=>V(q[0],1.62,q[1]))};
 function bugStep(b,dt){if(b.st==='off')return;const R=ROOMS[b.room],t=T+b.seed,N=NIGHTS[night],D=KINDS[b.kind];b.t-=dt;b.hurt=Math.max(0,b.hurt-dt);
   if(b.st==='dead'){b.v.y-=5*dt;b.p.addScaledVector(b.v,dt);if(b.p.y<.02){b.p.y=.02;b.v.set(0,0,0)}b.g.position.copy(b.p);if(b.t<0){b.g.visible=false;b.st='off'}return}
-  if(chap.on){darkBug(b,dt);return}
+  if(chap.on){if(!chap.roam)darkBug(b,dt);return}
   const near=Math.hypot(b.p.x-pl.x,b.p.z-pl.z),here=sameRoom(b),sp=Math.hypot(pl.vx,pl.vz);
   if(b.st==='sit'){b.g.position.copy(b.p);b.g.quaternion.slerp(sitQ(b.spot.n),1-Math.exp(-dt*9));b.w.forEach(([w,s])=>w.rotation.z=s*-.25);
     if(here&&near<.7&&sp>2){takeOff(b);b.v.add(V(0,.4,0))}else if(b.t<0)takeOff(b);return}
@@ -1229,7 +1230,7 @@ function sZap(){noise(.03,3800,2.4,'highpass');for(let i=1;i<7;i++)setTimeout(()
   if(AC){const n=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type='square';o.frequency.setValueAtTime(150,n);o.frequency.linearRampToValueAtTime(95,n+.17);g.gain.setValueAtTime(.22,n);g.gain.exponentialRampToValueAtTime(.001,n+.19);o.connect(g);g.connect(master);o.start(n);o.stop(n+.2)}}
 function zapFx(b){const zap=hunt.kind==='bat'&&!gear.hitting;spP.copy(b.p);if(zap){sZap();spT=.30;spark.visible=true;hunt.shake=.028;hunt.lit=1;hunt.charge=Math.min(hunt.cap,hunt.charge+1);try{touch&&navigator.vibrate&&navigator.vibrate(35)}catch(e){}}else{sSlap();hunt.shake=.012}
   flash.position.copy(b.p);flash.material.color.set(zap?0xbfe6ff:0xffe2b0);tween(.32,k=>flash.material.opacity=(1-k)*(zap?1:.35),t=>t)}
-function kill(b){const perfect=diving(b)||!!(sw&&sw.perfect);zapFx(b);letGo(b);
+function kill(b){if(chap.roam){zapFx(b);roamKill(b);return}const perfect=diving(b)||!!(sw&&sw.perfect);zapFx(b);letGo(b);
   // the queen takes three hits and leaves the room after each one
   if(--b.hp>0&&b.kind!=='queen'){b.hurt=.7;takeOff(b);b.v.set((Math.random()-.5)*2.4,.8,(Math.random()-.5)*2.4);vitals();hud();hint('Tough one. Hit it again!',1300);return}
   if(b.hp>0){b.hurt=1;const o=Object.keys(PASS[b.room]);goRoom(b,o[Math.random()*2|0]);b.v.set((Math.random()-.5)*2,1,(Math.random()-.5)*2);vitals();hud();hint(b.hp===2?'She felt that. She went to the '+b.to.toLowerCase()+'.':'One more hit!',1800);return}
@@ -1244,14 +1245,14 @@ const shoulder=S=>wp(bones['uarm'+S]);
 const aimPoint=()=>{const A=aimBase(),k=lockOn();if(!k)return A;const s=hunt.kind==='bat'?shoulder('R'):shoulder('R').lerp(shoulder('L'),.5),d=k.p.clone().sub(s),L=TUNE[hunt.kind].arm*.9;if(d.length()>L)d.setLength(L);return A.lerp(s.add(d),pl.lockW)};
 // auto aim: with no aiming input, hands and eyes follow the nearest mosquito in the room
 function lockOn(){const b=pl.lock;return b&&!hunt.over&&b.st!=='dead'&&b.st!=='off'?b:null}
-function autoAim(dt){if(chap.on){pl.lock=null;return}pl.man=Math.max(0,(pl.man||0)-dt);let m=null,md=1.7;if(!pl.man&&!hunt.over)for(const b of alive()){if(b.hurt>0||!sameRoom(b)&&b.st!=='tease')continue;const d=Math.hypot(b.p.x-pl.x,b.p.z-pl.z)-(diving(b)?1:0)-(b===pl.lock?.25:0);if(d<md){md=d;m=b}}
+function autoAim(dt){if(chap.on&&!chap.roam){pl.lock=null;return}pl.man=Math.max(0,(pl.man||0)-dt);let m=null,md=1.7;if(!pl.man&&!hunt.over)for(const b of alive()){if(b.hurt>0||!sameRoom(b)&&b.st!=='tease')continue;const d=Math.hypot(b.p.x-pl.x,b.p.z-pl.z)-(diving(b)?1:0)-(b===pl.lock?.25:0);if(d<md){md=d;m=b}}
   if(!sw)pl.lock=m;pl.lockW+=((lockOn()?1:0)-pl.lockW)*(1-Math.exp(-dt*9));if(pl.man||hunt.over)return;if(m)pl.aimT=Math.max(pl.aimT,.25);const y=m?m.p.y-pl.y-1.37:0,ay=m?cl(y>0?y/.73:y/.9,-1,1):0,k=1-Math.exp(-dt*6);inp.ay+=(ay-inp.ay)*k;inp.ax+=(0-inp.ax)*k}
 const aimBase=()=>{const a=TUNE[hunt.kind],up=Math.max(0,inp.ay),dn=Math.max(0,-inp.ay),bt=hunt.kind==='bat';return body(-inp.ax*(bt?.62:.42)-(bt?.06:0),.05+(inp.ay>=0?mix(1.32,bt?2.10:1.82,up):mix(1.32,.42,dn)),bt?mix(.74,.34,up):mix(.50,.22,up))};
 const reachable=(b)=>{const a=TUNE[hunt.kind],s=hunt.kind==='bat'?shoulder('R'):shoulder('R').lerp(shoulder('L'),.5),d=b.p.clone().sub(s),f=bdir(0,0,1);return d.length()<a.arm&&(d.x*f.x+d.z*f.z)>-.05};
 function candidate(){const A=aimPoint(),a=TUNE[hunt.kind];let m=null,md=a.assist;for(const b of alive()){if(b.hurt>0)continue;const d=b.p.distanceTo(A)*(diving(b)?.6:1);if(d<md&&reachable(b)){md=d;m=b}}return m}
-function strike(type){if(chap.on){if(hunt.on)darkHit(type);return}if(!hunt.on||hunt.over||sw||pl.hop||gearBusy())return;pl.aimT=1.4;hunt.swings++;const b=candidate(),bt=hunt.kind==='bat',dud=bt&&hunt.charge<.999;if(bt&&!dud)hunt.charge-=1;sw={type,b,t:0,done:false,C:b?b.p.clone():aimPoint(),clap:!bt&&type==='hit'&&!(b&&b.st==='sit'),dud,perfect:!!b&&diving(b)};
+function strike(type){if(chap.on&&!chap.roam){if(hunt.on)darkHit(type);return}if(!hunt.on||hunt.over||sw||pl.hop||gearBusy())return;pl.aimT=1.4;hunt.swings++;const b=candidate(),bt=hunt.kind==='bat',dud=bt&&hunt.charge<.999;if(bt&&!dud)hunt.charge-=1;sw={type,b,t:0,done:false,C:b?b.p.clone():aimPoint(),clap:!bt&&type==='hit'&&!(b&&b.st==='sit'),dud,perfect:!!b&&diving(b)};
   if(dud){sDud();hunt.hold=1.3;hint('Empty. Stop swinging so it can charge.',1300)}vitals();
-  sSwish();if(b&&!dud){const c=TUNE[hunt.kind],sit=b.st==='sit';if(Math.random()<Math.min(.6,(sit?c.wary:c.dodge*(sw.perfect?.2:b.st==='tease'?1.8:1))*NIGHTS[night].dodge*KINDS[b.kind].dodge)){if(sit)takeOff(b);b.v.add(V(Math.random()-.5,sit?-.3:.6,Math.random()-.5).multiplyScalar(2.6));sw.miss=true}}hud()}
+  if(chap.roam)roamSwing();sSwish();if(b&&!dud){const c=TUNE[hunt.kind],sit=b.st==='sit';if(Math.random()<Math.min(.6,(sit?c.wary:c.dodge*(sw.perfect?.2:b.st==='tease'?1.8:1))*NIGHTS[night].dodge*KINDS[b.kind].dodge)){if(sit)takeOff(b);b.v.add(V(Math.random()-.5,sit?-.3:.6,Math.random()-.5).multiplyScalar(2.6));sw.miss=true}}hud()}
 const TA=.13,TB=.27,TC=.36,TE=.62;
 function phase(){if(!sw)return{off:0,w:0};const t=sw.t,hit=sw.type==='hit';let off;if(t<TA)off=mix(0,-.36,ease(t/TA));else if(t<TB)off=mix(-.36,hit?0:.36,((t-TA)/(TB-TA))**1.4);else if(t<TC)off=hit?0:.36;else off=mix(hit?0:.36,0,ease(cl((t-TC)/(TE-TC))));return{off,w:t<TA?ss(0,TA,t):1-ss(TC,TE,t)}}
 const strikeDir=()=>sw?(sw.type==='hit'?bdir(0,-.08,1):bdir(sw.type==='left'?1:-1,0,0)):bdir(0,0,1);
@@ -1292,8 +1293,8 @@ function footIdle(F,home,yaw,other,dt){if(F.i){F.i.t+=dt/.24;const k=Math.min(1,
 function play(dt){hunt.t+=hunt.over?0:dt;
   // aim: arrow keys or the hand pad
   const kx=(K.ArrowRight?1:0)-(K.ArrowLeft?1:0),ky=(K.ArrowUp?1:0)-(K.ArrowDown?1:0);if((kx||ky)&&!chap.on){inp.ax=cl(inp.ax+kx*dt*2.4,-1,1);inp.ay=cl(inp.ay+ky*dt*2.0,-1,1);pl.aimT=1.4;pl.man=1.6}autoAim(dt);pl.aimT=Math.max(0,pl.aimT-dt);
-  let mx=inp.sx+(K.KeyD?1:0)-(K.KeyA?1:0),mz=inp.sz+(K.KeyW?1:0)-(K.KeyS?1:0),ml=Math.hypot(mx,mz);if(ml>1){mx/=ml;mz/=ml;ml=1}if(chap.on){mx=0;ml=mz=chWalk(dt)}if(hunt.over)ml=mx=mz=0;
-  const running=(K.ShiftLeft||K.ShiftRight||Math.hypot(inp.sx,inp.sz)>.93)&&!pl.surf&&!sw,top=running?TUNE.run*(perk('shoes')?1.2:1):TUNE.walk*(perk('shoes')?1.2:1)*(pl.surf?.6:1)*(sw?.4:1),f=[Math.sin(pl.cy),Math.cos(pl.cy)],r=[-Math.cos(pl.cy),Math.sin(pl.cy)];
+  let mx=inp.sx+(K.KeyD?1:0)-(K.KeyA?1:0),mz=inp.sz+(K.KeyW?1:0)-(K.KeyS?1:0),ml=Math.hypot(mx,mz);if(ml>1){mx/=ml;mz/=ml;ml=1}if(chap.roam){mx=cl(mx+(K.ArrowRight?1:0)-(K.ArrowLeft?1:0),-1,1);mz=cl(mz+(K.ArrowUp?1:0)-(K.ArrowDown?1:0),-1,1);ml=Math.hypot(mx,mz);if(ml>1){mx/=ml;mz/=ml;ml=1}}else if(chap.on){mx=0;ml=mz=chWalk(dt)}if(hunt.over)ml=mx=mz=0;
+  const running=(K.ShiftLeft||K.ShiftRight||!chap.roam&&Math.hypot(inp.sx,inp.sz)>.93)&&!pl.surf&&!sw,top=running?TUNE.run*(perk('shoes')?1.2:1):(chap.roam?ROAM.walk:TUNE.walk)*(perk('shoes')?1.2:1)*(pl.surf?.6:1)*(sw?.4:1),f=[Math.sin(pl.cy),Math.cos(pl.cy)],r=[-Math.cos(pl.cy),Math.sin(pl.cy)];
   let floorY=(pl.surf?pl.surf.h:0)+floatUp;
   if(pl.hop){const h=pl.hop;h.t+=dt;const c=.16,j=.36,l=.20,k=cl((h.t-c)/j),dy=h.b.y-h.a.y;crouch=h.t<c?.17*ss(0,c,h.t):h.t<c+j?mix(.17,.05,k):.17*(1-ss(0,l,h.t-c-j));
     pl.x=mix(h.a.x,h.b.x,k);pl.z=mix(h.a.z,h.b.z,k);pl.y=h.a.y+dy*k+(.22+Math.abs(dy)*.35)*4*k*(1-k)*(dy<0?.55:1);const dx=h.b.x-h.a.x,dz=h.b.z-h.a.z;if(Math.hypot(dx,dz)>.08)P.yaw+=wrap(Math.atan2(dx,dz)-P.yaw)*(1-Math.exp(-dt*10));
@@ -1316,12 +1317,12 @@ function play(dt){hunt.t+=hunt.over?0:dt;
   const pw=sw?phase():{off:0,w:0},tw=sw&&sw.type!=='hit'?pw.off*(sw.type==='left'?1.1:-1.1):0;
   L('pitch',.02+.05*am+.12*rn+.42*dn+crouch*1.6);L('sp',.04+.06*rn-.24*up+.34*dn+(sw&&sw.type==='hit'?.10*pw.w:0));L('roll',.03*am*Math.sin(a));L('sr',-.045*am*Math.sin(a));P.sy+=((-inp.ax*.38*aimW+tw-.15*am*Math.sin(a)*(1-aimW))-P.sy)*(1-Math.exp(-dt*18));
   // eyes on the nearest mosquito, if there is one
-  let nb=null,nd=2.3;for(const b of alive()){const d=b.p.distanceTo(P.hip);if(d<nd&&sameRoom(b)){nd=d;nb=b}}
+  let nb=null,nd=chap.roam?6:2.3;for(const b of alive()){const d=b.p.distanceTo(P.hip);if(d<nd&&sameRoom(b)){nd=d;nb=b}}
   look.speed=9;const lt=nb?nb.p:aimW>.3?aimPoint():body(0,1.45,2);look.t.lerp(lt,1-Math.exp(-dt*8));
-  strikeStep(dt);if(chap.on)chStep(dt);else{meters(dt);placeStep(dt)}
+  strikeStep(dt);if(chap.roam)roamStep(dt);else if(chap.on)chStep(dt);else{meters(dt);placeStep(dt)}
   for(const b of bugs)bugStep(b,dt);gearStep(dt);propStep(dt);replayStep(dt);
   // target ring: white when close, coral when a swing will reach, red and closing when one dives to bite
-  const c=!sw&&candidate(),dv=alive().find(diving),rb=chap.on?null:dv||c||nb;if(rb&&!hunt.over){ring.position.copy(rb.p);ring.material.color.set(dv?0xff3a2a:c?0xff7a59:0xffffff);ring.material.opacity+=((dv||c?1:hunt.dark>.5?0:.38)-ring.material.opacity)*.25;const z=(dv?.75+2.0*cl(dv.t/NIGHTS[night].dive):c?1+.10*Math.sin(T*11):.8)*(rb.kind==='queen'?1.5:1);ring.scale.set(z,z,z)}else ring.material.opacity*=.8;
+  const c=!sw&&candidate(),dv=alive().find(diving),rb=chap.on&&!chap.roam?null:dv||c||nb;if(rb&&!hunt.over){ring.position.copy(rb.p);ring.material.color.set(dv?0xff3a2a:c?0xff7a59:0xffffff);ring.material.opacity+=((dv||c?1:hunt.dark>.5?0:.38)-ring.material.opacity)*.25;const z=(dv?.75+2.0*cl(dv.t/NIGHTS[night].dive):c?1+.10*Math.sin(T*11):.8)*(rb.kind==='queen'?1.5:1);ring.scale.set(z,z,z)}else ring.material.opacity*=.8;
   tagStep(rb);
   if(spT>0){spT-=dt;const A=spG.attributes.position;for(let i=0;i<spN;i++){const q=V(Math.random()-.5,Math.random()-.5,Math.random()-.5).normalize(),l=.03+Math.random()*.15;A.setXYZ(i*2,spP.x+q.x*l*.25,spP.y+q.y*l*.25,spP.z+q.z*l*.25);A.setXYZ(i*2+1,spP.x+q.x*l+.02*(Math.random()-.5),spP.y+q.y*l,spP.z+q.z*l)}A.needsUpdate=true;if(spT<=0)spark.visible=false}
   // buzz gets louder and moves left or right with the nearest flying mosquito
@@ -1335,7 +1336,7 @@ const camSave={p:V(),l:V(),f:40};
 // how far back the camera can go with 20 cm of room on both sides, so a door post never fills half the picture
 let camSide=0;
 function camBack(x,z,f,r,D){let d=camRay(x,z,-f.x,-f.z,D);for(const s of[-1,1]){const q=camRay(x,z,r.x*s,r.z*s,.22)-.02;d=Math.min(d,camRay(x+r.x*s*q,z+r.z*s*q,-f.x,-f.z,D))}return d}
-function huntCam(dt){const up=Math.max(0,inp.ay)*aimW,p=cl(pl.cp-inp.ay*.42*aimW,-.62,.75),f=V(Math.sin(pl.cy),0,Math.cos(pl.cy)),r=V(-f.z,0,f.x),as=camera.aspect,fo=V(pl.x,pl.y+1.30+.22*up,pl.z);fo.addScaledVector(r,camRay(pl.x,pl.z,r.x,r.z,(as<1?.20:.34)+.12)-.12);
+function huntCam(dt){if(chap.roam&&roamCam(dt))return;const up=Math.max(0,inp.ay)*aimW,p=cl(pl.cp-inp.ay*.42*aimW,-.62,.75),f=V(Math.sin(pl.cy),0,Math.cos(pl.cy)),r=V(-f.z,0,f.x),as=camera.aspect,fo=V(pl.x,pl.y+1.30+.22*up,pl.z);fo.addScaledVector(r,camRay(pl.x,pl.z,r.x,r.z,(as<1?.20:.34)+.12)-.12);
   const D=as<1?2.15:1.95,h=Math.cos(p),d=Math.max(.30,Math.min(D,camBack(fo.x,fo.z,f,r,D*h+.15)/h-.15));pl.dist+=(d-pl.dist)*(1-Math.exp(-dt*(d<pl.dist?14:4)));
   const P1=fo.clone().addScaledVector(f,-pl.dist*h);{const R=camRay(P1.x,P1.z,r.x,r.z,.3),L=camRay(P1.x,P1.z,-r.x,-r.z,.3),m=Math.max(.02-L,Math.min(R-.02,(R-L)*(R<.3&&L<.3?.5:1)));camSide+=(m-camSide)*.2;P1.addScaledVector(r,Math.max(.02-L,Math.min(R-.02,camSide)))}const sq=ss(1.15,.35,pl.dist);const lo=lowTop(P1.x,P1.z);camUp+=((lo?lo+.16:.22)-camUp)*.2;P1.y=cl(fo.y+Math.sin(p)*pl.dist+.62*sq,camUp,2.44);const L1=fo.clone().addScaledVector(f,1.0);L1.y-=Math.sin(p)*1.0+.05*sq;
   if(hunt.blend<1){hunt.blend=Math.min(1,hunt.blend+dt/1.2);const k=ease(hunt.blend);cam.p.copy(camSave.p).lerp(P1,k);cam.l.copy(camSave.l).lerp(L1,k);cam.f=mix(camSave.f,54,k)}else{cam.p.copy(P1);cam.l.copy(L1);cam.f=54}
@@ -1378,7 +1379,7 @@ stick('aim',(x,y)=>{inp.ax=x;inp.ay=y;pl.aimT=1.4;pl.man=1.6},()=>{pl.aimT=1.6})
 setInterval(()=>{if(hunt.on&&hunt.over===false&&$('aim').matches(':active'))pl.aimT=1.4},200);
 for(const[i,t]of[['bL','left'],['bHit','hit'],['bR','right']])$(i).addEventListener('pointerdown',e=>{e.preventDefault();strike(t)});
 $('climb').addEventListener('click',()=>hop());
-{const s=$('stage');let d=null;s.addEventListener('pointerdown',e=>{if(hunt.on&&!chap.on){d=[e.clientX,e.clientY,e.pointerId];inp.drag=true}});addEventListener('pointermove',e=>{if(!d||e.pointerId!==d[2])return;const k=touch?.0075:.0055;pl.cy-=(e.clientX-d[0])*k;pl.cp=cl(pl.cp+(e.clientY-d[1])*k*.7,-.5,.7);d[0]=e.clientX;d[1]=e.clientY});const up=e=>{if(d&&e.pointerId===d[2]){d=null;inp.drag=false}};addEventListener('pointerup',up);addEventListener('pointercancel',up)}
+{const s=$('stage');let d=null;s.addEventListener('pointerdown',e=>{if(hunt.on&&(!chap.on||chap.roam&&(e.pointerType==='mouse'||e.clientX>innerWidth*.5))){d=[e.clientX,e.clientY,e.pointerId];inp.drag=true}});addEventListener('pointermove',e=>{if(!d||e.pointerId!==d[2])return;const k=touch?.0075:.0055;pl.cy-=(e.clientX-d[0])*k;pl.cp=cl(pl.cp+(e.clientY-d[1])*k*.7,-.5,.7);d[0]=e.clientX;d[1]=e.clientY});const up=e=>{if(d&&e.pointerId===d[2]){d=null;inp.drag=false}};addEventListener('pointerup',up);addEventListener('pointercancel',up)}
 $('again').onclick=()=>quick(hunt.kind);$('swap').onclick=()=>quick(hunt.kind==='bat'?'hands':'bat');$('next').onclick=()=>{if(night===LAST){vigil.ghost=null;lastShow(false);return}setNight(night+1);quick(hunt.kind)};$('pick').onclick=()=>$('quick').onclick();$('intro').onclick=()=>{ff=1;story()};
 $('quick').onclick=()=>{audio();duelOff();if(!ladder())setNight(save.open);$('title').hidden=true;$('top').hidden=false;reset();ff=1;paused=1;lamp.on=1;face.frown=.55;padT.p.set(SX+.29,.475,.20);padT.q.copy(qe(0,.35,0));makeHand('L',lap(1));makeHand('R',lap(-1));shot([.40,1.42,2.15],[-.85,.92,.35],42);mo.mode='tease';$('skip').hidden=true;$('choice').hidden=false;nightRow();licence();if(waiting)dareIn()};
 
@@ -2320,8 +2321,8 @@ const chGoal=t=>{$('chGoal').textContent=t||''};
 const chOuch=()=>{flinch.v+=3.6;hunt.shake=.03;sBite();const e=$('ouch');e.classList.remove('go');void e.offsetWidth;e.classList.add('go')};
 // put every bit of chapter screen furniture away
 // a story scene: W, Space or the Skip button runs it at speed
-function chCut(on){chap.cut=on;ff=1;$('skip').hidden=!on}
-function chClear(){chCut(false);hp();slipM.visible=canM.visible=false;chap.tvOff=false;for(const i of['chPad','chMeters','chKeys','chWay','ripL','ripR'])$(i).hidden=true;swarmOff();$('chL').firstChild.data='Slap left';$('chR').firstChild.data='Slap right';$('chW').firstChild.data='Walk';chap.hold=false;chap.sx=0;chap.d=null;chGoal('');document.body.classList.remove('ch2','ch3');chap.lock=false;chap.go=chap.goHit=false;torch.intensity=0;phoneM.visible=false;phoneH.material.opacity=0;camera.near=.05;camera.updateProjectionMatrix();mos.visible=true;belly.visible=false;ring.material.opacity=0}
+function chCut(on){chap.cut=on;chap.cutT=T;ff=1;$('skip').hidden=!on}
+function chClear(){chCut(false);chap.keep=false;roamOff();hp();slipM.visible=canM.visible=false;chap.tvOff=false;for(const i of['chPad','chMeters','chKeys','chWay','ripL','ripR'])$(i).hidden=true;swarmOff();$('chL').firstChild.data='Slap left';$('chR').firstChild.data='Slap right';$('chW').firstChild.data='Walk';chap.hold=false;chap.sx=0;chap.d=null;chGoal('');document.body.classList.remove('ch2','ch3');chap.lock=false;chap.go=chap.goHit=false;torch.intensity=0;phoneM.visible=false;phoneH.material.opacity=0;camera.near=.05;camera.updateProjectionMatrix();mos.visible=true;belly.visible=false;ring.material.opacity=0}
 // the black card between chapters. Resolves when it is over; a tap or a key skips the wait
 async function chCard(n){const c=CHAPS[n];$('cardN').textContent='Chapter '+n;$('cardT').textContent=c.t;$('cardA').textContent=c.at;$('cardS').textContent=c.s;$('fade').style.transitionDuration='0s';$('fade').style.opacity=1;$('chCard').hidden=false;tone(196,.9,.10,'sine');tone(294,1.2,.08,'sine',.25);
   await new Promise(r=>{chCard.r=r;wait(2.4).then(r)});$('chCard').hidden=true}
@@ -2331,14 +2332,12 @@ function startChap(n){audio();duelOff();chap.on=true;chap.n=n;night=CH;if(n>chap
 function chMenu(){chap.on=false;chap.n=0;night=save.open;reset();chClear();lightStage(0);$('chHud').hidden=true;$('chCard').hidden=true;$('chEnd').hidden=true;document.body.classList.remove('story');$('top').hidden=true;$('title').hidden=false;chRow()}
 function chRow(){$('chRow').replaceChildren(...[1,2,3].map(n=>{const b=document.createElement('button'),shut=n>chap.open;b.disabled=shut;const x=document.createElement('b'),y=document.createElement('span');x.textContent='Chapter '+n;y.textContent=shut?'Locked':CHAPS[n].t;b.append(x,y);b.onclick=()=>{chap.lost=0;startChap(n)};return b}));$('chRow').hidden=chap.open<2}
 
-/* ---- chapter 1: one last race, and one mosquito ---- */
-async function chapOne(){await chCard(1);chCut(true);shot([.16,1.62,-1.33],[-.16,1.04,1.9],50);shot([.05,1.50,-1.25],[-.17,1.06,1.9],44,5);await fade(0,.6);say('One last race. Then straight to bed.');await wait(1.7);mo.mode='ear';say('Zzzzzzz');await wait(.9);say('');mo.mode='away';
-  await tvAct();chCut(false);chGoal('Finish the race');chKeys('<b>A</b><b>D</b>steer<b>W</b>swat')}
+/* ---- chapter 1 is in 11j. Its last scene, on the sofa, uses these two ---- */
 function chKeys(h){$('chKeys').hidden=touch;$('chKeys').innerHTML=h}
 // the teaching, called by tvStep whenever the mosquito changes what it is doing
 function chTv(a){if(a.told===a.st+a.hits)return;a.told=a.st+a.hits;
   if(a.st==='drift'&&!a.hits)hint('It is buzzing, so it is flying. Wait.',1700);
-  else if(a.st==='block'&&!a.hits)hint('Silence. It landed! '+(touch?'Tap it!':'Press W!'),1700)}
+  else if(a.st==='block'&&!a.hits)hint('Silence. It landed! '+(touch?'Tap it!':'Press Space!'),1700)}
 async function chOneEnd(a){a.st='fall';a.done=true;race.cars.length=0;to(face,'frown',0,.3);sWin();$('acts').hidden=$('chKeys').hidden=true;$('tap').hidden=true;chGoal('');hint('Got it.',900);await wait(.9);chCut(true);await fade(1,.25);endAct();seat();paused=1;lamp.on=0;settle();mo.mode='act';mo.loud=0;mo.c=V(-3,2.4,3);mo.p.copy(mo.c);
   look.t.set(-.1,1.0,1.7);face.smile=.8;shot([.34,1.18,1.30],[-.30,1.02,.05],32);shot([.22,1.15,1.12],[-.30,1.05,.05],29,5);await fade(0,.25);say('Silence. Finally. Seven hours of sleep.');await wait(1.7);say('');
   // and then all the others
@@ -2505,9 +2504,119 @@ $('chEndA').onclick=()=>{chap.lost=0;startChap(1)};$('chEndM').onclick=chMenu;
 /* ---- controls. Three keys or three buttons in the dark, one in the air ---- */
 for(const[i,d]of[['chL',()=>darkHit('left')],['chR',()=>darkHit('right')],['chW',()=>chap.go=true]]){const e=$(i),up=()=>{if(i==='chW')chap.go=false};e.addEventListener('pointerdown',q=>{q.preventDefault();try{e.setPointerCapture(q.pointerId)}catch(x){}d()});e.addEventListener('pointerup',up);e.addEventListener('pointercancel',up);e.addEventListener('contextmenu',q=>q.preventDefault())}
 addEventListener('blur',()=>{chap.go=chap.hold=false});
-addEventListener('keydown',e=>{if(!chap.on)return;if(chap.cut&&$('chCard').hidden&&!e.repeat&&/KeyW|ArrowUp|Space/.test(e.code)){e.preventDefault();ff=7;return}if(!$('chCard').hidden){if(/Space|Enter|KeyW/.test(e.code)&&!e.repeat)chCard.r&&chCard.r();return}if(/^Arrow|Space/.test(e.code)&&$('chEnd').hidden)e.preventDefault();if(e.repeat||chap.n!==2)return;if(e.code==='ArrowLeft'||e.code==='KeyA')darkHit('left');if(e.code==='ArrowRight'||e.code==='KeyD')darkHit('right')});
+addEventListener('keydown',e=>{if(!chap.on)return;if(chap.cut&&$('chCard').hidden&&!e.repeat&&/KeyW|ArrowUp|Space/.test(e.code)){e.preventDefault();if(!chap.keep&&T-chap.cutT>1.2)ff=7;return}if(!$('chCard').hidden){if(/Space|Enter|KeyW/.test(e.code)&&!e.repeat)chCard.r&&chCard.r();return}if(/^Arrow|Space/.test(e.code)&&$('chEnd').hidden)e.preventDefault();if(e.repeat||chap.n!==2)return;if(e.code==='ArrowLeft'||e.code==='KeyA')darkHit('left');if(e.code==='ArrowRight'||e.code==='KeyD')darkHit('right')});
 // in the air: press anywhere to fly, slide sideways to steer
 {let d=null;$('stage').addEventListener('pointerdown',e=>{if(act?.kind==='fly'&&!d){d=[e.clientX,e.pointerId];chap.hold=true;chap.sx=0}});addEventListener('pointermove',e=>{if(d&&e.pointerId===d[1])chap.sx=cl((e.clientX-d[0])/110,-1.2,1.2)});const up=e=>{if(d&&e.pointerId===d[1]){d=null;chap.hold=false;chap.sx=0}};addEventListener('pointerup',up);addEventListener('pointercancel',up)}
+
+// ===== src/11j-chapter1.js =====
+/* ============================================================
+   11j. CHAPTER 1: JUST ONE MOSQUITO
+   The ear (two slaps that miss), the bat, four mosquitoes that each
+   behave differently, then the sofa and the last one before her eyes.
+   She walks freely here: arrows, WASD or a thumb. One button swings.
+   chap.roam is true while the player walks. chap.r holds the state.
+   ============================================================ */
+// walking speed, seconds circling before a dive, minutes lost per bite, seconds she must stand still, seconds to hit the one on her arm, metres to reach the plant
+const ROAM={walk:1.6,circle:5.5,bite:15,still:1.1,arm:3.4,plant:1.35,nag:11};
+const POT=V(2.32,.95,-1.02),SOFA1=[SX-.05,.72],WALLS1=[2,6,3,0]; // resting places in SPOTS, one after another when she misses
+// a yellow ring on the floor under the next thing to do
+const goalM=new THREE.Mesh(new THREE.RingGeometry(.17,.225,40).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xffd257,transparent:true,opacity:0,depthWrite:false}));goalM.position.y=.018;scene.add(goalM);
+const leaf1=Array.from({length:9},()=>{const m=add(plane(.045,.10),mat(0x4f9a5d,.7,{side:THREE.DoubleSide}),[0,-9,0],{cast:false});m.visible=false;return{m,v:V(),t:9}});
+
+/* ---- the way there: straight if nothing is in between, otherwise round the furniture ---- */
+const NODE1=[[1.86,1.6],[1.86,-.60],[1.2,2.22],[-.3,2.2],[-.62,1.1],[-1.45,.9],[-1.5,-.62],[-.35,.8]];
+const clear1=(a,b)=>{const L=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.ceil(L/.09);for(let i=1;i<n;i++){const x=mix(a[0],b[0],i/n),z=mix(a[1],b[1],i/n);if(L*(1-i/n)<.45||L*i/n<.25)continue;if(solids.some(s=>x>s[0]-.15&&x<s[2]+.15&&z>s[1]-.15&&z<s[3]+.15))return false}return true};
+function way1(a,g){if(clear1(a,g))return g;const P=[g,...NODE1],D=P.map((p,i)=>i?99:0),done=new Set();for(;;){let m=-1;P.forEach((p,i)=>{if(!done.has(i)&&D[i]<99&&(m<0||D[i]<D[m]))m=i});if(m<0)break;done.add(m);P.forEach((p,i)=>{const d=D[m]+Math.hypot(p[0]-P[m][0],p[1]-P[m][1]);if(!done.has(i)&&d<D[i]&&clear1(p,P[m]))D[i]=d})}
+  let b=g,bd=99;P.forEach((p,i)=>{const l=Math.hypot(p[0]-a[0],p[1]-a[1]),d=D[i]+l;if(l>.2&&d<bd&&clear1(a,p)){bd=d;b=p}});return b}
+
+/* ---- the opening: the game, the ear, and enough is enough ---- */
+// the player slaps. Too slow and it bites her ear first
+async function earSwat(i){const t0=T;await askTap('Swat!',i?3.2:5);say('');if(ff===1&&T-t0>(i?3.1:4.9)){chOuch();chLose(5);hint('It bit her ear.',1100)}await swat()}
+async function chapOne(){await chCard(1);chap.keep=true;chCut(true);
+  const atTV=()=>{shot([.16,1.62,-1.33],[-.16,1.04,1.9],50);shot([.05,1.50,-1.25],[-.17,1.06,1.9],46,4.5)};
+  atTV();await fade(0,.6);say('One last race. Then straight to bed.');await wait(1.9);say('');
+  for(let i=0;i<2;i++){mo.mode='ear';await wait(.4);say(['Zzzzzz','ZZZZZZZZZZZZ'][i]);await wait(.7);
+    if(i){shot([-1.02,1.12,.72],[-.31,1.05,.03],27);shot([-.90,1.11,.80],[-.31,1.05,.03],25,2.4);to(face,'frown',.35,.4)}else{shot([-.86,1.10,1.02],[-.32,1.03,.02],27);shot([-.76,1.09,1.02],[-.32,1.03,.02],25,2.4)}
+    await wait(.4);if(!i){clearTimeout(say.h);say(touch?'It is at her ear. Tap!':'It is at her ear. Press Space or click!')}await earSwat(i);await wait(.35);to(face,'frown',0,.5);atTV();say(i?'Missed. Again.':'Missed. Back to the game.');await wait(1.3);say('');await wait(i?.2:.6)}
+  // third time: no swat, only the frown
+  mo.mode='ear';shot([-.34,1.13,1.55],[-.30,1.02,.05],30);shot([-.40,1.12,.98],[-.31,1.07,.03],22,1.7);await wait(.4);to(face,'frown',1,.5);to(P,'tilt',-.10,.6);await wait(1.1);look.t.copy(headPt(-.5,1.55,.45));look.speed=9;say('Okay. That is it.');await wait(1.3);say('');
+  // controller aside, light on, up
+  paused=1;mo.mode='away';sClick();shot([.42,1.42,2.45],[-.35,.92,.15],44);moveHand('R',lap(-1),.5,V(0,.05,.03));to(P,'tilt',0,.4);{const a=padT.q.clone(),b=qe(0,.35,0);toV(padT.p,V(SX+.29,.475,.20),.6);tween(.6,k=>padT.q.copy(a).slerp(b,k))}await wait(.45);
+  sClick();lamp.on=.6;await wait(.06);lamp.on=.15;await wait(.07);tween(.3,k=>lamp.on=mix(.3,1,k));look.t.copy(BAT);look.speed=6;to(face,'frown',.55,.4);await stand();say('');roamOn()}
+
+/* ---- walking about ---- */
+function roamOn(){chCut(false);chap.keep=false;chap.roam=true;document.body.classList.add('ch1');P.hip.z=.62;startHunt('hands');hunt.wait=true;inp.ay=0;const R=chap.r={st:'bat',t:0,nag:0,kills:0,bites:0,spot:0,still:0,look:-9,way:null,wayT:0,help:''};
+  $('bHit').textContent='Swing';chKeys('<b>W A S D</b>or<b>arrows</b>walk<b>Space</b>or<b>click</b>swing<b>Drag</b>look');
+  R.help=touch?'Left thumb walks. Follow the yellow ring.':'Walk with the arrows or W A S D. Follow the yellow ring.';hint(R.help,4200);chGoal('Get the bat')}
+function roamOff(){chap.roam=false;chap.r=null;document.body.classList.remove('ch1');goalM.material.opacity=0;thumbOff();for(const l of leaf1){l.t=9;l.m.visible=false}}
+const roamGo=(st,d)=>{const R=chap.r;Object.assign(R,{st:'gap',next:st,t:d,nag:0})};
+const roamSay=(goal,help,ms=2600)=>{chGoal(goal);chap.r.help=help;chap.r.nag=0;hint(help,ms)};
+function roamBug(i,from){const b=bugs[i];letGo(b);breed(b,'plain');b.room='Hall';b.p.copy(from);b.v.set(0,0,0);b.st='fly';b.warned=false;b.g.visible=true;return b}
+// each one has its own habit. All four are things real mosquitoes do
+function roamStart(st){const R=chap.r;R.st=st;R.t=0;R.nag=0;
+  if(st==='face'){const b=R.b=roamBug(0,body(-.7,1.9,1.5));b.st='tease';b.t=ROAM.circle+2;roamSay('One in your face',touch?'It comes to you. Tap Swing when the ring turns red.':'It comes to you. Swing when the ring turns red.',3600)}
+  else if(st==='wall'){const b=R.b=roamBug(1,body(.4,1.8,1.0));R.spot=0;R.sit=false;roamSay('One on the wall','That one is tired. It landed on the wall. Walk up and hit it.',3200)}
+  else if(st==='plant'){const b=R.b=roamBug(2,body(.3,1.7,1.0));R.hid=false;roamSay('One in the plant','It is flying into my plant!',2200)}
+  else if(st==='bait'){const b=R.b=bugs[3];b.st='off';b.g.visible=false;R.come=false;R.still=0;R.armT=0;roamSay('One is hiding','Gone. But it can smell her breath. Stand still and it will come.',3600)}
+  else if(st==='sofa')roamSay('Back to the sofa','Silence! Now sit down and finish that race.',3000)}
+function roamBit(b){const R=chap.r;R.bites++;chOuch();b.warned=false;const pay=R.bites<4;if(pay)chLose(ROAM.bite);const how=touch?'Tap the big Swing button':'Press Space, or click';hint(R.bites>1?`${b.name} bit her. ${how} when the ring turns red.`:`${b.name} bit her. ${ROAM.bite} minutes of sleep gone.`,R.bites>1?3000:1800)}
+// every hit comes through here, from kill() in 11
+function roamKill(b){const R=chap.r;if(!R||b.st==='dead'||b.st==='off')return;letGo(b);b.st='dead';b.t=3;b.v.set((Math.random()-.5)*.5,.3,(Math.random()-.5)*.5);hunt.slow=.09;R.kills++;sChain(R.kills);
+  const s=R.st;if(R.cam)wait(.9).then(()=>chap.r===R&&baitOff(R));hint(s==='face'?`Got ${b.name}. Hello, bat.`:s==='wall'?`Goodbye, ${b.name}.`:s==='plant'?`Got it. Wait. Why is there old water in that pot?`:s==='arm'?`She zapped her own arm. Worth it.`:`Got ${b.name}.`,s==='plant'?2600:1500);
+  roamGo({face:'wall',wall:'plant',plant:'bait',bait:'sofa',arm:'sofa'}[s]||'sofa',s==='plant'?2.7:1.6)}
+// called by strike(): the plant and her own arm are not things the normal swing can hit
+function roamSwing(){const R=chap.r,b=R.b;if(R.st==='plant'&&R.hid&&Math.hypot(POT.x-pl.x,POT.z-pl.z)<ROAM.plant)wait(.2).then(()=>{if(chap.r!==R||!R.hid)return;R.hid=false;R.out=true;noise(.3,1700,1.1);noise(.2,500,.8);hunt.shake=.015;for(const l of leaf1){l.t=0;l.m.visible=true;l.m.position.copy(POT).add(V((Math.random()-.5)*.4,(Math.random()-.3)*.4,(Math.random()-.5)*.3));l.v.set((Math.random()-.5)*1.6,1+Math.random(),(Math.random()-.2)*1.6)}
+      b.st='tease';b.warned=false;b.t=4.2;b.g.visible=true;b.p.copy(POT);b.v.set(-1,1.2,1);roamSay('There it is!','Found it! Swing!',1500)});
+  else if(R.st==='arm')wait(.18).then(()=>{if(chap.r===R&&R.st==='arm'&&b.st==='sit'){zapFx(b);flinch.v+=3;roamKill(b)}})}
+function roamFly(b,c,k,mx,dt){const t=T+b.seed;c=c.clone().add(V(.06*Math.sin(t*5.1),.05*Math.sin(t*6.7),.06*Math.sin(t*4.3)));b.v.addScaledVector(c.sub(b.p),k*dt).multiplyScalar(Math.exp(-dt*5));const l=b.v.length();if(l>mx)b.v.multiplyScalar(mx/l);b.p.addScaledVector(b.v,dt);b.g.position.copy(b.p);if(l>.03)b.g.quaternion.slerp(qe(-.15,Math.atan2(b.v.x,b.v.z),0),1-Math.exp(-dt*7));b.w.forEach(([w,s])=>w.rotation.z=s*(.35+.75*Math.sin(t*95)))}
+// circles her face, then dives at her neck
+function roamTease(b,dt){const t=T+b.seed,D=NIGHTS[CH].dive;b.t-=dt;if(b.t<D){const q=1-cl(b.t/D);b.warned=true;roamFly(b,body(-mix(.30,.17,q),1.43,mix(.52,.22,q)),30,1.5,dt)}else roamFly(b,body(-.10+.30*Math.sin(t*1.25),1.42+.13*Math.sin(t*1.8),.56+.08*Math.sin(t*2.2)),18,1.7,dt);
+  if(b.t<0&&!(sw&&sw.b===b)){roamBit(b);b.t=ROAM.circle+D;b.v.add(V(0,1,0))}}
+function roamStep(dt){const R=chap.r;if(!chap.roam||!R)return;hunt.charge=hunt.cap;R.t-=dt;const b=R.b,sp=Math.hypot(pl.vx,pl.vz);let goal=null,label='';
+  for(const l of leaf1)if(l.t<2.5){l.t+=dt;l.v.y-=3*dt;l.v.multiplyScalar(Math.exp(-dt*1.6));l.m.position.addScaledVector(l.v,dt);l.m.rotation.x+=dt*5;l.m.rotation.z+=dt*3;if(l.m.position.y<.03||l.t>=2.5){l.t=9;l.m.visible=false}}
+  if(R.st==='gap'){if(R.t<0)roamStart(R.next)}
+  else if(R.st==='bat'){goal=[BATP.x+.12,BATP.z];label='Bat';if(Math.hypot(goal[0]-pl.x,goal[1]-pl.z)<.5){hunt.kind='bat';batHeld=batTwist=1;cable.visible=false;batLed.color.set(0x35ff6a);ledHalo.material.color.set(0x35ff6a);moveHand('R',huntHand('R'),.35);moveHand('L',huntHand('L'),.35);sClick();tone(300,.5,.07,'sawtooth',.05,900);hint('The bat. Fully charged.',1300);chGoal('');roamGo('face',1.0)}}
+  else if(R.st==='face'){roamTease(b,dt)}
+  else if(R.st==='wall'){const s=SPOTS[WALLS1[R.spot%WALLS1.length]];goal=[s.p.x+s.n.x*.72,s.p.z+s.n.z*.72];label='On the wall';
+    if(R.sit&&b.st!=='sit'){R.sit=false;letGo(b);R.spot++;b.st='fly';hint('Missed! It moved.',1200)}
+    else if(R.sit){b.g.position.copy(b.p);b.g.quaternion.slerp(sitQ(s.n),1-Math.exp(-dt*9));b.w.forEach(([w,q])=>w.rotation.z=q*-.25);if(Math.hypot(b.p.x-pl.x,b.p.z-pl.z)<.9&&sp>2.1){b.st='fly';hint('Too fast. It felt the wind. Walk, do not run.',1800);R.sit=false;letGo(b);R.spot++}}
+    else{const c=s.p.clone().addScaledVector(s.n,.024);roamFly(b,c,20,2.1,dt);if(b.p.distanceTo(c)<.12){b.p.copy(s.p).addScaledVector(s.n,.018);b.v.set(0,0,0);b.st='sit';b.spot=s;s.by=b;R.sit=true}}}
+  else if(R.st==='plant'){if(b.st==='tease')roamTease(b,dt);else{goal=[1.92,-.66];label='Plant';if(!R.hid){roamFly(b,POT,20,2.2,dt);if(b.p.distanceTo(POT)<.2){R.hid=true;R.rust=.2;b.st='off';b.g.visible=false;noise(.2,1800,.5);roamSay('Hit the plant','They love dark, damp places. Walk over and hit the plant.',3400)}}
+      else if((R.rust-=dt)<0){R.rust=1.3+Math.random();const v=.05+.10*Math.exp(-Math.hypot(POT.x-pl.x,POT.z-pl.z));tone(560,.35,v,'sawtooth',0,600);noise(.12,2200,v*2)}}}
+  else if(R.st==='bait'){const arm=hand.L.out.p.clone().add(V(0,.035,0));
+    if(!R.come){R.still=sp<.2&&!sw?R.still+dt:0;if(R.still>ROAM.still){R.come=true;Object.assign(roamBug(3,body(1.3,1.9,.9)),{seed:3});baitOn(R);chGoal('Do not move');R.help='Do not move. Let it land.';hint('Here it comes. Do not move.',2000)}}
+    else if(sp>.45){R.come=false;baitOff(R);R.still=-.4;b.st='off';b.g.visible=false;chGoal('Stand still');hint('She moved. It got scared.',1500)}
+    else{roamFly(b,arm,12,.95,dt);if(b.p.distanceTo(arm)<.17){R.st='arm';b.st='sit';b.v.set(0,0,0);R.armT=ROAM.arm;roamSay('On her arm!',touch?'It is on her arm. Swing!':'It is on her arm. Space or click!',2000)}}}
+  else if(R.st==='arm'){b.p.copy(hand.L.out.p).add(V(0,.030,0));b.g.position.copy(b.p);b.w.forEach(([w,q])=>w.rotation.z=q*-.25);R.armT-=dt;if(b.st==='sit'&&!sw&&(R.armT<0||sp>.6)){if(R.armT<0)roamBit(b);else hint('She moved. It got scared.',1500);R.st='bait';R.come=false;baitOff(R);R.still=-1;b.st='off';b.g.visible=false;chGoal('Stand still')}}
+  else if(R.st==='sofa'){goal=SOFA1;label='Sofa';if(Math.hypot(goal[0]-pl.x,goal[1]-pl.z)<.42){R.st='end';roamEnd();return}}
+  if(chap.r!==R||!chap.roam)return;
+  // stuck for a while: say it again
+  if((R.nag+=dt)>ROAM.nag){R.nag=0;if(R.st!=='gap'&&R.st!=='end')hint(R.help,2600)}
+  // the view turns to the next thing by itself, so forward is nearly always right. Dragging, or walking sideways, takes over
+  if(inp.drag)R.look=T;let a=null;if(goal){if((R.wayT-=dt)<0||!R.way){R.wayT=.2;R.way=way1([pl.x,pl.z],goal)}const w=R.way;a=wrap(Math.atan2(w[0]-pl.x,w[1]-pl.z)-pl.cy);const side=Math.abs(inp.sx)>.45||K.KeyA||K.KeyD||K.ArrowLeft||K.ArrowRight||K.KeyS||K.ArrowDown||inp.sz<-.3;
+    if(!side&&T-R.look>1.6&&Math.hypot(w[0]-pl.x,w[1]-pl.z)>.25)pl.cy+=a*(1-Math.exp(-dt*(sp>.3?2.8:1.5)));
+    goalM.position.x=goal[0];goalM.position.z=goal[1]}else R.way=null;
+  goalM.material.opacity+=((goal?.55+.35*Math.sin(T*5):0)-goalM.material.opacity)*(1-Math.exp(-dt*8));goalM.scale.setScalar(1+.10*Math.sin(T*5));chArrow(a||0,label,a===null||Math.abs(a)<.5)}
+
+// she holds her arm out as bait, and the view comes round to the front so the landing can be seen
+const baitArm=()=>mk(body(.13,1.17+.004*Math.sin(T*1.9),.36),bdir(-.75,.10,.65),V(0,-1,0),bdir(.9,-.8,-.1),[.25,.28,.33,.38],.25);
+function baitOn(R){let best=null,bd=0;for(const o of[.75,-.75,.4,-.4,1.1,-1.1,1.5,-1.5,2,-2]){const y=P.yaw+o,d=camRay(pl.x,pl.z,Math.sin(y),Math.cos(y),1.6);if(d>bd+.15){bd=d;best=y}}R.cam={y:best,d:Math.min(1.25,bd-.2)};camSave.p.copy(camera.position);R.camK=0;R.camL=cam.l.clone();moveHand('L',baitArm,.5)}
+function baitOff(R){if(!R.cam)return;R.cam=null;hunt.blend=0;camSave.p.copy(cam.p);camSave.l.copy(cam.l);camSave.f=cam.f;moveHand('L',huntHand('L'),.4)}
+function roamCam(dt){const R=chap.r;if(!R||!R.cam)return false;R.camK=Math.min(1,R.camK+dt/.9);const k=ease(R.camK),c=R.cam;cam.p.copy(camSave.p).lerp(V(pl.x+Math.sin(c.y)*c.d,1.52,pl.z+Math.cos(c.y)*c.d),k);cam.l.copy(R.camL).lerp(body(.04,1.30,.16),k);cam.f=mix(54,42,k);hunt.shake*=Math.exp(-dt*9);camera.position.copy(cam.p).add(V(Math.sin(T*71),Math.sin(T*83),0).multiplyScalar(calm?0:hunt.shake));camera.lookAt(cam.l);
+  camera.fov=Math.atan(Math.tan(cam.f*Math.PI/360)*Math.max(1,Math.min(1.45,.80/camera.aspect)))*360/Math.PI;camera.updateProjectionMatrix();lampL.position.set(pl.x+Math.sin(c.y)*.8,2.48,pl.z+Math.cos(c.y)*.8);lampL.target.position.set(pl.x,pl.y,pl.z);return true}
+
+/* ---- back to the race, and the last one lands before her eyes ---- */
+async function roamEnd(){hunt.over=true;chArrow(0,'',true);chGoal('');await fade(1,.35);roamOff();hunt.over=false;hunt.on=false;sw=null;bugs.forEach(b=>{letGo(b);b.st='off';b.g.visible=false});ring.material.opacity=0;spark.visible=false;document.body.classList.remove('hunting');for(const i of['pads','keys','climb','way','chWay','chKeys'])$(i).hidden=true;
+  for(const m of[lamp.pole,lamp.shade0,lamp.bulb0,lamp.chain,lamp.knob,lampHalo])m.visible=true;lampL.position.set(-1.06,1.68,.05);lampL.target.position.set(-.75,0,.95);lightStage(0);hunt.dark=hunt.darkTo=0;amb.color.copy(ambBase);mos.visible=true;
+  await tvAct();chGoal('Finish the race');chKeys('<b>A</b><b>D</b>or<b>arrows</b>steer<b>Space</b>or<b>click</b>swat')}
+
+/* ---- the thumb: touch anywhere on the left half and the stick appears there ---- */
+let thumb=null;const thumbOff=()=>{thumb=null;inp.sx=inp.sz=0;const e=$('walk');e.style.left=e.style.top=e.style.bottom='';e.querySelector('i').style.transform=''};
+$('stage').addEventListener('pointerdown',e=>{if(!chap.roam||halt)return;
+  if(e.pointerType==='mouse'){thumb&&thumbOff();chap.clk=e.button===0?[e.clientX,e.clientY,performance.now()]:null;return}
+  if(thumb||e.clientX>innerWidth*.5)return;const el=$('walk'),r=el.offsetWidth/2;thumb=[e.clientX,e.clientY,e.pointerId];Object.assign(el.style,{left:Math.max(4,e.clientX-r)+'px',top:Math.min(innerHeight-2*r-4,e.clientY-r)+'px',bottom:'auto'})});
+addEventListener('pointermove',e=>{if(!thumb||e.pointerId!==thumb[2])return;let x=(e.clientX-thumb[0])/46,y=(e.clientY-thumb[1])/46;const l=Math.hypot(x,y);if(l>1){x/=l;y/=l}inp.sx=l<.18?0:x;inp.sz=l<.18?0:-y;$('walk').querySelector('i').style.transform=`translate(${x*36}px,${y*36}px)`});
+for(const k of['pointerup','pointercancel'])addEventListener(k,e=>{if(thumb&&e.pointerId===thumb[2])thumbOff();if(chap.clk&&e.pointerType==='mouse'){const c=chap.clk;chap.clk=null;if(chap.roam&&k==='pointerup'&&Math.hypot(e.clientX-c[0],e.clientY-c[1])<10&&performance.now()-c[2]<450)strike('hit')}});
 
 // ===== src/12-rig-view.js =====
 /* ============================================================
@@ -2523,7 +2632,7 @@ $('rigb').onclick=()=>{rigOn=!rigOn;$('rigb').setAttribute('aria-pressed',rigOn)
 /* go: build both lighting set-ups now, so nothing stutters later */
 for(const h of[1,0]){lightStage(h);renderer.compile(scene,camera)}
 reset();drawTV(0);chClear();
-nightRow();window.__g={get bz(){return bz},get AC(){return AC},get near(){return camera.near},chap,mozz,hearts3:()=>flyHp(),startChap,chMenu,SPOT3,NEST,PHONE,BOX,swarm,darkHit,work,PLACES,setPlace,workOpen,takeJob,jobEnd,offers,ROOMS,PASS,roomAt,camWalls,pauseOn,pauseOff,playing,get halt(){return halt},gear,useGear,gearDrop,props,knock,smash,bill,vigil,lastShow,lastBegin,packLast,readLast,waveRules,waveBugs,duel,duelBegin,duelShow,packRun,readRun,dareIn,get ghost(){return ghost},openCert,licence,level,todo,titles,photoOf:()=>photo,interlude,tvAct,bedAct,steerIn,race,get act(){return act},set skipQuiet(v){skipQuiet=v},setNight,save,NIGHTS,win,lose,queenIn,ls:lightStage,hunt,pl,inp,K,bugs,strike,hop,quick,alive,cand:()=>candidate(),aimPoint,solids,SPOTS,climbs,free,P,cam,face,look,hand,feet,mo,lamp,shot,tick,drawTV,renderer,scene,camera,story,goBat,goHands,bones,orbit,get T(){return T},stop:false,render:()=>{drawTV(.05);if(rigOn)rigDraw();renderer.render(scene,camera)}};
+nightRow();window.__g={way1,ROAM,POT,get bz(){return bz},get AC(){return AC},get near(){return camera.near},chap,mozz,hearts3:()=>flyHp(),startChap,chMenu,SPOT3,NEST,PHONE,BOX,swarm,darkHit,work,PLACES,setPlace,workOpen,takeJob,jobEnd,offers,ROOMS,PASS,roomAt,camWalls,pauseOn,pauseOff,playing,get halt(){return halt},gear,useGear,gearDrop,props,knock,smash,bill,vigil,lastShow,lastBegin,packLast,readLast,waveRules,waveBugs,duel,duelBegin,duelShow,packRun,readRun,dareIn,get ghost(){return ghost},openCert,licence,level,todo,titles,photoOf:()=>photo,interlude,tvAct,bedAct,steerIn,race,get act(){return act},set skipQuiet(v){skipQuiet=v},setNight,save,NIGHTS,win,lose,queenIn,ls:lightStage,hunt,pl,inp,K,bugs,strike,hop,quick,alive,cand:()=>candidate(),aimPoint,solids,SPOTS,climbs,free,P,cam,face,look,hand,feet,mo,lamp,shot,tick,drawTV,renderer,scene,camera,story,goBat,goHands,bones,orbit,get T(){return T},stop:false,render:()=>{drawTV(.05);if(rigOn)rigDraw();renderer.render(scene,camera)}};
 if(!window.__manual)requestAnimationFrame(t=>{last=t;requestAnimationFrame(frame)});
 $('start').disabled=false;$('start').textContent='Start the story';$('quick').hidden=false;chRow();
 $('start').onclick=()=>{chap.lost=0;startChap(1)};

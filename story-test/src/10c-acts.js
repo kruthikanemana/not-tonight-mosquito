@@ -5,7 +5,7 @@
    Off to bed: lights out, eyes closed, and then the neck.
    Either way the rest come back and the hunt goes on.
    ============================================================ */
-const ACTS={get swats(){return 3},laneTime:1.25,hover:1.7,dents:4,ear:[1.9,1.7,1.5]}; // swats to win, seconds between cars, seconds to swat, crashes before a moon is lost, seconds per ear
+const ACTS={get swats(){return chap.on?2:3},laneTime:1.25,hover:1.7,dents:4,ear:[1.9,1.7,1.5]}; // swats to win, seconds between cars, seconds to swat, crashes before a moon is lost, seconds per ear
 let act=null,skipQuiet=false;
 const fade=(v,d=.45)=>{$('fade').style.transitionDuration=d+'s';$('fade').style.opacity=v;return wait(d+.05)};
 const bedCol=bedP.color.clone(),warmCol=lampL.color.clone(),moonCol=new THREE.Color(0xc4d2ff),holdBat=()=>mk(body(-.30,1.00+.008*Math.sin(T*1.9),.20),bdir(.05,-.12,1),bdir(1,0,-.05),bdir(-.8,-.8,-.2),[1.25,1.3,1.35,1.4],.9);
@@ -42,13 +42,13 @@ function raceStep(dt){race.shake*=Math.exp(-dt*6);const k=(K.KeyD||K.ArrowRight?
 const acts=()=>{$('actT').textContent=act?.kind==='tv'?'Swat it '+(ACTS.swats-act.hits)+' more':act?.kind==='bed'?'Slap it '+(ACTS.swats-act.hits)+' more':'';pips('actP',act?act.hits:0,ACTS.swats);$('actD').textContent=act?.kind==='tv'?`Crashes ${race.dents} of ${ACTS.dents}`:''};
 async function tvAct(){const b=hunt.kind;await fade(1);seat();hunt.kind=b;face.smile=.9;lightStage(0);padT.p.set(SX,1.035,.475);padT.q.copy(qe(.10,0,0));bones.head.scale.setScalar(.01);P.pitch=-.06;P.sp=.10;pad.position.copy(padT.p);pad.quaternion.copy(padT.q);makeHand('L',grip(1));makeHand('R',grip(-1));settle();
   Object.assign(race,{on:true,cars:[],next:2.2,dents:0,shake:0});steerT=0;P.steer=0;steerIn.held=false;cam.free=true;mo.mode='act';mo.c=V(.6,1.9,1.6);mo.p.copy(mo.c);mo.loud=0;mos.scale.setScalar(2.6);
-  act={kind:'tv',hits:0,st:'gone',t:chap.on?1.8:3.2,done:false,step:tvStep,hit:tvSwat};$('acts').hidden=false;acts();await fade(0);hint(chap.on?touch?'Slide your finger to steer.':'A and D to steer.':touch?'Hold left or right to steer. Dodge the cars.':'A and D, or the mouse, to steer. Dodge the cars.',3000)}
+  act={kind:'tv',hits:0,st:'gone',t:chap.on?1.8:3.2,done:false,step:tvStep,hit:tvSwat};$('acts').hidden=false;acts();await fade(0);hint(chap.on?touch?'Slide your finger to steer.':'Steer with the arrows, or A and D.':touch?'Hold left or right to steer. Dodge the cars.':'A and D, or the mouse, to steer. Dodge the cars.',3000)}
 function tvStep(dt){eyeP.set(SX,1.27,.0);amb.intensity=1.15;const as=camera.aspect,h=1.04/2.86;camera.position.copy(eyeP).add(V(Math.sin(T*63),Math.sin(T*71),0).multiplyScalar(calm?0:.012*race.shake));camera.lookAt(-.15,1.00,2.87);camera.fov=Math.atan(Math.max(h/as,.44))*360/Math.PI;camera.updateProjectionMatrix();
   raceStep(dt);const a=act;a.t-=dt;look.t.set(-.1,1.28,2.87);
   // a point on the line from her eyes to the picture, near enough to be in the way
   const near=(px,py,k=.56)=>{const p=tvAt(px,py);return eyeP.clone().add(p.sub(eyeP).setLength(k))};
   if(a.st==='gone'){mo.c.copy(near(320+560*Math.sin(T*.7),-60,.95));mo.loud=.12;if(a.t<0&&!a.done){a.st='drift';a.t=(chap.on?1:1.5)+Math.random()*(chap.on?.6:1);if(!a.said&&!chap.on){a.said=1;to(face,'smile',0,.3);to(face,'frown',.7,.4);hint('Oh, come on. Move!',1500)}}}
-  else if(a.st==='drift'){mo.c.copy(near(320+230*Math.sin(T*1.9),180+110*Math.sin(T*2.7)));mo.loud=.6;if(a.t<0){a.st='block';a.t=chap.on?[2.4,1.8,1.5][a.hits]:ACTS.hover;a.fake=chap.on&&a.hits===2&&a.faked!==a.hits;if(a.fake){a.faked=a.hits;a.t=.42}const c=race.cars.find(c=>c.d>2);a.at=[320+(c?c.l*60:P.steer*110),c?190:250]}}
+  else if(a.st==='drift'){mo.c.copy(near(320+230*Math.sin(T*1.9),180+110*Math.sin(T*2.7)));mo.loud=.6;if(a.t<0){a.st='block';a.t=chap.on?[2.6,2.0][a.hits]:ACTS.hover;a.fake=chap.on&&a.hits===1&&a.faked!==a.hits;if(a.fake){a.faked=a.hits;a.t=.42}const c=race.cars.find(c=>c.d>2);a.at=[320+(c?c.l*60:P.steer*110),c?190:250]}}
   else if(a.st==='block'){mo.c.copy(near(a.at[0]+14*Math.sin(T*5),a.at[1]+10*Math.sin(T*6)));mo.loud=chap.on?0:1;if(a.t<0){a.st='drift';a.t=(a.fake?.6:chap.on?.8:1.3)+Math.random()*(chap.on?.5:1);if(a.fake)hint('It tricked me! It only pretended.',1500)}}
   else if(a.st==='fall'){mo.c.copy(mo.p).add(V(0,-.5,0));mo.loud=0}
   if(chap.on){chTv(a);if(a.st==='drift')mo.loud=1}$('tap').hidden=chap.on&&a.hits?a.done:a.st!=='block';$('tap').textContent='Swat!';ringAt(mo.p,a.st==='block'?a.t/ACTS.hover:-1,.42)}
@@ -58,7 +58,7 @@ function tvSwat(direct){const a=act;if(a.done||a.st==='fall'||a.busy)return;cons
   moveHand('R',()=>mk(mo.p.clone().add(V(-.03,-.09,.02)),V(.15,.9,.25),V(.2,0,.95),V(-.8,-.6,-.1),[.10,.08,.10,.14],.05),.10).then(()=>{if(act===a)moveHand('R',grip(-1),.35)});
   if(!ok){hint(chap.on?'Too soon. It was still buzzing.':'Too soon. Wait for the ring.',900);a.t=Math.max(a.t,.5);return}
   a.hits++;sSlap();sChain(a.hits);flash.position.copy(mo.p);flash.material.color.set(0xffe2b0);tween(.3,k=>flash.material.opacity=(1-k)*.5,t=>t);acts();
-  if(a.hits<ACTS.swats){mo.v.set((Math.random()-.5)*5,2.5,2);a.st='gone';a.t=chap.on?.7:2+Math.random();hint((chap.on?['','Got it! It is still moving.','Last one. Do not trust it.']:['','Got it! It is still moving.','Once more!'])[a.hits],1100)}
+  if(a.hits<ACTS.swats){mo.v.set((Math.random()-.5)*5,2.5,2);a.st='gone';a.t=chap.on?.7:2+Math.random();hint((chap.on?['','Got it! No. It is still moving. Do not trust it.']:['','Got it! It is still moving.','Once more!'])[a.hits],1100)}
   else if(chap.on)chOneEnd(a);else{a.st='fall';a.done=true;race.cars.length=0;tvDone(a)}}
 async function tvDone(a){hunt.kills++;duelKill();save.paths.game=true;count('kills');to(face,'frown',0,.3);to(face,'smile',1,.4);sWin();hint('Got it! Clear road at last.',1900);await wait(3.2);if(act!==a)return;mo.loud=0;const n=hunt.stash.length;a.st='gone';a.t=99;mo.p.set(-.9,1.5,.6);mo.loud=1;say('Zzzzzzz');await wait(1.1);if(act!==a)return;say('');
   backToHunt(-1.0,1.05,.75,n===1?'One more was hiding. Finish it.':n+' more were hiding. Finish this.')}
