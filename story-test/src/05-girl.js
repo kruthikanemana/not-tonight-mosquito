@@ -140,7 +140,7 @@ const pad=new THREE.Group();{const w=mat(0xeef0f2,.35),k=mat(0x20262b,.5),o={to:
 const mos=new THREE.Group();const wings=[];{const b=mat(0x4b3a34,.6),st=mat(0xe8dccb,.7),o={to:mos,cast:false};
   add(ball(.0052,.0056,.0058,12),b,[0,0,0],o);add(ball(.0032,.0034,.0034,10),b,[0,-.001,.0078],o);add(tube([[0,0,-.004],[0,-.003,-.011],[0,-.0075,-.020]],t=>[.0032*(1.1-t*.6),.0032*(1.1-t*.6)],8,8),b,[0,0,0],o);for(let i=0;i<3;i++)add(ball(.0034-.0004*i,.0034-.0004*i,.0011,8),st,[0,-.0022-.0018*i,-.009-.0035*i],o);
   add(tube([[0,-.002,.010],[0,-.006,.015],[0,-.012,.019]],()=>[.0005,.0005],5,5),b,[0,0,0],o);for(const s of[1,-1]){add(ball(.0015,.0015,.0015,8),glow(0xff5a3c),[.0022*s,.0004,.0096],o);
-    for(let i=0;i<3;i++)add(tube([[.002*s,-.003,.003-.004*i],[.011*s,.004,.006-.007*i],[.016*s,-.012,.009-.010*i],[.020*s,-.021,.010-.012*i]],()=>[.0005,.0005],10,4),b,[0,0,0],o);
+    for(let i=0;i<3;i++)add(tube(i>1?[[.002*s,-.003,-.005],[.012*s,.006,-.012],[.015*s,-.001,-.022],[.017*s,.010,-.031]]:[[.002*s,-.003,.003-.004*i],[.011*s,.004,.006-.007*i],[.016*s,-.012,.009-.010*i],[.020*s,-.021,.010-.012*i]],()=>[.0005,.0005],10,4),b,[0,0,0],o);
     const w=new THREE.Group();w.position.set(.002*s,.004,-.001);mos.add(w);add(grid(4,8,(u,v)=>[s*.021*v,0,-.004*v+(u-.5)*.010*Math.sin(Math.PI*Math.pow(cl(v),.6))-.004*v]),glow(0xcfe6ff,{transparent:true,opacity:.42,side:THREE.DoubleSide,depthWrite:false}),[0,0,0],{to:w,cast:false});wings.push([w,s])}
   scene.add(mos)}
 const bugBody=bakeGroup(mos,[],.6),bugWing=wings.map(([w,s])=>[w.children[0],w.position,s]);bugBody.castShadow=false;

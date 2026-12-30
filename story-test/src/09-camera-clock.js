@@ -9,12 +9,12 @@ function mosquito(dt){let c;const t=T;
   else if(mo.mode==='flee')c=headPt(-.75,1.85,.7);
   else if(mo.mode==='act')c=mo.c.clone();
   else c=V(-1.5+.5*Math.sin(t*.7),1.95+.15*Math.sin(t*1.1),1.5+.5*Math.cos(t*.6));
-  c.add(V(.012*Math.sin(t*17),.012*Math.sin(t*23),.012*Math.sin(t*19)));
+  c.add(jink(t*1.6,.014));
   const k=mo.mode==='ear'?42:mo.mode==='flee'?60:mo.mode==='act'?46:16;mo.v.addScaledVector(c.sub(mo.p),k*dt).multiplyScalar(Math.exp(-dt*6.5));mo.p.addScaledVector(mo.v,dt);mos.position.copy(mo.p);
   if(mo.v.length()>.02){const y=Math.atan2(mo.v.x,mo.v.z);const q=qe(-.15,y,cl(mo.v.x*.4,-.5,.5));mos.quaternion.slerp(q,1-Math.exp(-dt*7))}
-  wings.forEach(([w,s])=>w.rotation.z=s*(.35+.75*Math.sin(t*95)));
+  wingsDo(wings,true);
   const vt=mo.mode==='act'?mo.loud:mo.mode==='ear'?1:mo.mode==='tease'?.4:mo.mode==='flee'?.3:.0;mo.vol+=(vt-mo.vol)*(1-Math.exp(-dt*5));
-  if(bz&&AC){const n=AC.currentTime;bz.g.gain.setTargetAtTime(ff>1?0:mo.vol*.17,n,.03);const f=560+70*Math.sin(t*2.7)+45*Math.sin(t*7.1)+mo.v.length()*60;bz.o.forEach(([o,m])=>o.frequency.setTargetAtTime(f*m,n,.02));if(bz.pn.pan)bz.pn.pan.setTargetAtTime(mo.mode==='act'?mo.pan||0:mo.mode==='ear'?.75:.2*Math.sin(t),n,.05);eng.eg.gain.setTargetAtTime(paused||ff>1?0:.045,n,.1);eng.e.frequency.setTargetAtTime(62+10*Math.sin(t*.7),n,.1)}}
+  if(bz&&AC){const n=AC.currentTime;bz.g.gain.setTargetAtTime(ff>1?0:mo.vol*.17,n,.03);const f=490+60*Math.sin(t*2.7)+45*Math.sin(t*7.1)+mo.v.length()*60;bz.o.forEach(([o,m])=>o.frequency.setTargetAtTime(f*m,n,.02));if(bz.pn.pan)bz.pn.pan.setTargetAtTime(mo.mode==='act'?mo.pan||0:mo.mode==='ear'?.75:.2*Math.sin(t),n,.05);eng.eg.gain.setTargetAtTime(paused||ff>1?0:.045,n,.1);eng.e.frequency.setTargetAtTime(62+10*Math.sin(t*.7),n,.1)}}
 const cam={p:V(.16,1.62,-1.33),l:V(-.16,1.04,1.9),f:50,follow:null},orbit={x:0,y:0,tx:0,ty:0};
 function shot(p,l,f,d=0){cam.follow=null;const me=shot.n=(shot.n||0)+1,a=cam.p.clone(),b=cam.l.clone(),c=cam.f;if(!d){cam.p.set(...p);cam.l.set(...l);cam.f=f;return wait(0)}return tween(d,k=>{if(shot.n!==me)return;cam.p.copy(a).lerp(V(...p),k);cam.l.copy(b).lerp(V(...l),k);cam.f=mix(c,f,k)})}
 function cameraStep(dt){const k=1-Math.exp(-dt*6);orbit.x+=(orbit.tx-orbit.x)*k;orbit.y+=(orbit.ty-orbit.y)*k;const o=cam.p.clone().sub(cam.l);o.applyQuaternion(Q().setFromAxisAngle(Y,orbit.x));o.y+=orbit.y*o.length();
@@ -34,7 +34,7 @@ function tick(dt){T+=dt;
   if(padMode===0){pad.position.copy(padT.p).add(V(P.steer*.012,.003*Math.sin(T*2.2),0));pad.quaternion.copy(padT.q).multiply(qe(0,0,-P.steer*.16+padDip*.22))}
   if(hunt.on)play(dt);pose(dt);if(hunt.on)huntCam(dt);else{mosquito(dt);cameraStep(dt)}
   const f=.86+.10*Math.sin(T*2.7)+.07*Math.sin(T*7.3)+.05*Math.sin(T*13.1);const w=.5+.5*Math.sin(T*.9)*Math.sin(T*.37);tvCol.setRGB(mix(.62,1,w),mix(.62,.66,w),mix(1,.78,w));tvL.color.copy(tvCol);tvL.intensity=(paused?11:29)*f*LIT.tv;
-  lampL.intensity=(hunt.on?LIT.ride:11)*lamp.on;lampP.intensity=LIT.lamp*lamp.on;lamp.shade.emissiveIntensity=1.15*lamp.on;lampHalo.material.opacity=.42*lamp.on;lamp.bulb.color.setRGB(mix(.05,1,lamp.on),mix(.045,.8,lamp.on),mix(.03,.5,lamp.on));amb.intensity=mix(.55,hunt.on?LIT.amb:1.0,lamp.on);if(hunt.on){nightLight(dt);chLight()}else if(act)act.step(dt);
+  lampL.intensity=(hunt.on?LIT.ride:11)*lamp.on;lampP.intensity=LIT.lamp*lamp.on;lamp.shade.emissiveIntensity=1.15*lamp.on;lampHalo.material.opacity=.42*lamp.on;lamp.bulb.color.setRGB(mix(.05,1,lamp.on),mix(.045,.8,lamp.on),mix(.03,.5,lamp.on));amb.intensity=mix(.55,hunt.on?LIT.amb:1.0,lamp.on);dropStep(dt);smokeStep(dt);bitStep(dt);if(hunt.on){nightLight(dt);chLight();chap.free?.light?.(dt)}else if(act)act.step(dt);
   const l=.55+.45*Math.sin(T*3);ledHalo.material.opacity=batHeld?.35:l;
   for(const h of halos){const pq=h.parent===bat?bat.quaternion.clone().invert():Q();h.quaternion.copy(pq.multiply(camera.quaternion))}
 }

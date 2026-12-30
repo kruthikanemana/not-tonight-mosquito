@@ -31,13 +31,13 @@ h1{font:400 clamp(44px,12vw,92px)/.94 "Lilita One",Impact,sans-serif;margin:0;ma
 </style>
 <section id="title"><h1>Not tonight, mosquito</h1>
 <p id="lead">A story in chapters. Sound on, headphones if you have them.</p>
-<button class="go" id="start" disabled>Loading</button><div id="chRow" hidden></div><button id="quick" hidden>Practice: the old levels</button></section>
+<button class="go" id="start" disabled>Loading</button><div class="dif"><div id="chDiff"></div><span id="chDiffT"></span></div><div id="chRow" hidden></div><button id="quick" hidden>Practice: the old levels</button></section>
 
 <style>
 #top{position:fixed;top:12px;right:12px;display:flex;gap:8px}
 #top button{background:#0b1a20cc;border-radius:12px;padding:8px 14px;font-size:14px}
 #top button[aria-pressed=true]{background:var(--cream);color:#12252c}
-#say{position:fixed;left:0;right:0;bottom:calc(5vh + 104px);text-align:center;padding:0 20px;font-size:19px;text-shadow:0 2px 8px #000;pointer-events:none;transition:opacity .25s}
+#say{position:fixed;left:0;right:0;bottom:calc(5vh + 104px);text-align:center;padding:0 20px;font-size:19px;text-shadow:0 0 3px #000,0 1px 4px #000,0 2px 10px #000;pointer-events:none;transition:opacity .25s}
 #tap{position:fixed;left:50%;bottom:calc(5vh + 22px);transform:translateX(-50%);background:var(--coral);color:#2a0d05;font:400 25px/1 "Lilita One",Impact,sans-serif;padding:15px 34px;border-radius:16px;animation:pop .5s infinite alternate}
 @keyframes pop{to{transform:translateX(-50%) scale(1.07)}}
 #rig{position:fixed;left:12px;top:66px;max-width:250px;background:#0b1a20d9;border-radius:12px;padding:10px 14px;font-size:14px;pointer-events:none}
@@ -130,7 +130,7 @@ body.replaying :is(#hud,#pads,#keys,#way,#chain,#climb,#use,#tag,#say,#top){visi
 @media (max-width:620px){#chain{top:168px}body.hunting #rigb{display:none}}
 /* chapters */
 body.story #rigb,body.story #hud,body.story #tag,body.story #keys,body.story #acts{display:none!important}
-#chHud{position:fixed;left:14px;top:12px;pointer-events:none;text-shadow:0 2px 6px #000;max-width:52vw}#chGoal{font:400 22px/1.15 "Lilita One",Impact,sans-serif}#chLost{font-size:14px;color:#ffd257}
+#chHud{position:fixed;left:14px;top:12px;pointer-events:none;text-shadow:0 0 3px #000,0 1px 4px #000,0 2px 8px #000;max-width:52vw}#chGoal{font:400 22px/1.15 "Lilita One",Impact,sans-serif}#chLost{font-size:14px;color:#ffd257}
 #chMeters{margin-top:8px;width:170px;font-size:13px}#chMeters i{display:block;height:9px;border-radius:5px;background:#fff1dc2e;overflow:hidden;margin-top:3px}#chB1{display:block;height:100%;background:#7fe0b0;transform-origin:left;transform:scaleX(0)}#chB1.hot{background:#ff5a4a}
 #chDrops{display:none;gap:6px;margin:8px 0 0}body.ch3 #chDrops{display:flex}#chDrops i{width:15px;height:15px;margin:0;border-radius:0 50% 50% 50%;transform:rotate(45deg);background:#fff1dc2e}#chDrops i.on{background:#ff3b3b}
 #chCard{position:fixed;inset:0;z-index:3;background:#050b10;display:grid;place-content:center;justify-items:center;text-align:center;gap:8px;padding:24px;cursor:pointer}#cardN{font-weight:800;color:#ffd257;font-size:17px}#cardT{font:400 clamp(38px,10vw,76px)/1 "Lilita One",Impact,sans-serif;margin:0}#cardA{font:400 24px/1.2 "Lilita One",Impact,sans-serif;color:#9fd6d2}#cardS{margin:6px 0 0;max-width:30ch;font-size:18px;text-wrap:balance}
@@ -142,6 +142,12 @@ body.story #rigb,body.story #hud,body.story #tag,body.story #keys,body.story #ac
 #ripL,#ripR{position:fixed;top:0;bottom:0;width:34vw;opacity:0;pointer-events:none}#ripL{left:0;background:radial-gradient(ellipse 100% 62% at 0 50%,#ffb454cc,#ff7a5955 45%,transparent 75%)}#ripR{right:0;background:radial-gradient(ellipse 100% 62% at 100% 50%,#ffb454cc,#ff7a5955 45%,transparent 75%)}
 #ripL.now{background:radial-gradient(ellipse 100% 70% at 0 50%,#ff2f24ee,#ff2f2466 50%,transparent 78%)}#ripR.now{background:radial-gradient(ellipse 100% 70% at 100% 50%,#ff2f24ee,#ff2f2466 50%,transparent 78%)}
 body.ch1 #aim,body.ch1 #bL,body.ch1 #bR,body.ch1 #climb,body.ch1 #walk span{display:none!important}body.ch1 #pads{bottom:env(safe-area-inset-bottom)}body.ch1 #hits{position:absolute;right:18px;left:auto;bottom:30px;padding:0}body.ch1 #hits #bHit{width:122px;height:122px;border-radius:50%;padding:0;font-size:25px;border:4px solid #fff1dc88}body.ch1 #hits #bHit:active{transform:scale(.94)}body.ch1 #say{bottom:178px!important}@media (hover:hover) and (pointer:fine){body.ch1 #say{bottom:74px!important}}
+body.ch1 #hits #bHit{background:conic-gradient(#ffd257 calc(var(--p,0)*1%),var(--coral) 0);line-height:1.05;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#chTodo{margin-top:6px;font-size:14px;line-height:1.4}#chTodo p{margin:0}#chTodo .on{color:#8fe3b4;opacity:.8}
+.dif{display:grid;gap:5px;font-size:14px}#chDiff,#pauD{display:flex;gap:8px}#chDiff button,#pause #pauD button{background:#12323bd9;border-radius:12px;padding:0 16px;min-height:48px;width:auto;font-weight:800}#pause #pauD{width:min(280px,100%)}#pause #pauD button{flex:1;padding:0 6px}#chDiff button[aria-pressed=true],#pause #pauD button[aria-pressed=true]{background:#ffd257;color:#2c2004}
+#chNext{position:fixed;inset:0;z-index:3;overflow:auto;display:grid;align-content:safe center;justify-items:center;text-align:center;gap:14px;padding:24px;background:#050b10}#chNext p{margin:0;font-size:16px;color:#9fd6d2}#chNext #cliB{font-size:22px;color:#fff1dc;max-width:26ch;text-wrap:balance}#chNext h2{font:400 clamp(34px,8.6vw,66px)/1.04 "Lilita One",Impact,sans-serif;margin:0;max-width:14em;text-wrap:balance}#cliGo{margin-top:10px;min-height:60px;padding:0 30px;border-radius:16px;font:400 22px/1 "Lilita One",Impact,sans-serif;color:#2a0d05;background:linear-gradient(90deg,#ffd257 50%,var(--coral) 50%) 100% 0/200% 100%;animation:cli 8s linear forwards}@keyframes cli{to{background-position:0 0}}#cliX{min-height:44px;background:none;font-size:15px;opacity:.8}
+
+#ask2{position:fixed;left:0;right:0;bottom:calc(24px + env(safe-area-inset-bottom));display:grid;justify-items:center;gap:10px;padding:0 16px;text-align:center}#ask2 p{margin:0;font-size:19px;text-shadow:0 2px 8px #000}#ask2A{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}#ask2A button{min-height:56px;padding:0 20px;border-radius:16px;background:var(--cream);color:#12252c;font-weight:800;font-size:17px}
 body.ch2 #say{bottom:128px}body.ch3 #say{bottom:96px}
 @media (max-height:480px){#chEnd{gap:7px;padding:10px}#chEnd h2{font-size:34px}#chEnd #chGrade{font-size:44px}#chEnd p{font-size:15px;max-width:none}#chPad button{min-height:62px}body.ch2 #say{bottom:92px!important}body.ch3 #say{bottom:48px!important}#chHud{max-width:44vw}}
 </style>
@@ -156,7 +162,7 @@ body.ch2 #say{bottom:128px}body.ch3 #say{bottom:96px}
 <div id="hits"><button id="bL">Swing left</button><button id="bHit">Smack</button><button id="bR">Swing right</button></div></div>
 <button id="climb" hidden></button><button id="use" hidden></button>
 <div id="keys" hidden><b>W A S D</b>walk<b>Shift</b>run<b>Space</b>hit<b>F</b>climb<b>Drag</b>look<b>Esc</b>pause</div>
-<section id="pause" role="dialog" aria-modal="true" aria-labelledby="pauT" hidden><h2 id="pauT">Paused</h2><p id="pauP"></p><button id="pauGo">Keep playing</button><button id="pauR">Restart level</button><button id="pauM">Sound off</button><button id="pauQ">Quit to menu</button></section>
+<section id="pause" role="dialog" aria-modal="true" aria-labelledby="pauT" hidden><h2 id="pauT">Paused</h2><p id="pauP"></p><button id="pauGo">Keep playing</button><div id="pauD" hidden></div><button id="pauR">Restart level</button><button id="pauM">Sound off</button><button id="pauQ">Quit to menu</button></section>
 <section id="work" hidden><div class="wk"><header><h2 id="wkT"></h2><p id="wkS"></p></header><div id="wkR" hidden></div>
 <div id="wkJobs"></div><div id="wkShop" hidden></div><div class="acts"><button id="wkA"></button><button id="wkB">Other jobs</button><button id="wkX">Go home</button></div></div></section>
 <section id="win" hidden><h2 id="endT">All quiet</h2><div id="stars"></div><p id="score"></p><p id="bill" class="bill"></p><p id="soon"></p><div class="acts"><button id="next">Next night</button><button id="again">Play again</button><button id="swap">Try bare hands</button><button id="pick">Pick a level</button><button id="certB" hidden>See certificate</button></div><div class="licbox"><div class="lic" id="licW"></div><p id="todoW"></p></div></section>
@@ -164,10 +170,12 @@ body.ch2 #say{bottom:128px}body.ch3 #say{bottom:96px}
 <section id="cert" hidden><canvas id="certV" hidden></canvas><img id="certI" alt=""><p id="certP"></p><label>Name <input id="certName" maxlength="24" autocomplete="off" placeholder="Your name"></label><div class="acts"><button id="certS">Save picture</button><button id="certH" hidden>Share</button><button id="certT">Change title</button><button id="certX">Done</button></div><p id="certN"></p></section>
 
 <div id="ripL" hidden></div><div id="ripR" hidden></div>
-<div id="chHud" hidden><div id="chGoal"></div><div id="chLost"></div><div id="chHp"></div><div id="chMeters" hidden><span id="chM1"></span><i><u id="chB1"></u></i><p id="chDrops" role="img"></p></div></div>
+<div id="chHud" hidden><div id="chGoal"></div><div id="chLost"></div><div id="chHp"></div><div id="chTodo" hidden></div><div id="chMeters" hidden><span id="chM1"></span><i><u id="chB1"></u></i><p id="chDrops" role="img"></p></div></div>
 <div id="chWay" hidden><i id="chWayA"></i><span id="chWayT"></span></div><div id="chKeys" hidden></div><div id="chPad" hidden><button id="chL">Slap left<span>A</span></button><button id="chW" hidden>Walk<span>W</span></button><button id="chR">Slap right<span>D</span></button></div>
 <section id="chCard" hidden><div id="cardN"></div><h2 id="cardT"></h2><div id="cardA"></div><p id="cardS"></p></section>
-<section id="chEnd" hidden><h2>To be continued</h2><b id="chGrade"></b><p id="chBest"></p><p id="chEndS"></p><p class="nx">Next, at 3:00 am: they are all coming, and she sets a trap.</p><div><button id="chEndA">Play again</button><button id="chEndM">Back to start</button></div></section>
+<section id="chNext" hidden><p id="cliN"></p><h2 id="cliA"></h2><p id="cliB"></p><button id="cliGo"></button><button id="cliX">Stop here for now</button></section>
+<section id="ask2" hidden><p id="ask2Q"></p><div id="ask2A"></div></section>
+<section id="chEnd" hidden><h2>To be continued</h2><b id="chGrade"></b><p id="chBest"></p><p id="chEndS"></p><p class="nx">Chapter 7, Monday, 9:00 am: Floor 47.</p><div><button id="chEndA">Play again</button><button id="chEndM">Back to start</button></div></section>
 
 <script type="module">
 if(/\/src\/page\.html$/.test(location.pathname)){document.getElementById("start").textContent="Wrong file";document.getElementById("lead").textContent="This is only a part of the game. Go back one folder and open index.html."}

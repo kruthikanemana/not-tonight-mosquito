@@ -48,14 +48,19 @@ The worst mistakes in this game came from testing with a perfect player. The fli
 1. `cd story-test && node build.mjs`, then serve `index.html` on a local address.
 2. In the browser console load `test/bots.js`. It has:
    - `n1({react,wander,mash,lazy})` for chapter 1, using real key events
-   - `b2(...)` and `b3(...)` for chapters 2 and 3
+   - `nf({react,wander,mash,lazy})` for chapters 2, 4, 5 and 6, and `b3(...)` for chapter 3
+   - Run each on all three: `__g.setDiff(0)` easy, `1` medium, `2` hard
    - `go(seconds, bot, until)` which runs the clock fast
    - Example: `__g.startChap(1); await go(200, n1({react:1.1,wander:.5}), () => __g.chap.n===2)`
 3. Then play it once in real time with real keys, and once with touch. A fast run cannot show how it feels.
 4. Take a picture of each beat and look at it: can you see the mosquito? Can you read the line? Do you know where to go?
 5. A bot passing is not proof that it is fun. Write down that no person has tried it until one has.
 
+6. Check that what the player must aim at is where the marker is. In chapter 4 the ring and the mosquitoes were 3 m apart and every bot still passed, because bots read numbers. Only a picture showed it.
+
 ## Real feedback so far (newest first)
+- The blood looked like a murder. None for the bat, a little for a hand. The physics and the mosquitoes did not feel real: study the real thing first, then build.
+- Version 2 is interesting and should go on. One Walk button in chapter 2 is not enough on a phone. Pulling the lever seemed to do nothing for a long time: say that the lights are off, show progress, give it a sound, 3 to 5 seconds. Wants cliffhangers, blood when a biting mosquito is hit, and easy, medium and hard.
 - Two casual players: controls hard, did not know which way to go. One button to walk is strange, people expect arrows.
 - Several people: the game is repetitive. It should feel like a real night with a real mosquito.
 - Playtest: dying again and again on the flight home. Too long from the TV to the first kill.

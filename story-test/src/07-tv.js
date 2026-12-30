@@ -2,7 +2,7 @@
    7. THE GAME ON HER TV (drawn live, drives the light on her face)
    ============================================================ */
 let paused=0,dist2=0;const tvCol=new THREE.Color(0xbfd4ff);
-function drawTV(dt){if(chap.tvOff){tvOff();return}const g=tvG,W=640,Hh=360,t=T;const sp=paused?0:1;dist2+=dt*sp*9;const z=dist2,hy=168,cx=320-P.steer*26;
+function drawTV(dt){if(chap.tvCall){callTV();return}if(chap.tvOff){tvOff();return}const g=tvG,W=640,Hh=360,t=T;const sp=paused?0:1;dist2+=dt*sp*9;const z=dist2,hy=168,cx=320-P.steer*26;
   const s=g.createLinearGradient(0,0,0,hy+10);s.addColorStop(0,'#2b1c5a');s.addColorStop(.55,'#d2497a');s.addColorStop(1,'#ffb35c');g.fillStyle=s;g.fillRect(0,0,W,hy+10);
   g.fillStyle='#ffe59a';g.beginPath();g.arc(cx+60,hy-26,40,0,7);g.fill();
   for(let i=0;i<20;i++){const h=34+((i*67)%90),x=((i*44-P.steer*14-z*.6)%880+880)%880-60;g.fillStyle='#3a1f5e';g.fillRect(x,hy-h,40,h+4);g.fillStyle='#ffcf6b';for(let q=0;q<h/12-1;q++)for(let r=0;r<3;r++)if((i*5+q*3+r*7)%3===0)g.fillRect(x+6+r*11,hy-h+6+q*12,5,5)}

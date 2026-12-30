@@ -31,13 +31,13 @@ h1{font:400 clamp(44px,12vw,92px)/.94 "Lilita One",Impact,sans-serif;margin:0;ma
 </style>
 <section id="title"><h1>Not tonight, mosquito</h1>
 <p id="lead">A story in chapters. Sound on, headphones if you have them.</p>
-<button class="go" id="start" disabled>Loading</button><div id="chRow" hidden></div><button id="quick" hidden>Practice: the old levels</button></section>
+<button class="go" id="start" disabled>Loading</button><div class="dif"><div id="chDiff"></div><span id="chDiffT"></span></div><div id="chRow" hidden></div><button id="quick" hidden>Practice: the old levels</button></section>
 
 <style>
 #top{position:fixed;top:12px;right:12px;display:flex;gap:8px}
 #top button{background:#0b1a20cc;border-radius:12px;padding:8px 14px;font-size:14px}
 #top button[aria-pressed=true]{background:var(--cream);color:#12252c}
-#say{position:fixed;left:0;right:0;bottom:calc(5vh + 104px);text-align:center;padding:0 20px;font-size:19px;text-shadow:0 2px 8px #000;pointer-events:none;transition:opacity .25s}
+#say{position:fixed;left:0;right:0;bottom:calc(5vh + 104px);text-align:center;padding:0 20px;font-size:19px;text-shadow:0 0 3px #000,0 1px 4px #000,0 2px 10px #000;pointer-events:none;transition:opacity .25s}
 #tap{position:fixed;left:50%;bottom:calc(5vh + 22px);transform:translateX(-50%);background:var(--coral);color:#2a0d05;font:400 25px/1 "Lilita One",Impact,sans-serif;padding:15px 34px;border-radius:16px;animation:pop .5s infinite alternate}
 @keyframes pop{to{transform:translateX(-50%) scale(1.07)}}
 #rig{position:fixed;left:12px;top:66px;max-width:250px;background:#0b1a20d9;border-radius:12px;padding:10px 14px;font-size:14px;pointer-events:none}
@@ -130,7 +130,7 @@ body.replaying :is(#hud,#pads,#keys,#way,#chain,#climb,#use,#tag,#say,#top){visi
 @media (max-width:620px){#chain{top:168px}body.hunting #rigb{display:none}}
 /* chapters */
 body.story #rigb,body.story #hud,body.story #tag,body.story #keys,body.story #acts{display:none!important}
-#chHud{position:fixed;left:14px;top:12px;pointer-events:none;text-shadow:0 2px 6px #000;max-width:52vw}#chGoal{font:400 22px/1.15 "Lilita One",Impact,sans-serif}#chLost{font-size:14px;color:#ffd257}
+#chHud{position:fixed;left:14px;top:12px;pointer-events:none;text-shadow:0 0 3px #000,0 1px 4px #000,0 2px 8px #000;max-width:52vw}#chGoal{font:400 22px/1.15 "Lilita One",Impact,sans-serif}#chLost{font-size:14px;color:#ffd257}
 #chMeters{margin-top:8px;width:170px;font-size:13px}#chMeters i{display:block;height:9px;border-radius:5px;background:#fff1dc2e;overflow:hidden;margin-top:3px}#chB1{display:block;height:100%;background:#7fe0b0;transform-origin:left;transform:scaleX(0)}#chB1.hot{background:#ff5a4a}
 #chDrops{display:none;gap:6px;margin:8px 0 0}body.ch3 #chDrops{display:flex}#chDrops i{width:15px;height:15px;margin:0;border-radius:0 50% 50% 50%;transform:rotate(45deg);background:#fff1dc2e}#chDrops i.on{background:#ff3b3b}
 #chCard{position:fixed;inset:0;z-index:3;background:#050b10;display:grid;place-content:center;justify-items:center;text-align:center;gap:8px;padding:24px;cursor:pointer}#cardN{font-weight:800;color:#ffd257;font-size:17px}#cardT{font:400 clamp(38px,10vw,76px)/1 "Lilita One",Impact,sans-serif;margin:0}#cardA{font:400 24px/1.2 "Lilita One",Impact,sans-serif;color:#9fd6d2}#cardS{margin:6px 0 0;max-width:30ch;font-size:18px;text-wrap:balance}
@@ -142,6 +142,12 @@ body.story #rigb,body.story #hud,body.story #tag,body.story #keys,body.story #ac
 #ripL,#ripR{position:fixed;top:0;bottom:0;width:34vw;opacity:0;pointer-events:none}#ripL{left:0;background:radial-gradient(ellipse 100% 62% at 0 50%,#ffb454cc,#ff7a5955 45%,transparent 75%)}#ripR{right:0;background:radial-gradient(ellipse 100% 62% at 100% 50%,#ffb454cc,#ff7a5955 45%,transparent 75%)}
 #ripL.now{background:radial-gradient(ellipse 100% 70% at 0 50%,#ff2f24ee,#ff2f2466 50%,transparent 78%)}#ripR.now{background:radial-gradient(ellipse 100% 70% at 100% 50%,#ff2f24ee,#ff2f2466 50%,transparent 78%)}
 body.ch1 #aim,body.ch1 #bL,body.ch1 #bR,body.ch1 #climb,body.ch1 #walk span{display:none!important}body.ch1 #pads{bottom:env(safe-area-inset-bottom)}body.ch1 #hits{position:absolute;right:18px;left:auto;bottom:30px;padding:0}body.ch1 #hits #bHit{width:122px;height:122px;border-radius:50%;padding:0;font-size:25px;border:4px solid #fff1dc88}body.ch1 #hits #bHit:active{transform:scale(.94)}body.ch1 #say{bottom:178px!important}@media (hover:hover) and (pointer:fine){body.ch1 #say{bottom:74px!important}}
+body.ch1 #hits #bHit{background:conic-gradient(#ffd257 calc(var(--p,0)*1%),var(--coral) 0);line-height:1.05;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#chTodo{margin-top:6px;font-size:14px;line-height:1.4}#chTodo p{margin:0}#chTodo .on{color:#8fe3b4;opacity:.8}
+.dif{display:grid;gap:5px;font-size:14px}#chDiff,#pauD{display:flex;gap:8px}#chDiff button,#pause #pauD button{background:#12323bd9;border-radius:12px;padding:0 16px;min-height:48px;width:auto;font-weight:800}#pause #pauD{width:min(280px,100%)}#pause #pauD button{flex:1;padding:0 6px}#chDiff button[aria-pressed=true],#pause #pauD button[aria-pressed=true]{background:#ffd257;color:#2c2004}
+#chNext{position:fixed;inset:0;z-index:3;overflow:auto;display:grid;align-content:safe center;justify-items:center;text-align:center;gap:14px;padding:24px;background:#050b10}#chNext p{margin:0;font-size:16px;color:#9fd6d2}#chNext #cliB{font-size:22px;color:#fff1dc;max-width:26ch;text-wrap:balance}#chNext h2{font:400 clamp(34px,8.6vw,66px)/1.04 "Lilita One",Impact,sans-serif;margin:0;max-width:14em;text-wrap:balance}#cliGo{margin-top:10px;min-height:60px;padding:0 30px;border-radius:16px;font:400 22px/1 "Lilita One",Impact,sans-serif;color:#2a0d05;background:linear-gradient(90deg,#ffd257 50%,var(--coral) 50%) 100% 0/200% 100%;animation:cli 8s linear forwards}@keyframes cli{to{background-position:0 0}}#cliX{min-height:44px;background:none;font-size:15px;opacity:.8}
+
+#ask2{position:fixed;left:0;right:0;bottom:calc(24px + env(safe-area-inset-bottom));display:grid;justify-items:center;gap:10px;padding:0 16px;text-align:center}#ask2 p{margin:0;font-size:19px;text-shadow:0 2px 8px #000}#ask2A{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}#ask2A button{min-height:56px;padding:0 20px;border-radius:16px;background:var(--cream);color:#12252c;font-weight:800;font-size:17px}
 body.ch2 #say{bottom:128px}body.ch3 #say{bottom:96px}
 @media (max-height:480px){#chEnd{gap:7px;padding:10px}#chEnd h2{font-size:34px}#chEnd #chGrade{font-size:44px}#chEnd p{font-size:15px;max-width:none}#chPad button{min-height:62px}body.ch2 #say{bottom:92px!important}body.ch3 #say{bottom:48px!important}#chHud{max-width:44vw}}
 </style>
@@ -156,7 +162,7 @@ body.ch2 #say{bottom:128px}body.ch3 #say{bottom:96px}
 <div id="hits"><button id="bL">Swing left</button><button id="bHit">Smack</button><button id="bR">Swing right</button></div></div>
 <button id="climb" hidden></button><button id="use" hidden></button>
 <div id="keys" hidden><b>W A S D</b>walk<b>Shift</b>run<b>Space</b>hit<b>F</b>climb<b>Drag</b>look<b>Esc</b>pause</div>
-<section id="pause" role="dialog" aria-modal="true" aria-labelledby="pauT" hidden><h2 id="pauT">Paused</h2><p id="pauP"></p><button id="pauGo">Keep playing</button><button id="pauR">Restart level</button><button id="pauM">Sound off</button><button id="pauQ">Quit to menu</button></section>
+<section id="pause" role="dialog" aria-modal="true" aria-labelledby="pauT" hidden><h2 id="pauT">Paused</h2><p id="pauP"></p><button id="pauGo">Keep playing</button><div id="pauD" hidden></div><button id="pauR">Restart level</button><button id="pauM">Sound off</button><button id="pauQ">Quit to menu</button></section>
 <section id="work" hidden><div class="wk"><header><h2 id="wkT"></h2><p id="wkS"></p></header><div id="wkR" hidden></div>
 <div id="wkJobs"></div><div id="wkShop" hidden></div><div class="acts"><button id="wkA"></button><button id="wkB">Other jobs</button><button id="wkX">Go home</button></div></div></section>
 <section id="win" hidden><h2 id="endT">All quiet</h2><div id="stars"></div><p id="score"></p><p id="bill" class="bill"></p><p id="soon"></p><div class="acts"><button id="next">Next night</button><button id="again">Play again</button><button id="swap">Try bare hands</button><button id="pick">Pick a level</button><button id="certB" hidden>See certificate</button></div><div class="licbox"><div class="lic" id="licW"></div><p id="todoW"></p></div></section>
@@ -164,10 +170,12 @@ body.ch2 #say{bottom:128px}body.ch3 #say{bottom:96px}
 <section id="cert" hidden><canvas id="certV" hidden></canvas><img id="certI" alt=""><p id="certP"></p><label>Name <input id="certName" maxlength="24" autocomplete="off" placeholder="Your name"></label><div class="acts"><button id="certS">Save picture</button><button id="certH" hidden>Share</button><button id="certT">Change title</button><button id="certX">Done</button></div><p id="certN"></p></section>
 
 <div id="ripL" hidden></div><div id="ripR" hidden></div>
-<div id="chHud" hidden><div id="chGoal"></div><div id="chLost"></div><div id="chHp"></div><div id="chMeters" hidden><span id="chM1"></span><i><u id="chB1"></u></i><p id="chDrops" role="img"></p></div></div>
+<div id="chHud" hidden><div id="chGoal"></div><div id="chLost"></div><div id="chHp"></div><div id="chTodo" hidden></div><div id="chMeters" hidden><span id="chM1"></span><i><u id="chB1"></u></i><p id="chDrops" role="img"></p></div></div>
 <div id="chWay" hidden><i id="chWayA"></i><span id="chWayT"></span></div><div id="chKeys" hidden></div><div id="chPad" hidden><button id="chL">Slap left<span>A</span></button><button id="chW" hidden>Walk<span>W</span></button><button id="chR">Slap right<span>D</span></button></div>
 <section id="chCard" hidden><div id="cardN"></div><h2 id="cardT"></h2><div id="cardA"></div><p id="cardS"></p></section>
-<section id="chEnd" hidden><h2>To be continued</h2><b id="chGrade"></b><p id="chBest"></p><p id="chEndS"></p><p class="nx">Next, at 3:00 am: they are all coming, and she sets a trap.</p><div><button id="chEndA">Play again</button><button id="chEndM">Back to start</button></div></section>
+<section id="chNext" hidden><p id="cliN"></p><h2 id="cliA"></h2><p id="cliB"></p><button id="cliGo"></button><button id="cliX">Stop here for now</button></section>
+<section id="ask2" hidden><p id="ask2Q"></p><div id="ask2A"></div></section>
+<section id="chEnd" hidden><h2>To be continued</h2><b id="chGrade"></b><p id="chBest"></p><p id="chEndS"></p><p class="nx">Chapter 7, Monday, 9:00 am: Floor 47.</p><div><button id="chEndA">Play again</button><button id="chEndM">Back to start</button></div></section>
 
 <script type="module">
 if(/\/src\/page\.html$/.test(location.pathname)){document.getElementById("start").textContent="Wrong file";document.getElementById("lead").textContent="This is only a part of the game. Go back one folder and open index.html."}
@@ -670,7 +678,7 @@ const pad=new THREE.Group();{const w=mat(0xeef0f2,.35),k=mat(0x20262b,.5),o={to:
 const mos=new THREE.Group();const wings=[];{const b=mat(0x4b3a34,.6),st=mat(0xe8dccb,.7),o={to:mos,cast:false};
   add(ball(.0052,.0056,.0058,12),b,[0,0,0],o);add(ball(.0032,.0034,.0034,10),b,[0,-.001,.0078],o);add(tube([[0,0,-.004],[0,-.003,-.011],[0,-.0075,-.020]],t=>[.0032*(1.1-t*.6),.0032*(1.1-t*.6)],8,8),b,[0,0,0],o);for(let i=0;i<3;i++)add(ball(.0034-.0004*i,.0034-.0004*i,.0011,8),st,[0,-.0022-.0018*i,-.009-.0035*i],o);
   add(tube([[0,-.002,.010],[0,-.006,.015],[0,-.012,.019]],()=>[.0005,.0005],5,5),b,[0,0,0],o);for(const s of[1,-1]){add(ball(.0015,.0015,.0015,8),glow(0xff5a3c),[.0022*s,.0004,.0096],o);
-    for(let i=0;i<3;i++)add(tube([[.002*s,-.003,.003-.004*i],[.011*s,.004,.006-.007*i],[.016*s,-.012,.009-.010*i],[.020*s,-.021,.010-.012*i]],()=>[.0005,.0005],10,4),b,[0,0,0],o);
+    for(let i=0;i<3;i++)add(tube(i>1?[[.002*s,-.003,-.005],[.012*s,.006,-.012],[.015*s,-.001,-.022],[.017*s,.010,-.031]]:[[.002*s,-.003,.003-.004*i],[.011*s,.004,.006-.007*i],[.016*s,-.012,.009-.010*i],[.020*s,-.021,.010-.012*i]],()=>[.0005,.0005],10,4),b,[0,0,0],o);
     const w=new THREE.Group();w.position.set(.002*s,.004,-.001);mos.add(w);add(grid(4,8,(u,v)=>[s*.021*v,0,-.004*v+(u-.5)*.010*Math.sin(Math.PI*Math.pow(cl(v),.6))-.004*v]),glow(0xcfe6ff,{transparent:true,opacity:.42,side:THREE.DoubleSide,depthWrite:false}),[0,0,0],{to:w,cast:false});wings.push([w,s])}
   scene.add(mos)}
 const bugBody=bakeGroup(mos,[],.6),bugWing=wings.map(([w,s])=>[w.children[0],w.position,s]);bugBody.castShadow=false;
@@ -764,7 +772,7 @@ bones.head.userData.stylise=(bones.head.position.y-=.016,bones.head.scale.setSca
    7. THE GAME ON HER TV (drawn live, drives the light on her face)
    ============================================================ */
 let paused=0,dist2=0;const tvCol=new THREE.Color(0xbfd4ff);
-function drawTV(dt){if(chap.tvOff){tvOff();return}const g=tvG,W=640,Hh=360,t=T;const sp=paused?0:1;dist2+=dt*sp*9;const z=dist2,hy=168,cx=320-P.steer*26;
+function drawTV(dt){if(chap.tvCall){callTV();return}if(chap.tvOff){tvOff();return}const g=tvG,W=640,Hh=360,t=T;const sp=paused?0:1;dist2+=dt*sp*9;const z=dist2,hy=168,cx=320-P.steer*26;
   const s=g.createLinearGradient(0,0,0,hy+10);s.addColorStop(0,'#2b1c5a');s.addColorStop(.55,'#d2497a');s.addColorStop(1,'#ffb35c');g.fillStyle=s;g.fillRect(0,0,W,hy+10);
   g.fillStyle='#ffe59a';g.beginPath();g.arc(cx+60,hy-26,40,0,7);g.fill();
   for(let i=0;i<20;i++){const h=34+((i*67)%90),x=((i*44-P.steer*14-z*.6)%880+880)%880-60;g.fillStyle='#3a1f5e';g.fillRect(x,hy-h,40,h+4);g.fillStyle='#ffcf6b';for(let q=0;q<h/12-1;q++)for(let r=0;r<3;r++)if((i*5+q*3+r*7)%3===0)g.fillRect(x+6+r*11,hy-h+6+q*12,5,5)}
@@ -793,6 +801,46 @@ function noise(d,f,v,type='bandpass',q=1){if(!AC||ff>1)return;const n=AC.sampleR
 const sSlap=()=>{noise(.14,1500,1.5);noise(.09,380,1.2)},sClick=()=>noise(.03,2600,1,'bandpass',3),sStep=()=>noise(.09,190,.5,'lowpass'),sCloth=()=>noise(.35,900,.16),sSwish=()=>noise(.22,700,.5);
 
 
+// ===== src/08b-real.js =====
+/* ============================================================
+   8b. REAL MOSQUITOES. Every chapter uses these, so they all behave the same.
+   Where the numbers come from (sizes are bigger than life, so they can be seen):
+   - Wings: 450 to 580 beats a second through only about 40 degrees, so the eye sees a
+     faint blur (PMC7820424, JEB 220:3751). At rest they fold over the back, hind legs up.
+   - Flight: 0.4 to 1.6 m/s, casting from side to side. Full of blood they weigh about double.
+   - Landing: 0.1 to 0.6 m/s with one or two small bounces (Sci Rep 10:15744).
+   - Escape: they ride the wave of air a hand pushes in front of it, in a banked turn
+     (Cribellier 2024). A mesh pushes far less air. That is why the bat works.
+   - A meal is about 3 microlitres. Under a hand: a smear like a fingertip. Under the bat: none.
+   - Falling: 2 mg with wings. No measurement found; 1.7 m/s is a guess between an aphid and a fruit fly.
+   ============================================================ */
+const AIR={top:1.6,full:.7,fall:1.7,hand:1.7,bat:.45};
+const wingRest=bugWing.map(([m])=>m.geometry),wingM=bugWing[0][0].material,blurM=glow(0xcfe0f2,{transparent:true,opacity:.085,side:THREE.DoubleSide,depthWrite:false});
+// the blur: the same wing at five places in its short stroke, all at once
+const wingBlur=wingRest.map(g=>{const P=[],n=g.index?g.toNonIndexed():g;for(let i=0;i<5;i++){const c=n.clone().rotateZ((i-2)*.175);P.push(...c.attributes.position.array)}const o=new THREE.BufferGeometry();o.setAttribute('position',new THREE.Float32BufferAttribute(P,3));return o});
+function wingsDo(L,fly){L.forEach(([w,s],i)=>{const m=w.children[0],g=fly?wingBlur[i]:wingRest[i];if(m.geometry!==g){m.geometry=g;m.material=fly?blurM:wingM}if(fly)w.rotation.set(0,0,s*(.20+.05*Math.sin(T*43+s)));else w.rotation.set(0,s*1.32,s*.05)})}
+// casting: straight bits with sharp corners, not smooth waves
+const tri=x=>Math.asin(Math.sin(x))*.6366,jink=(t,a=.075)=>V(a*(tri(t*5.1)+.45*tri(t*11.3)),a*.8*(tri(t*6.7)+.35*tri(t*13.1)),a*(tri(t*4.3)+.45*tri(t*9.1)));
+// nose where it flies, leaning into the turn
+function faceFly(b,dt){if(b.v.lengthSq()<.0009||!dt)return;const y=Math.atan2(b.v.x,b.v.z),d=wrap(y-(b.yw??y));b.yw=y;b.g.quaternion.slerp(qe(-.15+(b.full||0)*-.2,y,cl(-d/dt*.07,-.8,.8)),1-Math.exp(-dt*9))}
+const hopOf=t=>t<0?0:t<.17?.016*Math.sin(Math.PI*t/.17):t<.28?.006*Math.sin(Math.PI*(t-.17)/.11):0;
+// sitting on something: two tiny bounces first, then the wings fold
+function sitFx(b,n){if(!b.down){b.down=true;b.sat=T}const t=T-b.sat;b.g.position.copy(b.p).addScaledVector(n,hopOf(t));wingsDo(b.w,t<.3)}
+// drinking: the belly swells and turns red. k = 0 to 1
+function fill(b,k){b.full=k;if(!b.bl)return;b.bl.visible=k>.03;b.bl.scale.setScalar(.4+.95*k)}
+const bellyG=ball(.0036,.0032,.0068,12),bellyM=mat(0xb01820,.3,{emissive:new THREE.Color(0x6a060c),emissiveIntensity:.5});
+// the air in front of a swing pushes the ones it misses
+function airPush(C,bat){for(const b of bugs){if(b.st!=='fly'&&b.st!=='tease'&&b.st!=='land')continue;const d=b.p.clone().sub(C),l=d.length();if(l>.7)continue;b.v.addScaledVector(d.normalize().lerp(strikeDir(),.5),(bat?AIR.bat:AIR.hand)*(1-l/.75));b.v.y+=bat?.05:.3}}
+// what is left falls slowly, turning over, and ends on its back
+function dieFx(b,zap){b.down=false;b.yw=undefined;const f=strikeDir();b.v.copy(f).multiplyScalar(zap?.5:.3).add(V((Math.random()-.5)*.3,.1,(Math.random()-.5)*.3));if(zap){b.w.forEach(([w])=>{w.visible=false;const q=bits[bitN++%bits.length];q.t=0;q.m.visible=true;q.m.position.copy(b.p);q.v.set((Math.random()-.5)*.5,.25+Math.random()*.2,(Math.random()-.5)*.5)});fill(b,0)}else wingsDo(b.w,false)}
+function fallStep(b,dt){if(b.p.y>.012){b.v.y-=9.8*dt;b.v.multiplyScalar(Math.exp(-dt*9.8/AIR.fall));b.p.addScaledVector(b.v,dt);b.p.x+=.10*Math.sin(T*8+b.seed)*dt;b.g.rotation.x+=dt*7;b.g.rotation.z+=dt*4;if(b.p.y<=.012){b.p.y=.012;b.v.set(0,0,0);b.g.rotation.set(Math.PI,b.seed,0)}}b.g.position.copy(b.p)}
+// loose wings come down slower still
+const bits=Array.from({length:6},(_,i)=>{const m=new THREE.Mesh(wingRest[i%2],wingM);m.visible=false;scene.add(m);return{m,v:V(),t:9}});let bitN=0;
+function bitStep(dt){for(const q of bits){if(q.t>4)continue;q.t+=dt;const p=q.m.position;if(p.y>.01){q.v.y-=9.8*dt;q.v.multiplyScalar(Math.exp(-dt*9.8/.45));p.addScaledVector(q.v,dt);p.x+=.25*Math.sin(q.t*7)*dt;q.m.rotation.set(.6*Math.sin(q.t*7),q.t*3,.5*Math.cos(q.t*5))}if(q.t>4)q.m.visible=false}}
+// nobody feels the bite. The itch comes after, and then the hand goes there by itself
+function scratch(spot){const s=/^(ear|cheek)R/.test(spot)?-1:/^(ear|cheek)L/.test(spot)?1:0;if(!s)return;const S=s>0?'L':'R',n=run,no=()=>run!==n||!hunt.on||hunt.over||sw||chap.lock||chap.cut||S==='R'&&hunt.kind==='bat'||chap.free&&(chap.free.fan||chap.free.cam||chap.free.tool==='fan'||chap.free.fz)||chap.r&&chap.r.cam;
+  wait(1.5).then(()=>{if(no())return;const a=nearEar(.004,s);moveHand(S,()=>{const h=a();h.p.y+=.012*Math.sin(T*24);return h},.3);noise(.5,2600,.12);wait(1.1).then(()=>{if(run===n&&hunt.on)moveHand(S,huntHand(S),.35)})})}
+
 // ===== src/09-camera-clock.js =====
 /* ============================================================
    9. MOSQUITO, CAMERA, CLOCK
@@ -805,12 +853,12 @@ function mosquito(dt){let c;const t=T;
   else if(mo.mode==='flee')c=headPt(-.75,1.85,.7);
   else if(mo.mode==='act')c=mo.c.clone();
   else c=V(-1.5+.5*Math.sin(t*.7),1.95+.15*Math.sin(t*1.1),1.5+.5*Math.cos(t*.6));
-  c.add(V(.012*Math.sin(t*17),.012*Math.sin(t*23),.012*Math.sin(t*19)));
+  c.add(jink(t*1.6,.014));
   const k=mo.mode==='ear'?42:mo.mode==='flee'?60:mo.mode==='act'?46:16;mo.v.addScaledVector(c.sub(mo.p),k*dt).multiplyScalar(Math.exp(-dt*6.5));mo.p.addScaledVector(mo.v,dt);mos.position.copy(mo.p);
   if(mo.v.length()>.02){const y=Math.atan2(mo.v.x,mo.v.z);const q=qe(-.15,y,cl(mo.v.x*.4,-.5,.5));mos.quaternion.slerp(q,1-Math.exp(-dt*7))}
-  wings.forEach(([w,s])=>w.rotation.z=s*(.35+.75*Math.sin(t*95)));
+  wingsDo(wings,true);
   const vt=mo.mode==='act'?mo.loud:mo.mode==='ear'?1:mo.mode==='tease'?.4:mo.mode==='flee'?.3:.0;mo.vol+=(vt-mo.vol)*(1-Math.exp(-dt*5));
-  if(bz&&AC){const n=AC.currentTime;bz.g.gain.setTargetAtTime(ff>1?0:mo.vol*.17,n,.03);const f=560+70*Math.sin(t*2.7)+45*Math.sin(t*7.1)+mo.v.length()*60;bz.o.forEach(([o,m])=>o.frequency.setTargetAtTime(f*m,n,.02));if(bz.pn.pan)bz.pn.pan.setTargetAtTime(mo.mode==='act'?mo.pan||0:mo.mode==='ear'?.75:.2*Math.sin(t),n,.05);eng.eg.gain.setTargetAtTime(paused||ff>1?0:.045,n,.1);eng.e.frequency.setTargetAtTime(62+10*Math.sin(t*.7),n,.1)}}
+  if(bz&&AC){const n=AC.currentTime;bz.g.gain.setTargetAtTime(ff>1?0:mo.vol*.17,n,.03);const f=490+60*Math.sin(t*2.7)+45*Math.sin(t*7.1)+mo.v.length()*60;bz.o.forEach(([o,m])=>o.frequency.setTargetAtTime(f*m,n,.02));if(bz.pn.pan)bz.pn.pan.setTargetAtTime(mo.mode==='act'?mo.pan||0:mo.mode==='ear'?.75:.2*Math.sin(t),n,.05);eng.eg.gain.setTargetAtTime(paused||ff>1?0:.045,n,.1);eng.e.frequency.setTargetAtTime(62+10*Math.sin(t*.7),n,.1)}}
 const cam={p:V(.16,1.62,-1.33),l:V(-.16,1.04,1.9),f:50,follow:null},orbit={x:0,y:0,tx:0,ty:0};
 function shot(p,l,f,d=0){cam.follow=null;const me=shot.n=(shot.n||0)+1,a=cam.p.clone(),b=cam.l.clone(),c=cam.f;if(!d){cam.p.set(...p);cam.l.set(...l);cam.f=f;return wait(0)}return tween(d,k=>{if(shot.n!==me)return;cam.p.copy(a).lerp(V(...p),k);cam.l.copy(b).lerp(V(...l),k);cam.f=mix(c,f,k)})}
 function cameraStep(dt){const k=1-Math.exp(-dt*6);orbit.x+=(orbit.tx-orbit.x)*k;orbit.y+=(orbit.ty-orbit.y)*k;const o=cam.p.clone().sub(cam.l);o.applyQuaternion(Q().setFromAxisAngle(Y,orbit.x));o.y+=orbit.y*o.length();
@@ -830,7 +878,7 @@ function tick(dt){T+=dt;
   if(padMode===0){pad.position.copy(padT.p).add(V(P.steer*.012,.003*Math.sin(T*2.2),0));pad.quaternion.copy(padT.q).multiply(qe(0,0,-P.steer*.16+padDip*.22))}
   if(hunt.on)play(dt);pose(dt);if(hunt.on)huntCam(dt);else{mosquito(dt);cameraStep(dt)}
   const f=.86+.10*Math.sin(T*2.7)+.07*Math.sin(T*7.3)+.05*Math.sin(T*13.1);const w=.5+.5*Math.sin(T*.9)*Math.sin(T*.37);tvCol.setRGB(mix(.62,1,w),mix(.62,.66,w),mix(1,.78,w));tvL.color.copy(tvCol);tvL.intensity=(paused?11:29)*f*LIT.tv;
-  lampL.intensity=(hunt.on?LIT.ride:11)*lamp.on;lampP.intensity=LIT.lamp*lamp.on;lamp.shade.emissiveIntensity=1.15*lamp.on;lampHalo.material.opacity=.42*lamp.on;lamp.bulb.color.setRGB(mix(.05,1,lamp.on),mix(.045,.8,lamp.on),mix(.03,.5,lamp.on));amb.intensity=mix(.55,hunt.on?LIT.amb:1.0,lamp.on);if(hunt.on){nightLight(dt);chLight()}else if(act)act.step(dt);
+  lampL.intensity=(hunt.on?LIT.ride:11)*lamp.on;lampP.intensity=LIT.lamp*lamp.on;lamp.shade.emissiveIntensity=1.15*lamp.on;lampHalo.material.opacity=.42*lamp.on;lamp.bulb.color.setRGB(mix(.05,1,lamp.on),mix(.045,.8,lamp.on),mix(.03,.5,lamp.on));amb.intensity=mix(.55,hunt.on?LIT.amb:1.0,lamp.on);dropStep(dt);smokeStep(dt);bitStep(dt);if(hunt.on){nightLight(dt);chLight();chap.free?.light?.(dt)}else if(act)act.step(dt);
   const l=.55+.45*Math.sin(T*3);ledHalo.material.opacity=batHeld?.35:l;
   for(const h of halos){const pq=h.parent===bat?bat.quaternion.clone().invert():Q();h.quaternion.copy(pq.multiply(camera.quaternion))}
 }
@@ -1191,8 +1239,8 @@ const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
 
 /* ---- mosquitoes ---- */
 const bugs=[],bugSkin={plain:bugBody.material};for(const[k,c]of[['quick',0x8a2408],['queen',0x7a5200],['tiger',0x5d6b80]]){const m=bugSkin[k]=bugBody.material.clone();m.emissive=new THREE.Color(c);m.emissiveIntensity=.8}
-function makeBug(i){const g=new THREE.Group();const b=new THREE.Mesh(bugBody.geometry,bugBody.material);g.add(b);const w=bugWing.map(([m,p,s])=>{const q=new THREE.Group();q.position.copy(p);q.add(new THREE.Mesh(m.geometry,m.material));g.add(q);return[q,s]});g.visible=false;scene.add(g);return{g,w,i,body:b,kind:'plain',hp:1,hurt:0,path:null,p:V(),v:V(),st:'off',t:0,spot:null,seed:i*7.3}}
-const breed=(b,k='plain')=>{b.kind=k;b.name='';b.name=newName(k);b.nem=b.bit=false;b.hp=KINDS[k].hp;b.hurt=0;b.path=null;b.body.material=bugSkin[k];b.g.scale.setScalar(KINDS[k].size)};
+function makeBug(i){const g=new THREE.Group();const b=new THREE.Mesh(bugBody.geometry,bugBody.material);g.add(b);const w=bugWing.map(([m,p,s])=>{const q=new THREE.Group();q.position.copy(p);q.add(new THREE.Mesh(m.geometry,m.material));g.add(q);return[q,s]});const bl=new THREE.Mesh(bellyG,bellyM);bl.position.set(0,-.0012,-.0085);bl.visible=false;g.add(bl);g.visible=false;scene.add(g);return{g,w,bl,full:0,down:false,i,body:b,kind:'plain',hp:1,hurt:0,path:null,p:V(),v:V(),st:'off',t:0,spot:null,seed:i*7.3}}
+const breed=(b,k='plain')=>{b.kind=k;b.name='';b.name=newName(k);b.nem=b.bit=b.fed=b.down=false;fill(b,0);b.yw=undefined;b.w.forEach(([w])=>w.visible=true);b.hp=KINDS[k].hp;b.hurt=0;b.path=null;b.body.material=bugSkin[k];b.g.scale.setScalar(KINDS[k].size)};
 const QUEEN=10;for(let i=0;i<=QUEEN;i++)bugs.push(makeBug(i)); // the last one is kept for the queen
 // the queen wears a very small crown
 const crown=add(grid(20,2,(u,v)=>{const a=u*TAU,r=.0030+.0006*v,h=v*(.0022+.0016*Math.abs(Math.cos(a*2.5)));return[r*Math.sin(a),h,r*Math.cos(a)]}),mat(0xffd257,.25,{metalness:.5,emissive:new THREE.Color(0xb87a00),emissiveIntensity:.7,side:THREE.DoubleSide}),[0,.0022,.0078],{to:bugs[QUEEN].g,cast:false});
@@ -1200,16 +1248,16 @@ const ringT=canvasTex(128,128,(g,w)=>{g.strokeStyle='#fff';g.lineWidth=9;g.setLi
 const ring=halo(0xffffff,.17,[0,-9,0],scene,0);ring.material.map=ringT;ring.material.depthTest=false;ring.renderOrder=8;
 const flash=halo(0xbfe6ff,.8,[0,-9,0],scene,0);
 const spN=26,spG=new THREE.BufferGeometry();spG.setAttribute('position',new THREE.Float32BufferAttribute(new Array(spN*6).fill(0),3));const spark=new THREE.LineSegments(spG,new THREE.LineBasicMaterial({color:0xcfeaff,transparent:true}));spark.frustumCulled=false;spark.visible=false;scene.add(spark);let spT=0;const spP=V();
-const sitQ=n=>{const y=n.clone(),x=Math.abs(n.y)>.5?V(1,0,0):V(0,1,0).cross?V().crossVectors(V(0,1,0),n).normalize():V(1,0,0),z=V().crossVectors(x,y);return Q().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x,y,z))};
+const sitQ=n=>{const y=n.clone(),x=Math.abs(n.y)>.5?V(1,0,0):V(0,1,0).cross?V().crossVectors(n,V(0,1,0)).normalize():V(1,0,0),z=V().crossVectors(x,y);return Q().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x,y,z))};
 const letGo=b=>{if(b.spot){b.spot.by=null;b.spot=null}},takeOff=(b,t=3+Math.random()*3)=>{letGo(b);b.st='fly';b.t=t},
   goRoom=(b,r)=>{letGo(b);b.st='move';b.t=9;b.to=r;b.path=PASS[b.room][r].map(q=>V(q[0],1.62,q[1]))};
 function bugStep(b,dt){if(b.st==='off')return;const R=ROOMS[b.room],t=T+b.seed,N=NIGHTS[night],D=KINDS[b.kind];b.t-=dt;b.hurt=Math.max(0,b.hurt-dt);
-  if(b.st==='dead'){b.v.y-=5*dt;b.p.addScaledVector(b.v,dt);if(b.p.y<.02){b.p.y=.02;b.v.set(0,0,0)}b.g.position.copy(b.p);if(b.t<0){b.g.visible=false;b.st='off'}return}
+  if(b.st==='dead'){fallStep(b,dt);if(b.t<0){b.g.visible=false;b.st='off'}return}
   if(chap.on){if(!chap.roam)darkBug(b,dt);return}
   const near=Math.hypot(b.p.x-pl.x,b.p.z-pl.z),here=sameRoom(b),sp=Math.hypot(pl.vx,pl.vz);
-  if(b.st==='sit'){b.g.position.copy(b.p);b.g.quaternion.slerp(sitQ(b.spot.n),1-Math.exp(-dt*9));b.w.forEach(([w,s])=>w.rotation.z=s*-.25);
+  if(b.st==='sit'){sitFx(b,b.spot.n);b.g.quaternion.slerp(sitQ(b.spot.n),1-Math.exp(-dt*9));
     if(here&&near<.7&&sp>2){takeOff(b);b.v.add(V(0,.4,0))}else if(b.t<0)takeOff(b);return}
-  let c,k=11;
+  b.down=false;let c,k=11;
   if(b.st==='fly'){c=V(R[0]+R[2]*Math.sin(t*.53*D.sp)*Math.cos(t*.21),1.55+.35*Math.sin(t*.8),R[1]+R[3]*Math.sin(t*.44+1));
     if(b.t<0&&!hunt.over){const mine=roomAt(pl.x,pl.z),r=Math.random();
       if(here&&bugs.filter(q=>q.st==='tease').length<N.pack&&r<(b.kind==='queen'?.8:N.bold)){b.st='tease';b.t=(b.kind==='queen'?Math.min(3,N.circle||3):N.circle||4.6)+N.dive;b.warned=false}
@@ -1221,20 +1269,20 @@ function bugStep(b,dt){if(b.st==='off')return;const R=ROOMS[b.room],t=T+b.seed,N
     if(b.t<N.dive&&near<1.0){k=30;const q=1-cl(b.t/N.dive);c=body(-mix(.34,.17,q)+.05*(1-q)*Math.sin(t*6),1.43,mix(.44,.20,q));if(!b.warned){b.warned=true;if(night===0&&hunt.t<40)hint(touch?'Now! Tap '+$('bHit').textContent+' before the ring closes.':'Now! Press Space before the ring closes.',1500)}}
     else{k=16;c=body(-.14+.34*Math.sin(t*1.25*D.sp),1.38+.16*Math.sin(t*1.8),.50+.10*Math.sin(t*2.2))}
     if(b.t<0){if(near<.8&&!(sw&&sw.b===b&&!sw.miss&&!sw.dud))bitten(b);takeOff(b,4)}}
-  else{c=b.spot.p.clone().addScaledVector(b.spot.n,.024);k=20;if(b.p.distanceTo(c)<.07||b.t<0){b.st='sit';b.p.copy(b.spot.p).addScaledVector(b.spot.n,.018);b.v.set(0,0,0);b.t=((b.spot.n.y<0?5:9)+Math.random()*6)*(N.circle||4.6)/4.6;return}}
-  c.add(V(.07*Math.sin(t*5.1),.06*Math.sin(t*6.7),.07*Math.sin(t*4.3)));b.v.addScaledVector(c.sub(b.p),k*dt).multiplyScalar(Math.exp(-dt*5));const vl=b.v.length(),mx=(b.st==='tease'?1.1:b.st==='move'?1.25:1.5)*D.sp;if(vl>mx)b.v.multiplyScalar(mx/vl);b.p.addScaledVector(b.v,dt);
-  b.g.position.copy(b.p);if(vl>.03)b.g.quaternion.slerp(qe(-.15,Math.atan2(b.v.x,b.v.z),0),1-Math.exp(-dt*7));b.w.forEach(([w,s])=>w.rotation.z=s*(.35+.75*Math.sin(t*95)))}
+  else{c=b.spot.p.clone().addScaledVector(b.spot.n,.024);k=20;if(b.p.distanceTo(c)<.07||b.t<0){b.st='sit';b.p.copy(b.spot.p).addScaledVector(b.spot.n,.024);b.v.set(0,0,0);b.t=((b.spot.n.y<0?5:9)+Math.random()*6)*(N.circle||4.6)/4.6;return}}
+  c.add(jink(t,b.st==='land'?.02:.075));b.v.addScaledVector(c.sub(b.p),k*dt).multiplyScalar(Math.exp(-dt*5));const vl=b.v.length(),mx=(b.st==='tease'?1.1:b.st==='move'?1.25:b.st==='land'&&b.p.distanceTo(c)<.35?.5:1.5)*D.sp*mix(1,AIR.full,b.full);if(vl>mx)b.v.multiplyScalar(mx/vl);b.p.addScaledVector(b.v,dt);
+  b.g.position.copy(b.p);faceFly(b,dt);wingsDo(b.w,true)}
 const diving=b=>b.st==='tease'&&b.t<NIGHTS[night].dive&&b.warned;
 const alive=()=>bugs.filter(b=>b.st!=='off'&&b.st!=='dead');
 function sZap(){noise(.03,3800,2.4,'highpass');for(let i=1;i<7;i++)setTimeout(()=>noise(.02+Math.random()*.03,2500+Math.random()*3500,1.5,'highpass'),i*24+Math.random()*14);
   if(AC){const n=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type='square';o.frequency.setValueAtTime(150,n);o.frequency.linearRampToValueAtTime(95,n+.17);g.gain.setValueAtTime(.22,n);g.gain.exponentialRampToValueAtTime(.001,n+.19);o.connect(g);g.connect(master);o.start(n);o.stop(n+.2)}}
-function zapFx(b){const zap=hunt.kind==='bat'&&!gear.hitting;spP.copy(b.p);if(zap){sZap();spT=.30;spark.visible=true;hunt.shake=.028;hunt.lit=1;hunt.charge=Math.min(hunt.cap,hunt.charge+1);try{touch&&navigator.vibrate&&navigator.vibrate(35)}catch(e){}}else{sSlap();hunt.shake=.012}
+function zapFx(b){const zap=hunt.kind==='bat'&&!gear.hitting;spP.copy(b.p);if(zap){sZap();smoke(b.p);spT=.30;spark.visible=true;hunt.shake=.028;hunt.lit=1;hunt.charge=Math.min(hunt.cap,hunt.charge+1);try{touch&&navigator.vibrate&&navigator.vibrate(35)}catch(e){}}else{sSlap();hunt.shake=.012}
   flash.position.copy(b.p);flash.material.color.set(zap?0xbfe6ff:0xffe2b0);tween(.32,k=>flash.material.opacity=(1-k)*(zap?1:.35),t=>t)}
 function kill(b){if(chap.roam){zapFx(b);roamKill(b);return}const perfect=diving(b)||!!(sw&&sw.perfect);zapFx(b);letGo(b);
   // the queen takes three hits and leaves the room after each one
   if(--b.hp>0&&b.kind!=='queen'){b.hurt=.7;takeOff(b);b.v.set((Math.random()-.5)*2.4,.8,(Math.random()-.5)*2.4);vitals();hud();hint('Tough one. Hit it again!',1300);return}
   if(b.hp>0){b.hurt=1;const o=Object.keys(PASS[b.room]);goRoom(b,o[Math.random()*2|0]);b.v.set((Math.random()-.5)*2,1,(Math.random()-.5)*2);vitals();hud();hint(b.hp===2?'She felt that. She went to the '+b.to.toLowerCase()+'.':'One more hit!',1800);return}
-  hunt.kills++;duelKill();count('kills');if(b.kind==='queen')count('queens');hunt.slow=.09;b.st='dead';b.t=3.5;b.v.set((Math.random()-.5)*.5,.3,(Math.random()-.5)*.5);const left=alive().length,c=chainUp(perfect);hud();
+  hunt.kills++;duelKill();count('kills');if(b.kind==='queen')count('queens');hunt.slow=.09;b.st='dead';b.t=3.5;dieFx(b,hunt.kind==='bat'&&!gear.hitting);const left=alive().length,c=chainUp(perfect);hud();
   if(!left&&hunt.queen){hunt.queen=false;hunt.due=true;wait(1.4).then(()=>{hunt.due=false;if(hunt.on&&!hunt.over)queenIn()});hunt.wait=true;killLine(b,left,c);hint('Silence. Wait.',1300)}
   else if(left&&!hunt.rested&&!skipQuiet&&hunt.kills>=QUIET){hunt.rested=true;hunt.wait=true;hint(killLine(b,left,c),900);wait(1.1).then(()=>{if(hunt.due||bugs[QUEEN].st==='fly'&&!hunt.over)return;hunt.wait=false;if(!hunt.on||hunt.over)return;if(alive().length)interlude();else win()})}
   else if(!left&&!hunt.wait&&!endless()){killLine(b,left,c);win()}else hint(killLine(b,left,c),c?1700:1300)}
@@ -1250,9 +1298,9 @@ function autoAim(dt){if(chap.on&&!chap.roam){pl.lock=null;return}pl.man=Math.max
 const aimBase=()=>{const a=TUNE[hunt.kind],up=Math.max(0,inp.ay),dn=Math.max(0,-inp.ay),bt=hunt.kind==='bat';return body(-inp.ax*(bt?.62:.42)-(bt?.06:0),.05+(inp.ay>=0?mix(1.32,bt?2.10:1.82,up):mix(1.32,.42,dn)),bt?mix(.74,.34,up):mix(.50,.22,up))};
 const reachable=(b)=>{const a=TUNE[hunt.kind],s=hunt.kind==='bat'?shoulder('R'):shoulder('R').lerp(shoulder('L'),.5),d=b.p.clone().sub(s),f=bdir(0,0,1);return d.length()<a.arm&&(d.x*f.x+d.z*f.z)>-.05};
 function candidate(){const A=aimPoint(),a=TUNE[hunt.kind];let m=null,md=a.assist;for(const b of alive()){if(b.hurt>0)continue;const d=b.p.distanceTo(A)*(diving(b)?.6:1);if(d<md&&reachable(b)){md=d;m=b}}return m}
-function strike(type){if(chap.on&&!chap.roam){if(hunt.on)darkHit(type);return}if(!hunt.on||hunt.over||sw||pl.hop||gearBusy())return;pl.aimT=1.4;hunt.swings++;const b=candidate(),bt=hunt.kind==='bat',dud=bt&&hunt.charge<.999;if(bt&&!dud)hunt.charge-=1;sw={type,b,t:0,done:false,C:b?b.p.clone():aimPoint(),clap:!bt&&type==='hit'&&!(b&&b.st==='sit'),dud,perfect:!!b&&diving(b)};
+function strike(type){if(chap.free){if(hunt.on&&!hunt.over&&(!chap.free.cam||chap.free.st==='nose'))chap.free.press?.();return}if(chap.on&&!chap.roam){if(hunt.on)darkHit(type);return}if(!hunt.on||hunt.over||sw||pl.hop||gearBusy())return;pl.aimT=1.4;hunt.swings++;const b=candidate(),bt=hunt.kind==='bat',dud=bt&&hunt.charge<.999;if(bt&&!dud)hunt.charge-=1;sw={type,b,t:0,done:false,C:b?b.p.clone():aimPoint(),clap:!bt&&type==='hit'&&!(b&&b.st==='sit'),dud,perfect:!!b&&diving(b)};
   if(dud){sDud();hunt.hold=1.3;hint('Empty. Stop swinging so it can charge.',1300)}vitals();
-  if(chap.roam)roamSwing();sSwish();if(b&&!dud){const c=TUNE[hunt.kind],sit=b.st==='sit';if(Math.random()<Math.min(.6,(sit?c.wary:c.dodge*(sw.perfect?.2:b.st==='tease'?1.8:1))*NIGHTS[night].dodge*KINDS[b.kind].dodge)){if(sit)takeOff(b);b.v.add(V(Math.random()-.5,sit?-.3:.6,Math.random()-.5).multiplyScalar(2.6));sw.miss=true}}hud()}
+  if(chap.roam)roamSwing();sSwish();if(b&&!dud){const c=TUNE[hunt.kind],sit=b.st==='sit';if(Math.random()<Math.min(.6,(sit?c.wary:c.dodge*(sw.perfect?.2:b.st==='tease'?1.8:1))*NIGHTS[night].dodge*KINDS[b.kind].dodge)){const n=sit?b.spot.n.clone().multiplyScalar(1.4):strikeDir().multiplyScalar(1.7);if(sit)takeOff(b);b.v.add(n.add(V((Math.random()-.5)*1.4,.5,(Math.random()-.5)*1.4)));sw.miss=true}}hud()}
 const TA=.13,TB=.27,TC=.36,TE=.62;
 function phase(){if(!sw)return{off:0,w:0};const t=sw.t,hit=sw.type==='hit';let off;if(t<TA)off=mix(0,-.36,ease(t/TA));else if(t<TB)off=mix(-.36,hit?0:.36,((t-TA)/(TB-TA))**1.4);else if(t<TC)off=hit?0:.36;else off=mix(hit?0:.36,0,ease(cl((t-TC)/(TE-TC))));return{off,w:t<TA?ss(0,TA,t):1-ss(TC,TE,t)}}
 const strikeDir=()=>sw?(sw.type==='hit'?bdir(0,-.08,1):bdir(sw.type==='left'?1:-1,0,0)):bdir(0,0,1);
@@ -1275,6 +1323,7 @@ function tipPoint(){if(hunt.kind==='bat')return V(0,.335,0).applyQuaternion(bat.
 function strikeStep(dt){if(!sw)return;sw.t+=dt;if(sw.b&&sw.b.st!=='dead'&&sw.b.st!=='off'&&!sw.miss&&!sw.dud&&sw.t<TB)sw.C.lerp(sw.b.p,1-Math.exp(-dt*30));
   const from=sw.clap||sw.type==='hit'?TB-.02:TA+.03;if(!sw.done&&sw.t>=from&&sw.t<=TB+.05){const p=tipPoint(),r=TUNE[hunt.kind].hit;for(const b of alive())if(!b.hurt&&b.p.distanceTo(p)<r*(b.kind==='queen'?1.25:1)){sw.done=true;if(sw.dud){takeOff(b);b.v.y+=1.2}else kill(b);break}}
   if(!sw.snd&&sw.t>=TB&&!sw.done&&(sw.clap||hunt.kind==='hands'||sw.type==='hit')){sw.snd=1;noise(.08,hunt.kind==='bat'?300:1300,.7)}
+  if(!sw.air&&sw.t>TB+.05){sw.air=true;if(!sw.done)airPush(sw.C,hunt.kind==='bat')}
   if(!sw.br&&sw.t>=TB&&!sw.dud){sw.br=true;smash(tipPoint())}
   if(sw.t>=TE){if(!sw.done&&!sw.b&&hunt.chain){hunt.chain=0;hunt.healed=false;vitals()}if(!sw.done)for(const b of alive())if(b.p.distanceTo(sw.C)<.9&&b.st==='sit')takeOff(b);sw=null}}
 
@@ -1293,8 +1342,8 @@ function footIdle(F,home,yaw,other,dt){if(F.i){F.i.t+=dt/.24;const k=Math.min(1,
 function play(dt){hunt.t+=hunt.over?0:dt;
   // aim: arrow keys or the hand pad
   const kx=(K.ArrowRight?1:0)-(K.ArrowLeft?1:0),ky=(K.ArrowUp?1:0)-(K.ArrowDown?1:0);if((kx||ky)&&!chap.on){inp.ax=cl(inp.ax+kx*dt*2.4,-1,1);inp.ay=cl(inp.ay+ky*dt*2.0,-1,1);pl.aimT=1.4;pl.man=1.6}autoAim(dt);pl.aimT=Math.max(0,pl.aimT-dt);
-  let mx=inp.sx+(K.KeyD?1:0)-(K.KeyA?1:0),mz=inp.sz+(K.KeyW?1:0)-(K.KeyS?1:0),ml=Math.hypot(mx,mz);if(ml>1){mx/=ml;mz/=ml;ml=1}if(chap.roam){mx=cl(mx+(K.ArrowRight?1:0)-(K.ArrowLeft?1:0),-1,1);mz=cl(mz+(K.ArrowUp?1:0)-(K.ArrowDown?1:0),-1,1);ml=Math.hypot(mx,mz);if(ml>1){mx/=ml;mz/=ml;ml=1}}else if(chap.on){mx=0;ml=mz=chWalk(dt)}if(hunt.over)ml=mx=mz=0;
-  const running=(K.ShiftLeft||K.ShiftRight||!chap.roam&&Math.hypot(inp.sx,inp.sz)>.93)&&!pl.surf&&!sw,top=running?TUNE.run*(perk('shoes')?1.2:1):(chap.roam?ROAM.walk:TUNE.walk)*(perk('shoes')?1.2:1)*(pl.surf?.6:1)*(sw?.4:1),f=[Math.sin(pl.cy),Math.cos(pl.cy)],r=[-Math.cos(pl.cy),Math.sin(pl.cy)];
+  let mx=inp.sx+(K.KeyD?1:0)-(K.KeyA?1:0),mz=inp.sz+(K.KeyW?1:0)-(K.KeyS?1:0),ml=Math.hypot(mx,mz);if(ml>1){mx/=ml;mz/=ml;ml=1}if(walking()){mx=cl(mx+(K.ArrowRight?1:0)-(K.ArrowLeft?1:0),-1,1);mz=cl(mz+(K.ArrowUp?1:0)-(K.ArrowDown?1:0),-1,1);ml=Math.hypot(mx,mz);if(ml>1){mx/=ml;mz/=ml;ml=1}}if(chap.lock||chap.free&&chap.free.cam)ml=mx=mz=0;if(hunt.over)ml=mx=mz=0;
+  const running=(K.ShiftLeft||K.ShiftRight||!chap.on&&Math.hypot(inp.sx,inp.sz)>.93)&&!pl.surf&&!sw,top=running?TUNE.run*(perk('shoes')?1.2:1):(chap.roam?ROAM.walk:chap.free?ROAM.walk*chap.free.speed:TUNE.walk)*(perk('shoes')?1.2:1)*(pl.surf?.6:1)*(sw?.4:1),f=[Math.sin(pl.cy),Math.cos(pl.cy)],r=[-Math.cos(pl.cy),Math.sin(pl.cy)];
   let floorY=(pl.surf?pl.surf.h:0)+floatUp;
   if(pl.hop){const h=pl.hop;h.t+=dt;const c=.16,j=.36,l=.20,k=cl((h.t-c)/j),dy=h.b.y-h.a.y;crouch=h.t<c?.17*ss(0,c,h.t):h.t<c+j?mix(.17,.05,k):.17*(1-ss(0,l,h.t-c-j));
     pl.x=mix(h.a.x,h.b.x,k);pl.z=mix(h.a.z,h.b.z,k);pl.y=h.a.y+dy*k+(.22+Math.abs(dy)*.35)*4*k*(1-k)*(dy<0?.55:1);const dx=h.b.x-h.a.x,dz=h.b.z-h.a.z;if(Math.hypot(dx,dz)>.08)P.yaw+=wrap(Math.atan2(dx,dz)-P.yaw)*(1-Math.exp(-dt*10));
@@ -1304,7 +1353,7 @@ function play(dt){hunt.t+=hunt.over?0:dt;
     if(pl.surf){const c=pl.surf,M=.15;q.x=cl(q.x,c.x0+M,c.x1-M);q.z=cl(q.z,c.z0+M,c.z1-M)}else push(q);
     pl.vx=(q.x-pl.x)/dt;pl.vz=(q.z-pl.z)/dt;pl.x=q.x;pl.z=q.z;pl.y=floorY}
   const sp=Math.hypot(pl.vx,pl.vz),vh=Math.atan2(pl.vx,pl.vz),aiming=pl.aimT>0||sw,rn=ss(1.5,2.5,sp),am=ss(.12,.9,sp);aimW+=((aiming?1:0)-aimW)*(1-Math.exp(-dt*10));
-  if(!pl.hop){const lk=lockOn(),want=gear.arm>0?gear.yaw:lk&&lk.st!=='tease'&&!pl.man?Math.atan2(lk.p.x-pl.x,lk.p.z-pl.z):aiming?pl.cy:sp>.15?vh:null;if(want!==null)P.yaw+=wrap(want-P.yaw)*(1-Math.exp(-dt*(aiming?11:9)))}
+  if(!pl.hop){const lk=lockOn(),want=gear.arm>0?gear.yaw:chap.free&&chap.free.on?pl.cy:lk&&lk.st!=='tease'&&!pl.man?Math.atan2(lk.p.x-pl.x,lk.p.z-pl.z):aiming?pl.cy:sp>.15?vh:null;if(want!==null)P.yaw+=wrap(want-P.yaw)*(1-Math.exp(-dt*(aiming?11:9)))}
   if(!inp.drag&&(!aiming||pl.lock)&&sp>.35){const d=wrap(vh-pl.cy);if(Math.abs(d)<2.2)pl.cy+=d*dt*1.15}
   // feet: planted while the body passes over them, then swing to where the body will be
   const st=.80+.42*sp,sf=mix(.42,.60,rn);if(sp>.12&&!pl.hop){pl.ph+=sp*dt/st;for(const[S,s,o]of[['L',1,.5],['R',-1,0]]){const F=feet[S],q=((pl.ph+o)%1+1)%1;F.i=null;
@@ -1319,14 +1368,14 @@ function play(dt){hunt.t+=hunt.over?0:dt;
   // eyes on the nearest mosquito, if there is one
   let nb=null,nd=chap.roam?6:2.3;for(const b of alive()){const d=b.p.distanceTo(P.hip);if(d<nd&&sameRoom(b)){nd=d;nb=b}}
   look.speed=9;const lt=nb?nb.p:aimW>.3?aimPoint():body(0,1.45,2);look.t.lerp(lt,1-Math.exp(-dt*8));
-  strikeStep(dt);if(chap.roam)roamStep(dt);else if(chap.on)chStep(dt);else{meters(dt);placeStep(dt)}
+  strikeStep(dt);if(chap.roam)roamStep(dt);else if(chap.free)freeStep(dt);else if(chap.on)chStep(dt);else{meters(dt);placeStep(dt)}
   for(const b of bugs)bugStep(b,dt);gearStep(dt);propStep(dt);replayStep(dt);
   // target ring: white when close, coral when a swing will reach, red and closing when one dives to bite
   const c=!sw&&candidate(),dv=alive().find(diving),rb=chap.on&&!chap.roam?null:dv||c||nb;if(rb&&!hunt.over){ring.position.copy(rb.p);ring.material.color.set(dv?0xff3a2a:c?0xff7a59:0xffffff);ring.material.opacity+=((dv||c?1:hunt.dark>.5?0:.38)-ring.material.opacity)*.25;const z=(dv?.75+2.0*cl(dv.t/NIGHTS[night].dive):c?1+.10*Math.sin(T*11):.8)*(rb.kind==='queen'?1.5:1);ring.scale.set(z,z,z)}else ring.material.opacity*=.8;
   tagStep(rb);
   if(spT>0){spT-=dt;const A=spG.attributes.position;for(let i=0;i<spN;i++){const q=V(Math.random()-.5,Math.random()-.5,Math.random()-.5).normalize(),l=.03+Math.random()*.15;A.setXYZ(i*2,spP.x+q.x*l*.25,spP.y+q.y*l*.25,spP.z+q.z*l*.25);A.setXYZ(i*2+1,spP.x+q.x*l+.02*(Math.random()-.5),spP.y+q.y*l,spP.z+q.z*l)}A.needsUpdate=true;if(spT<=0)spark.visible=false}
   // buzz gets louder and moves left or right with the nearest flying mosquito
-  if(bz&&AC){let v=0,pn=0,hz=1;for(const b of alive()){if(b.st==='sit')continue;const dx=b.p.x-pl.x,dz=b.p.z-pl.z,d=Math.hypot(dx,dz,b.p.y-1.5),q=Math.exp(-d*1.25)*(sameRoom(b)?1:.3);if(q>v){v=q;hz=KINDS[b.kind].hz*(diving(b)?1.5-.5*cl(b.t/NIGHTS[night].dive):1);pn=cl((dx*r[0]+dz*r[1])/(d+.3),-1,1)}}const n=AC.currentTime;bz.g.gain.setTargetAtTime(hunt.over?0:v*(.15+.07*hunt.dark)*(chap.on?chap.ear||1:1),n,.06);bz.o.forEach(([o,m])=>o.frequency.setTargetAtTime((585+60*Math.sin(T*3.1)+30*Math.sin(T*8.3))*m*hz,n,.03));if(bz.pn.pan)bz.pn.pan.setTargetAtTime(pn*.85,n,.05);eng.eg.gain.setTargetAtTime(0,n,.1)}
+  if(bz&&AC){let v=0,pn=0,hz=1;for(const b of alive()){if(b.st==='sit')continue;const dx=b.p.x-pl.x,dz=b.p.z-pl.z,d=Math.hypot(dx,dz,b.p.y-1.5),q=Math.exp(-d*1.25)*(sameRoom(b)?1:.3);if(q>v){v=q;hz=KINDS[b.kind].hz*(diving(b)?1.5-.5*cl(b.t/NIGHTS[night].dive):1);pn=cl((dx*r[0]+dz*r[1])/(d+.3),-1,1)}}{const q=chap.free&&chap.free.buzz;if(q){v=q[0]*6;pn=q[1];hz=q[2]}}const n=AC.currentTime;bz.g.gain.setTargetAtTime(hunt.over?0:v*(.15+.07*hunt.dark)*(chap.on?chap.ear||1:1),n,.06);bz.o.forEach(([o,m])=>o.frequency.setTargetAtTime((585+60*Math.sin(T*3.1)+30*Math.sin(T*8.3))*m*hz,n,.03));if(bz.pn.pan)bz.pn.pan.setTargetAtTime(pn*.85,n,.05);eng.eg.gain.setTargetAtTime(0,n,.1)}
   const cb=pl.surf?'Get down':(()=>{const c=!pl.hop&&nearClimb();return c?'Climb '+c.name:''})();if(cb!==play.cb&&$('win').hidden){play.cb=cb;$('climb').hidden=!cb;$('climb').textContent=cb}
   wayTo();const sec=hunt.t|0;if(sec!==play.s){play.s=sec;hud()}}
 /* ---- chase camera: walls and tall furniture stop it, low furniture lifts it ---- */
@@ -1336,7 +1385,7 @@ const camSave={p:V(),l:V(),f:40};
 // how far back the camera can go with 20 cm of room on both sides, so a door post never fills half the picture
 let camSide=0;
 function camBack(x,z,f,r,D){let d=camRay(x,z,-f.x,-f.z,D);for(const s of[-1,1]){const q=camRay(x,z,r.x*s,r.z*s,.22)-.02;d=Math.min(d,camRay(x+r.x*s*q,z+r.z*s*q,-f.x,-f.z,D))}return d}
-function huntCam(dt){if(chap.roam&&roamCam(dt))return;const up=Math.max(0,inp.ay)*aimW,p=cl(pl.cp-inp.ay*.42*aimW,-.62,.75),f=V(Math.sin(pl.cy),0,Math.cos(pl.cy)),r=V(-f.z,0,f.x),as=camera.aspect,fo=V(pl.x,pl.y+1.30+.22*up,pl.z);fo.addScaledVector(r,camRay(pl.x,pl.z,r.x,r.z,(as<1?.20:.34)+.12)-.12);
+function huntCam(dt){if(chap.roam&&roamCam(dt)||chap.free&&freeCam(dt))return;const up=Math.max(0,inp.ay)*aimW,p=cl(pl.cp-inp.ay*.42*aimW,-.62,.75),f=V(Math.sin(pl.cy),0,Math.cos(pl.cy)),r=V(-f.z,0,f.x),as=camera.aspect,fo=V(pl.x,pl.y+1.30+.22*up,pl.z);fo.addScaledVector(r,camRay(pl.x,pl.z,r.x,r.z,(as<1?.20:.34)+.12)-.12);
   const D=as<1?2.15:1.95,h=Math.cos(p),d=Math.max(.30,Math.min(D,camBack(fo.x,fo.z,f,r,D*h+.15)/h-.15));pl.dist+=(d-pl.dist)*(1-Math.exp(-dt*(d<pl.dist?14:4)));
   const P1=fo.clone().addScaledVector(f,-pl.dist*h);{const R=camRay(P1.x,P1.z,r.x,r.z,.3),L=camRay(P1.x,P1.z,-r.x,-r.z,.3),m=Math.max(.02-L,Math.min(R-.02,(R-L)*(R<.3&&L<.3?.5:1)));camSide+=(m-camSide)*.2;P1.addScaledVector(r,Math.max(.02-L,Math.min(R-.02,camSide)))}const sq=ss(1.15,.35,pl.dist);const lo=lowTop(P1.x,P1.z);camUp+=((lo?lo+.16:.22)-camUp)*.2;P1.y=cl(fo.y+Math.sin(p)*pl.dist+.62*sq,camUp,2.44);const L1=fo.clone().addScaledVector(f,1.0);L1.y-=Math.sin(p)*1.0+.05*sq;
   if(hunt.blend<1){hunt.blend=Math.min(1,hunt.blend+dt/1.2);const k=ease(hunt.blend);cam.p.copy(camSave.p).lerp(P1,k);cam.l.copy(camSave.l).lerp(L1,k);cam.f=mix(camSave.f,54,k)}else{cam.p.copy(P1);cam.l.copy(L1);cam.f=54}
@@ -1379,7 +1428,7 @@ stick('aim',(x,y)=>{inp.ax=x;inp.ay=y;pl.aimT=1.4;pl.man=1.6},()=>{pl.aimT=1.6})
 setInterval(()=>{if(hunt.on&&hunt.over===false&&$('aim').matches(':active'))pl.aimT=1.4},200);
 for(const[i,t]of[['bL','left'],['bHit','hit'],['bR','right']])$(i).addEventListener('pointerdown',e=>{e.preventDefault();strike(t)});
 $('climb').addEventListener('click',()=>hop());
-{const s=$('stage');let d=null;s.addEventListener('pointerdown',e=>{if(hunt.on&&(!chap.on||chap.roam&&(e.pointerType==='mouse'||e.clientX>innerWidth*.5))){d=[e.clientX,e.clientY,e.pointerId];inp.drag=true}});addEventListener('pointermove',e=>{if(!d||e.pointerId!==d[2])return;const k=touch?.0075:.0055;pl.cy-=(e.clientX-d[0])*k;pl.cp=cl(pl.cp+(e.clientY-d[1])*k*.7,-.5,.7);d[0]=e.clientX;d[1]=e.clientY});const up=e=>{if(d&&e.pointerId===d[2]){d=null;inp.drag=false}};addEventListener('pointerup',up);addEventListener('pointercancel',up)}
+{const s=$('stage');let d=null;s.addEventListener('pointerdown',e=>{if(hunt.on&&(!chap.on||walking()&&(e.pointerType==='mouse'||e.clientX>innerWidth*.5))){d=[e.clientX,e.clientY,e.pointerId];inp.drag=true}});addEventListener('pointermove',e=>{if(!d||e.pointerId!==d[2])return;const k=touch?.0075:.0055;pl.cy-=(e.clientX-d[0])*k;pl.cp=cl(pl.cp+(e.clientY-d[1])*k*.7,-.5,.7);d[0]=e.clientX;d[1]=e.clientY});const up=e=>{if(d&&e.pointerId===d[2]){d=null;inp.drag=false}};addEventListener('pointerup',up);addEventListener('pointercancel',up)}
 $('again').onclick=()=>quick(hunt.kind);$('swap').onclick=()=>quick(hunt.kind==='bat'?'hands':'bat');$('next').onclick=()=>{if(night===LAST){vigil.ghost=null;lastShow(false);return}setNight(night+1);quick(hunt.kind)};$('pick').onclick=()=>$('quick').onclick();$('intro').onclick=()=>{ff=1;story()};
 $('quick').onclick=()=>{audio();duelOff();if(!ladder())setNight(save.open);$('title').hidden=true;$('top').hidden=false;reset();ff=1;paused=1;lamp.on=1;face.frown=.55;padT.p.set(SX+.29,.475,.20);padT.q.copy(qe(0,.35,0));makeHand('L',lap(1));makeHand('R',lap(-1));shot([.40,1.42,2.15],[-.85,.92,.35],42);mo.mode='tease';$('skip').hidden=true;$('choice').hidden=false;nightRow();licence();if(waiting)dareIn()};
 
@@ -1683,11 +1732,11 @@ function gearWave(n){if(gear.on&&n%GEAR.sprayWave===0){const o=Object.keys(PASS[
    timer, mosquito and race clock stands still.
    ============================================================ */
 // true while something is running that can be paused: the opening, a hunt or the quiet moment. Never over a menu
-const playing=()=>!$('top').hidden&&!hunt.over&&!hunt.replay&&['title','choice','win','duel','cert','work','chCard','chEnd'].every(i=>$(i).hidden);
+const playing=()=>!$('top').hidden&&!hunt.over&&!hunt.replay&&['title','choice','win','duel','cert','work','chCard','chEnd','chNext'].every(i=>$(i).hidden);
 const inRun=()=>chap.on||hunt.on||!!act||!!hunt.stash?.length;        // a night has begun (not the opening)
 function pauseOn(){if(halt||!playing())return;halt=true;for(const k in K)delete K[k];inp.sx=inp.sz=0;steerIn.held=false;
   const go=inRun(),L=endless()&&go,R=duel.on;
-  $('pauP').textContent=chap.on?`Chapter ${chap.n}: ${CHAPS[chap.n].t}.`:!go?'She will wait right here.':L?`Wave ${vigil.n}, ${mmss(hunt.t)}. Finish now and your time still counts.`:R?'The race clock is stopped. Leaving ends the race.':jobs()?`${PLACES[work.job.place].name}, for ${work.job.who}. Leave now and there is no pay.`:`Level ${night+1}: ${NIGHTS[night].name}. Leave now and you play this one from the start.`;
+  $('pauD').hidden=!chap.on;$('pauP').textContent=chap.on?`Chapter ${chap.n}: ${CHAPS[chap.n].t}.`:!go?'She will wait right here.':L?`Wave ${vigil.n}, ${mmss(hunt.t)}. Finish now and your time still counts.`:R?'The race clock is stopped. Leaving ends the race.':jobs()?`${PLACES[work.job.place].name}, for ${work.job.who}. Leave now and there is no pay.`:`Level ${night+1}: ${NIGHTS[night].name}. Leave now and you play this one from the start.`;
   $('pauR').hidden=!go;$('pauR').textContent=chap.on?'Restart chapter':R?'Restart race':L?'Start over':jobs()?'Restart job':'Restart level';$('pauQ').textContent=L?'Finish and see my score':R?'Leave the race':jobs()?'Leave the job':'Quit to menu';pauSound();
   $('pause').hidden=false;$('pause').scrollTop=0;$('pauGo').focus({preventScroll:true});if(AC)AC.suspend()}
 function pauseOff(){if(!halt)return;halt=false;$('pause').hidden=true;document.activeElement?.blur();if(AC)AC.resume()}
@@ -1695,7 +1744,7 @@ const pauSound=()=>$('pauM').textContent=muted?'Sound on':'Sound off';
 // leave: Endless night keeps the time so far, everything else goes back to the menu
 function leave(){if(chap.on){pauseOff();chMenu();return}const L=endless()&&inRun()&&!vigil.done;pauseOff();if(L){if(!hunt.on){reset();document.body.classList.remove('hunting')}hunt.over=true;hunt.darkTo=0;vigil.left=true;lastEnd();return}
   $('hud').hidden=$('pads').hidden=$('keys').hidden=$('climb').hidden=$('use').hidden=$('skip').hidden=true;hunt.stash=[];lightStage(0);const j=jobs();$('quick').onclick();if(j)workOpen()}
-function again(){if(chap.on){pauseOff();startChap(chap.n);return}const R=duel.on,L=endless(),k=hunt.kind;pauseOff();hunt.stash=[];lightStage(0);if(R){$('duN').value=save.name;duelBegin()}else if(L)lastBegin(k);else quick(k)}
+function again(){if(chap.on){pauseOff();chap.lost=chap.at[chap.n]||0;startChap(chap.n);return}const R=duel.on,L=endless(),k=hunt.kind;pauseOff();hunt.stash=[];lightStage(0);if(R){$('duN').value=save.name;duelBegin()}else if(L)lastBegin(k);else quick(k)}
 $('pauseB').onclick=pauseOn;$('pauGo').onclick=pauseOff;$('pauQ').onclick=leave;$('pauR').onclick=again;$('pauM').onclick=()=>{$('mute').onclick();pauSound()};
 // first in line for every key, so nothing in the game hears them while it is paused
 addEventListener('keydown',e=>{const key=e.code==='Escape'||e.code==='KeyP';
@@ -2298,7 +2347,7 @@ function workRow(){const w=save.work,open=save.open>0||w.n>0;$('workB').disabled
 
 // ===== src/11i-chapters.js =====
 /* ============================================================
-   11i. THE STORY IN CHAPTERS (test version: chapters 1 to 3)
+   11i. THE STORY IN CHAPTERS (chapters 2 and 3 are here, 1 in 11j, 4 to 6 in 11l to 11n)
    One rule runs through all of it: buzzing means it is flying,
    silence means it has landed.
    1 see it (drive, and swat when it goes quiet)
@@ -2307,30 +2356,34 @@ function workRow(){const w=save.work,open=save.open>0||w.n>0;$('workB').disabled
    ============================================================ */
 const CH=NIGHTS.push({name:'The story',bugs:[],pack:1,bold:0,roam:0,dodge:0,dive:2,par:{bat:99,hands:99},intro:''})-1;
 const CHAPS=[null,
-  {t:'Just one mosquito',at:'1:30 am',s:'The biggest interview of her life is at 9:00. She only needs to sleep.'},
-  {t:'Lights out',at:'1:45 am',s:'You cannot see them. You can hear them.'},
-  {t:'The other side',at:'2:20 am',s:'You are not the girl any more.'}];
-const chap={on:false,n:0,open:1,lost:0,d:null,lock:false,go:false,goHit:false,best:0};
+  {t:'Just one mosquito',at:'1:30 am',m:450,s:'The biggest interview of her life is at 9:00. She only needs to sleep.'},
+  {t:'Lights out',at:'1:45 am',m:435,s:'The power is out. Find the lever in the kitchen and pull it.'},
+  {t:'The other side',at:'2:20 am',m:400,s:'You are not the girl any more.'},
+  {t:'The trap',at:'2:40 am',m:380,s:'She cannot hit them all. She can outsmart them.'},
+  {t:'The detective',at:'3:40 am',m:320,s:'One is left. It knows where they come from.'},
+  {t:'The Queen',at:'5:00 am',m:240,s:'The sun is coming. Only one of them stays.'}];
+const chap={on:false,n:0,open:1,lost:0,d:null,lock:false,go:false,goHit:false,best:0,diff:1,at:{},free:null,bumps:0};
 const CHSAVE='mosq-story-1';
-try{chap.grade=JSON.parse(localStorage.getItem(CHSAVE)||'{}').grade||'';chap.open=cl(+JSON.parse(localStorage.getItem(CHSAVE)||'{}').open||1,1,3)}catch(e){}
-const chStore=()=>{try{localStorage.setItem(CHSAVE,JSON.stringify({open:chap.open,grade:chap.grade}))}catch(e){}};
+try{const s=JSON.parse(localStorage.getItem(CHSAVE)||'{}');chap.grade=s.v===2&&s.grade||'';chap.open=cl(+s.open||1,1,6);chap.diff=[0,1,2].includes(s.diff)?s.diff:1;chap.at=s.at||{}}catch(e){}
+const chStore=()=>{try{localStorage.setItem(CHSAVE,JSON.stringify({v:2,open:chap.open,grade:chap.grade,diff:chap.diff,at:chap.at}))}catch(e){}};
 const mins=n=>n>=60?`${n/60|0} h ${n%60?n%60+' min':''}`.trim():n+' min';
-function chLose(n){chap.lost+=n;$('chLost').textContent='Sleep left: '+mins(Math.max(0,450-chap.lost));}
+const sleepLeft=n=>Math.max(0,CHAPS[n].m-chap.lost);
+function chLose(n){chap.lost+=n;$('chLost').textContent='Sleep left: '+mins(sleepLeft(chap.n||1))}
 const hp=n=>{$('chHp').textContent=n===undefined?'':'\u2665'.repeat(n)+'\u2661'.repeat(3-n)};
 const chGoal=t=>{$('chGoal').textContent=t||''};
 const chOuch=()=>{flinch.v+=3.6;hunt.shake=.03;sBite();const e=$('ouch');e.classList.remove('go');void e.offsetWidth;e.classList.add('go')};
 // put every bit of chapter screen furniture away
 // a story scene: W, Space or the Skip button runs it at speed
-function chCut(on){chap.cut=on;chap.cutT=T;ff=1;$('skip').hidden=!on}
-function chClear(){chCut(false);chap.keep=false;roamOff();hp();slipM.visible=canM.visible=false;chap.tvOff=false;for(const i of['chPad','chMeters','chKeys','chWay','ripL','ripR'])$(i).hidden=true;swarmOff();$('chL').firstChild.data='Slap left';$('chR').firstChild.data='Slap right';$('chW').firstChild.data='Walk';chap.hold=false;chap.sx=0;chap.d=null;chGoal('');document.body.classList.remove('ch2','ch3');chap.lock=false;chap.go=chap.goHit=false;torch.intensity=0;phoneM.visible=false;phoneH.material.opacity=0;camera.near=.05;camera.updateProjectionMatrix();mos.visible=true;belly.visible=false;ring.material.opacity=0}
+function chCut(on){chap.cut=on;chap.cutT=T;ff=1;$('skip').hidden=!on;if(on)$('chKeys').hidden=true}
+function chClear(){chCut(false);freeOff();$('chNext').hidden=$('ask2').hidden=true;chExtra();chap.keep=false;roamOff();hp();slipM.visible=canM.visible=false;chap.tvOff=false;for(const i of['chPad','chMeters','chKeys','chWay','ripL','ripR'])$(i).hidden=true;swarmOff();$('chL').firstChild.data='Slap left';$('chR').firstChild.data='Slap right';$('chW').firstChild.data='Walk';chap.hold=false;chap.sx=0;chap.d=null;chGoal('');document.body.classList.remove('ch2','ch3');chap.lock=false;chap.go=chap.goHit=false;torch.intensity=0;phoneM.visible=false;phoneH.material.opacity=0;camera.near=.05;camera.updateProjectionMatrix();mos.visible=true;belly.visible=false;ring.material.opacity=0}
 // the black card between chapters. Resolves when it is over; a tap or a key skips the wait
 async function chCard(n){const c=CHAPS[n];$('cardN').textContent='Chapter '+n;$('cardT').textContent=c.t;$('cardA').textContent=c.at;$('cardS').textContent=c.s;$('fade').style.transitionDuration='0s';$('fade').style.opacity=1;$('chCard').hidden=false;tone(196,.9,.10,'sine');tone(294,1.2,.08,'sine',.25);
   await new Promise(r=>{chCard.r=r;wait(2.4).then(r)});$('chCard').hidden=true}
 $('chCard').onclick=()=>chCard.r&&chCard.r();
-function startChap(n){audio();duelOff();chap.on=true;chap.n=n;night=CH;if(n>chap.open){chap.open=n;chStore()}for(const i of['title','choice','win','chEnd'])$(i).hidden=true;$('top').hidden=false;$('skip').hidden=true;$('chHud').hidden=false;document.body.classList.add('story');
-  reset();chClear();ff=1;hunt.sleep=5;chLose(0);[0,chapOne,chapTwo,chapThree][n]()}
-function chMenu(){chap.on=false;chap.n=0;night=save.open;reset();chClear();lightStage(0);$('chHud').hidden=true;$('chCard').hidden=true;$('chEnd').hidden=true;document.body.classList.remove('story');$('top').hidden=true;$('title').hidden=false;chRow()}
-function chRow(){$('chRow').replaceChildren(...[1,2,3].map(n=>{const b=document.createElement('button'),shut=n>chap.open;b.disabled=shut;const x=document.createElement('b'),y=document.createElement('span');x.textContent='Chapter '+n;y.textContent=shut?'Locked':CHAPS[n].t;b.append(x,y);b.onclick=()=>{chap.lost=0;startChap(n)};return b}));$('chRow').hidden=chap.open<2}
+function startChap(n){audio();duelOff();chap.on=true;chap.n=n;night=CH;if(n>chap.open){chap.open=n;chStore()}if(n===1)clean();for(const i of['title','choice','win','chEnd','chNext'])$(i).hidden=true;$('top').hidden=false;$('skip').hidden=true;$('chHud').hidden=false;document.body.classList.add('story');
+  reset();chClear();ff=1;hunt.sleep=5;chLose(0);[0,chapOne,chapTwo,chapThree,chapFour,chapFive,chapSix][n]()}
+function chMenu(){chap.on=false;chap.n=0;clean();night=save.open;reset();chClear();lightStage(0);$('chHud').hidden=true;$('chCard').hidden=true;$('chEnd').hidden=true;document.body.classList.remove('story');$('top').hidden=true;$('title').hidden=false;chRow()}
+function chRow(){$('chRow').replaceChildren(...[1,2,3,4,5,6].map(n=>{const b=document.createElement('button'),shut=n>chap.open;b.disabled=shut;const x=document.createElement('b'),y=document.createElement('span');x.textContent='Chapter '+n;y.textContent=shut?'Locked':CHAPS[n].t;b.append(x,y);b.onclick=()=>{chap.lost=n>1&&chap.at[n]||0;startChap(n)};return b}));$('chRow').hidden=chap.open<2}
 
 /* ---- chapter 1 is in 11j. Its last scene, on the sofa, uses these two ---- */
 function chKeys(h){$('chKeys').hidden=touch;$('chKeys').innerHTML=h}
@@ -2342,7 +2395,7 @@ async function chOneEnd(a){a.st='fall';a.done=true;race.cars.length=0;to(face,'f
   look.t.set(-.1,1.0,1.7);face.smile=.8;shot([.34,1.18,1.30],[-.30,1.02,.05],32);shot([.22,1.15,1.12],[-.30,1.05,.05],29,5);await fade(0,.25);say('Silence. Finally. Seven hours of sleep.');await wait(1.7);say('');
   // and then all the others
   for(let i=0;i<4;i++){mo.c=headPt(i%2?-.4:.4,1.6,.25);mo.loud=.35+i*.16;mo.pan=i%2?.8:-.8;mo.p.copy(mo.c);tone(470+i*55,.5,.05,'sawtooth',i*.02,520+i*60);look.t.set(i%2?-1.6:1.4,1.7,1.2);look.speed=9;if(i===0){to(face,'smile',0,.3);say('Zz')}else say('Z'.repeat(2+i*5));await wait(.38)}
-  to(face,'frown',1,.3);say('That is not one mosquito.');await wait(1.2);mo.loud=0;sCut();chap.tvOff=true;$('fade').style.transitionDuration='0s';$('fade').style.opacity=1;say('');await wait(.5);startChap(2)}
+  to(face,'frown',1,.3);say('That is not one mosquito.');await wait(1.2);mo.loud=0;sCut();chap.tvOff=true;$('fade').style.transitionDuration='0s';$('fade').style.opacity=1;say('');await wait(.5);cliff(1)}
 
 /* ---- chapter 2: the dark. The phone, then the light, then the lever ---- */
 const torch=new THREE.SpotLight(0xe8f0ff,0,9,.50,.55,1.4);scene.add(torch,torch.target);
@@ -2355,70 +2408,82 @@ const BATP=V(-2.2,0,.86);
 async function chapTwo(){await chCard(2);chap.tvOff=true;quick('hands');chap.n=2;$('chHud').hidden=false;$('fade').style.opacity=1;hunt.dark=hunt.darkTo=1;hunt.wait=true;document.body.classList.add('ch2');$('pads').hidden=$('hud').hidden=true;
   const D=chap.d={st:0,light:false,kills:0,pull:0,ringT:0,cd:0,cells:DARK.cells,bat:false,said:{},first:true,hp:3};hp(3);chap.lock=true;leverG.rotation.z=0;
   for(let i=0;i<4;i++){const b=bugs[i];breed(b);b.ph='far';b.wait=i?99:.4;b.st='sit';b.g.visible=false;b.p.set(pl.x,1.8,pl.z+2)}
-  $('chPad').hidden=false;$('chW').hidden=true;await fade(0,.4);hint('The power is out. Listen. Which side is it on?',2800);chGoal('Listen')}
-const stillNow=()=>Math.hypot(pl.vx,pl.vz)<.2,comers=()=>bugs.filter(b=>b.ph==='come'&&b.st!=='dead'&&b.st!=='off'),sideKey=s=>touch?(s<0?'the left button':'the right button'):(s<0?'A':'D');
-// the only way she moves: hold, and she walks to the next thing by herself
-const chNext=D=>D.st===1?[BATP.x,BATP.z,'Hall',.22]:D.st===2?[PHONE.x,PHONE.z,'Bedroom',.95]:D.st===3?[BOX.x,BOX.z,'Kitchen',.80]:null;
+  $('keys').hidden=true;freeOn({step:chStep,press:()=>darkHit('hit'),noTurn:true});chap.lock=true;button('Slap');todo2(D);await fade(0,.4);hint('The power is out. One is coming. Listen.',2800);chGoal('Listen')}
+const todo2=D=>chTodo([['Get the bat',D.st>1],['Find your phone, it is a light',D.st>2],['Pull the lever in the kitchen',D.st>4]]);
+// where the hand goes to pull the lever
+const leverHand=()=>{const a=leverG.rotation.z,p=V(BOX.x-.065-.13*Math.sin(a),BOX.y+.05+.13*Math.cos(a),BOX.z),F=V(.95,.25,-.10).normalize();return mk(p.addScaledVector(F,-.075),F,V(.1,-1,0),V(-.5,-.8,-.5),[1.15,1.2,1.25,1.3],.8)};
+const stillNow=()=>Math.hypot(pl.vx,pl.vz)<.2,comers=()=>bugs.filter(b=>b.ph==='come'&&b.st!=='dead'&&b.st!=='off');
+// where she has to go next: x, z, room, how close
+const chNext=D=>D.st===1?[BATP.x+.12,BATP.z,'Hall',.5]:D.st===2?[PHONE.x,PHONE.z,'Bedroom',.95]:D.st===3?[BOX.x,BOX.z,'Kitchen',.80]:D.st===4?[2.2,3.48,'Kitchen',.80]:null;
 const chHeld=()=>chap.go||!!(K.ArrowUp||K.KeyW||K.Space);
-function chWalk(dt){const D=chap.d;if(chap.n!==2||!D)return 0;const g=chNext(D);D.hold=chHeld()&&!chap.lock;if(!g||!D.hold||sw)return 0;const q=doorTo(pl.x,pl.z,g[2],g[0],g[1]),a=wrap(Math.atan2(q[0]-pl.x,q[1]-pl.z)-pl.cy);pl.cy+=a*(1-Math.exp(-dt*5));return Math.abs(a)>1?.12:1.15}
 // each one: far and silent, then coming (you hear which side), then landed (silence), then the bite
 function darkBug(b,dt){const D=chap.d;if(!D||!b.ph||D.out)return;b.room=roomAt(pl.x,pl.z);const f=[Math.sin(pl.cy),Math.cos(pl.cy)],r=[-Math.cos(pl.cy),Math.sin(pl.cy)];
   if(D.st>4){b.st='sit';b.g.visible=false;return}
-  if(b.ph==='far'){b.st='sit';b.g.visible=false;b.wait-=dt*(D.st===4&&D.hold?1.8:1);const C=comers();if(b.wait<0&&C.length<(D.st>3?3:D.bat?2:1)&&!bugs.some(q=>q.ph==='land')&&!C.some(q=>q.k<.22)){{const x=Math.random(),k=D.st>2?(x<.3?'quick':x<.58?'tiger':'plain'):D.st===2&&D.kills>1&&x<.4?'quick':'plain';breed(b,k);b.arm=k==='tiger'?2:1;if(k!=='plain'&&!D.said[k]){D.said[k]=1;hint(k==='quick'?'A HIGH buzz. That one is fast!':'A LOW buzz. Tough one: zap it twice.',2200)}}b.ph='come';b.st='fly';b.k=0;b.side=Math.random()<.5?-1:1;b.flip=D.kills>1&&Math.random()<.4?.2+Math.random()*.2:9;b.y=1.7+Math.random()*.4;b.at=b.side}}
-  else if(b.ph==='come'){b.k+=dt/(D.first?2.8:D.light?DARK.lit:DARK.near)*(b.kind==='quick'?1.45:b.kind==='tiger'?.85:1)*(1+D.pull*.35);if(b.k>b.flip){b.flip=9;b.side*=-1}b.at+=(b.side-b.at)*(1-Math.exp(-dt*7));const R=mix(2.3,.17,Math.pow(b.k,.8)),q=.35*Math.sin(T*3.1+b.seed)*(1-b.k);b.p.set(pl.x+r[0]*b.at*R+f[0]*(q+.12),mix(b.y,1.45,b.k)+.04*Math.sin(T*9+b.seed),pl.z+r[1]*b.at*R+f[1]*(q+.12));b.g.visible=D.light;b.g.position.copy(b.p);b.g.rotation.set(0,Math.atan2(pl.x-b.p.x,pl.z-b.p.z),0);b.w.forEach(([w,s])=>w.rotation.z=s*(.35+.75*Math.sin(T*95)));
-    if(b.k>=1){b.ph='land';b.st='sit';b.win=D.first?4:D.bat?.65:DARK.win;b.deaf=!stillNow();if(D.first)hint(`Silence. It landed! Slap with ${sideKey(b.side)}.`,3600)}}
-  else if(b.ph==='land'){b.p.copy(headPt(-b.side*.085,1.43,.05));b.g.position.copy(b.p);b.g.visible=D.light;b.win-=dt;if(b.win<0){chOuch();chLose(DARK.bite);b.ph='far';b.wait=D.first?1.5:3+Math.random()*2;if(!D.first){D.hp--;hp(D.hp);if(D.hp<1){darkOut(D);return}}hint(D.first?`${b.name} bit you. Listen again.`:b.deaf?`${b.name} bit you. Let go to listen.`:`${b.name} bit you.`,1900)}}}
+  if(b.ph==='far'){b.st='sit';b.g.visible=false;if(D.st===4)return;b.wait-=dt;const C=comers();if(b.wait<0&&C.length<(D.st>3?3:D.bat?2:1)&&!bugs.some(q=>q.ph==='land')&&!C.some(q=>q.k<.22)){{const x=Math.random(),k=D.st>2?(x<.3?'quick':x<.58?'tiger':'plain'):D.st===2&&D.kills>1&&x<.4?'quick':'plain';breed(b,k);b.arm=k==='tiger'?2:1;if(k!=='plain'&&!D.said[k]){D.said[k]=1;hint(k==='quick'?'A HIGH buzz. That one is fast!':'A LOW buzz. Tough one: zap it twice.',2200)}}b.ph='come';b.st='fly';b.k=0;b.side=Math.random()<.5?-1:1;b.flip=D.kills>1&&Math.random()<.4?.2+Math.random()*.2:9;b.y=1.7+Math.random()*.4;b.at=b.side}}
+  else if(b.ph==='come'){b.k+=dt/(D.first?2.8:D.light?DARK.lit:DARK.near)*(b.kind==='quick'?1.45:b.kind==='tiger'?.85:1)*(1+D.pull*.35);if(b.k>b.flip){b.flip=9;b.side*=-1}b.at+=(b.side-b.at)*(1-Math.exp(-dt*7));const R=mix(2.3,.17,Math.pow(b.k,.8)),q=.35*Math.sin(T*3.1+b.seed)*(1-b.k);b.p.set(pl.x+r[0]*b.at*R+f[0]*(q+.12),mix(b.y,1.45,b.k)+.04*Math.sin(T*9+b.seed),pl.z+r[1]*b.at*R+f[1]*(q+.12));b.g.visible=D.light;b.g.position.copy(b.p);b.g.rotation.set(0,Math.atan2(pl.x-b.p.x,pl.z-b.p.z),0);wingsDo(b.w,true);
+    if(b.k>=1){b.ph='land';b.st='sit';b.win=b.win0=D.first?5:D.bat?DARK.batWin:DARK.win;b.deaf=!stillNow();if(D.first)hint(touch?'Silence. It landed on her. Tap Slap!':'Silence. It landed on her. Press Space!',4600)}}
+  else if(b.ph==='land'){b.p.copy(headPt(-b.side*.085,1.43,.05));sitFx(b,bdir(-b.side,0,0));b.g.visible=D.light;b.win-=dt;fill(b,cl(1.25*(1-b.win/b.win0)-.25));if(b.win<0){chOuch();D.nb=(D.nb||0)+1;if(D.nb<4)chLose(DARK.bite);bump(b.side<0?'earL':'earR');b.fed=true;b.ph='far';b.wait=D.first?1.5:3+Math.random()*2;if(!D.first){D.hp--;hp(D.hp);if(D.hp<1){darkOut(D);return}}hint(D.nb>2?(touch?'When the buzz stops, tap the big button.':'When the buzz stops, press Space.'):D.first?`${b.name} bit you. Listen again.`:b.deaf?`${b.name} bit you. Stand still to hear better.`:`${b.name} bit you.`,1900)}}}
 // three bites: she loses half an hour, and goes on from the same place
-async function darkOut(D){chap.lock=true;D.out=true;const n=run;await fade(1,.3);chLose(30);say('Three bites. She lost half an hour.');bugs.forEach((b,i)=>{if(b.ph){b.ph='far';b.st='sit';b.g.visible=false;b.wait=1.6+i*1.4}});await wait(1.9);if(run!==n)return;say('');D.hp=3;hp(3);D.cells=DARK.cells;D.pull*=.5;D.out=false;chap.lock=false;await fade(0,.4);hint('Again, from here.',1200)}
-function darkPop(L){const D=chap.d,M=L.filter(b=>--b.arm>0&&b.ph==='come');for(const b of M){b.k=.16;b.side*=-1;zapFx(b)}L=L.filter(b=>!M.includes(b));if(!L.length){hint('It is still alive. Again!',900);return}const nm=L[0].name;for(const b of L){b.ph='dead';b.st='dead';b.t=2.2;b.g.visible=true;b.v.set((Math.random()-.5)*.6,.5,(Math.random()-.5)*.6);D.kills++;if(D.bat)zapFx(b);else{flash.position.copy(b.p);flash.material.color.set(0xffe2b0);tween(.3,k=>flash.material.opacity=(1-k)*.6,t=>t)}
+async function darkOut(D){chap.lock=true;D.out=true;const n=run;await fade(1,.3);chLose(30);D.outs=(D.outs||0)+1;say(D.outs>1&&chap.diff?'Three bites. Too hard? Pause and pick Easy.':'Three bites. She lost half an hour.');bugs.forEach((b,i)=>{if(b.ph){b.ph='far';b.st='sit';b.g.visible=false;b.wait=1.6+i*1.4}});await wait(1.9);if(run!==n)return;say('');D.hp=3;hp(3);D.cells=DARK.cells;D.pull*=.5;D.out=false;chap.lock=false;await fade(0,.4);hint('Again, from here.',1200)}
+function darkPop(L){const D=chap.d,M=L.filter(b=>--b.arm>0&&b.ph==='come');for(const b of M){b.k=.16;b.side*=-1;zapFx(b)}L=L.filter(b=>!M.includes(b));if(!L.length){hint('It is still alive. Again!',900);return}const nm=L[0].name;for(const b of L){const on=b.ph==='land';if(!D.bat&&on&&b.full>.3)smear(b.p.clone(),bdir(0,.5,1),b.full*.6,b.side<0?'earL':'earR');b.fed=false;b.ph='dead';b.st='dead';b.t=2.2;b.g.visible=true;dieFx(b,D.bat);D.kills++;if(D.bat)zapFx(b);else{flash.position.copy(b.p);flash.material.color.set(0xffe2b0);tween(.3,k=>flash.material.opacity=(1-k)*.6,t=>t)}
     const n=run;wait(2.6).then(()=>{if(run!==n||chap.d!==D)return;breed(b);b.ph='far';b.st='sit';b.wait=D.first?9:D.bat?1.8+Math.random()*2.6:2+Math.random()*2})}
   sChain(Math.min(5,D.kills));if(D.first)return;hint(L.length>1?(L.length>2?'THREE in one swing!':'Two in one swing!'):D.bat?['Zap.','Goodbye, '+nm+'.','Crispy.','Goodnight, '+nm+'.'][D.kills%4]:'Got '+nm+'.',1000)}
-function darkHit(type){const D=chap.d;if(!D||hunt.over||D.out||D.st>4||D.cd>0||type==='hit')return;const side=type==='left'?-1:1;
+function darkHit(type){if(chap.d)chap.d.nb=0;const D=chap.d;if(!D||hunt.over||D.out||D.st>4||D.cd>0)return;if(D.st===4){hint(touch?'Hold the button down.':'Hold Space down.',1200);return}
+  // one button: she slaps the side that needs it
+  let side=type==='left'?-1:1;if(type==='hit'){const t=bugs.find(b=>b.ph==='land')||comers().sort((x,y)=>y.k-x.k)[0];side=t?t.side:D.last===1?-1:1;D.last=side}
   if(D.bat){if(D.cells<1){sDud();hint('Empty. Give it a second.',900);return}D.cells--;D.cd=.46;const aim=bugs.find(q=>q.side===side&&(q.ph==='land'||q.ph==='come'&&q.k>.3));sSwish();sw={type,b:null,t:0,done:true,br:true,C:aim?aim.p.clone():body(-side*.45,1.5,.30),clap:false,dud:false,perfect:false};pl.aimT=.8;
     wait(.17).then(()=>{if(chap.d!==D||D.st>4)return;const L=bugs.filter(q=>q.side===side&&(q.ph==='land'||q.ph==='come'&&q.k>DARK.reach-.06));if(L.length)darkPop(L);else if(comers().some(q=>q.side===side))hint('Too early. Let it come closer.',1000);else if(comers().length)hint('Other side!',800)});return}
   D.cd=.42;const S=side<0?'L':'R';sSwish();moveHand(S,nearEar(.005,-side),.10).then(()=>{sSlap();flinch.v+=side*2.0;moveHand(S,huntHand(S),.35)});
   const L=bugs.filter(b=>b.ph==='land'),b=L.find(q=>q.side===side);
-  if(b){const one=D.first;darkPop([b]);if(one){D.first=false;chap.lock=false;D.st=1;bugs[1].wait=1.6;hint('Got it. There are more. I need my bat.',2400);$('chW').hidden=false;wait(1.3).then(()=>{if(D.st===1&&chap.d===D){hint(touch?'Hold Walk to move. Let go to listen.':'Hold W to walk. Let go to listen.',3200);chGoal('Get the bat')}})}}
+  if(b){const one=D.first;darkPop([b]);if(one){D.first=false;chap.lock=false;chap.free.noTurn=false;D.st=1;todo2(D);bugs[1].wait=2.2;bugs[2].wait=3.4;hint('Got it. There are more. I need my bat.',2400);chGoal('Get the bat');wait(1.6).then(()=>{if(D.st===1&&chap.d===D)tell('Get the bat',touch?'Left thumb walks, any way you like. Follow the yellow ring.':'Walk with the arrows or W A S D. Follow the yellow ring.',3600)})}}
   else if(L.length)hint('Wrong side!',900);
-  else{const c=comers()[0];if(c){c.k=Math.max(0,c.k-.4);hint('Too early. Wait for the silence.',1200)}else hint('You slapped yourself. For nothing.',1200)}}
-function chStep(dt){if(!chap.on||chap.n!==2)return;const D=chap.d;if(!D||D.out||D.st>4)return;D.cd-=dt;const still=stillNow();
+  else{const c=comers()[0];if(c){c.k=Math.max(0,c.k-(D.first?.06:.2));hint('Too early. Wait for the silence.',1200)}else hint('You slapped yourself. For nothing.',1200)}}
+function chStep(dt){if(!chap.on||chap.n!==2)return;const D=chap.d,F=chap.free;if(!D||!F||D.st>4)return;if(D.out){guide1(F,null,'',dt);return}D.cd-=dt;F.speed=D.light?.66:.5;const still=stillNow();
   if(still&&!sw&&D.st<5)P.yaw+=wrap(pl.cy-P.yaw)*(1-Math.exp(-dt*5));
   // the glow on each side of the picture: the same thing the ears hear, for a phone with one speaker. It burns red when the bat can reach
   let a=0,b=0,ha=false,hb=false;if(D.st<5)for(const q of bugs){if(q.ph==='land'&&D.bat){if(q.side<0)ha=true;else hb=true}if(q.ph!=='come')continue;const v=cl(.25+.85*q.k)*(still?1:.3)*(.72+.28*Math.sin(T*26)),h=D.bat&&q.k>DARK.reach;if(q.at<0){a=Math.max(a,v*cl(-q.at*1.6));ha=ha||h}else{b=Math.max(b,v*cl(q.at*1.6));hb=hb||h}}
   $('ripL').style.opacity=ha?1:a;$('ripR').style.opacity=hb?1:b;for(const[e,h]of[['ripL',ha],['ripR',hb],['chL',ha],['chR',hb]])$(e).classList.toggle('now',h);$('ripL').hidden=$('ripR').hidden=false;chap.ear=still?1.5:.35;
   const g=chNext(D),there=g&&roomAt(pl.x,pl.z)===g[2]&&Math.hypot(g[0]-pl.x,g[1]-pl.z)<g[3];
   if(D.bat){D.cells=Math.min(DARK.cells,D.cells+dt/DARK.refill)}
-  if(D.st===1&&there){D.st=2;D.bat=true;D.cells=DARK.cells;hunt.kind='bat';batHeld=batTwist=1;cable.visible=false;batLed.color.set(0x35ff6a);ledHalo.material.color.set(0x35ff6a);moveHand('R',huntHand('R'),.35);moveHand('L',huntHand('L'),.35);$('chL').firstChild.data='Zap left';$('chR').firstChild.data='Zap right';sClick();tone(300,.5,.07,'sawtooth',.05,900);hunt.lit=.8;bugs.forEach(q=>{if(q.ph==='far')q.wait=Math.min(q.wait,1+Math.random()*2.5)});hint('MY BAT! Now I can hit them in the air. Swing when it turns red.',3400);chGoal('Find your phone')}
-  else if(D.st===2){phoneM.visible=true;D.ringT-=dt;const on=D.ringT>1.1;phoneH.material.opacity=on?.75+.25*Math.sin(T*30):.25;if(D.ringT<0){D.ringT=2.2;const d=Math.hypot(PHONE.x-pl.x,PHONE.z-pl.z),v=.10*Math.exp(-d*.28)+.012;for(let i=0;i<6;i++)tone(i%2?784:988,.09,v,'square',i*.11)}
-    if(there){D.st=3;phoneM.visible=false;phoneH.material.opacity=0;sClick();D.light=true;hint('A light! And now they can see me too.',2400);chGoal('Turn the power back on')}}
-  else if(D.st===3&&there){D.st=4;$('chW').firstChild.data='Pull';hint('Hold to pull the lever. Let go to fight.',2600);chGoal('Pull the lever')}
-  $('chMeters').hidden=!D.bat;const lev=D.st===4;$('chM1').textContent=lev?'Lever':'Bat';
-  if(lev&&D.hold&&still&&!sw){const p0=D.pull;D.pull=Math.min(1,D.pull+dt/5);if((D.pull*10|0)!==(p0*10|0))noise(.05,300,.6);leverG.rotation.z=D.pull*2.3;if(D.pull>=1){D.st=5;chTwoEnd()}}
-  $('chB1').style.transform=`scaleX(${lev?D.pull:D.cells/DARK.cells})`;$('chB1').classList.toggle('hot',!lev&&D.cells<1)}
+  if(D.gate){D.gate-=0;if(D.kills>=D.gate){D.gate=0;tell(D.st===2?'Find your phone':'Go to the lever',D.st===2?'Now a light. My phone is ringing in the bedroom.':'Quiet, for a second. Pull the lever!',2600)}else chGoal(`${D.st===2?'Try the bat':'They follow the light'}: ${D.gate-D.kills} to zap`)}
+  if(D.st===1&&there){D.st=2;D.gate=D.kills+lv(1,2,2);D.bat=true;D.cells=DARK.cells;hunt.kind='bat';batHeld=batTwist=1;cable.visible=false;batLed.color.set(0x35ff6a);ledHalo.material.color.set(0x35ff6a);moveHand('R',huntHand('R'),.35);moveHand('L',huntHand('L'),.35);button('Zap');todo2(D);sClick();tone(300,.5,.07,'sawtooth',.05,900);hunt.lit=.8;bugs.forEach(q=>{if(q.ph==='far')q.wait=Math.min(q.wait,.5+Math.random()*2)});tell('Try the bat','MY BAT! Now I can hit them in the air. Zap when it glows red.',3400)}
+  else if(D.st===2&&!D.gate){phoneM.visible=true;D.ringT-=dt;const on=D.ringT>1.1;phoneH.material.opacity=on?.75+.25*Math.sin(T*30):.25;if(D.ringT<0){D.ringT=2.2;const d=Math.hypot(PHONE.x-pl.x,PHONE.z-pl.z),v=.10*Math.exp(-d*.28)+.012;for(let i=0;i<6;i++)tone(i%2?784:988,.09,v,'square',i*.11)}
+    if(there){D.st=3;phoneM.visible=false;phoneH.material.opacity=0;sClick();D.light=true;todo2(D);tell('Go to the lever','A light! Now to the kitchen. The lever is on the wall.',3000)}}
+  else if(D.st===3&&there&&!D.guard){D.guard=1;D.gate=D.kills+lv(2,3,4);hint('They followed her breath! Zap them first.',2200);bugs.forEach((q,i)=>{if(q.ph==='far'&&q.st!=='dead')q.wait=.3+i*.8})}
+  else if(D.st===3&&there&&!D.gate){D.st=4;for(const q of bugs)if(q.ph&&q.st!=='dead'){q.ph='far';q.st='sit';q.g.visible=false;q.wait=99}button('Pull','pull');tell('Pull the lever',touch?'Press Pull and keep holding.':'Press Space and keep holding.',5000)}
+  guide1(F,g&&D.st&&!F.cam&&!D.gate?[g[0],g[1]]:null,D.st===4?'Lever':D.st===3?'To the lever':D.st===2?'Phone':'Bat',dt);
+  meter(D.st===4?'Lever':D.bat?'Bat':'',D.st===4?F.done||0:D.cells/DARK.cells,D.st<4&&D.cells<1);
+  // the lever: some seconds of holding, and every bit of it can be heard, seen and felt
+  if(D.st===4&&(there||F.cam)){const on=held();if(on&&!F.cam){F.cam={p:V(1.80,1.70,3.17),l:V(2.52,1.42,3.50),f:46};moveHand('L',leverHand,.3)}
+    if(F.cam){const k=1-Math.exp(-dt*7);pl.x+=(2.24-pl.x)*k;pl.z+=(3.66-pl.z)*k;pl.cy=P.yaw+=wrap(Math.PI/2-P.yaw)*k;pl.vx=pl.vz=0}
+    const n0=Math.ceil(DARK.pull*(1-(F.done||0)));if(holdHere(F,'lever',DARK.pull,dt,k=>{noise(.06,700+1500*k,1.3,'bandpass',4);noise(.05,190,1.2,'lowpass');tone(70+170*k,.19,.07+.05*k,'sawtooth');if(Math.random()<.5)noise(.03,4200,.35+.5*k,'highpass');hunt.shake=.004+.012*k;try{touch&&navigator.vibrate&&navigator.vibrate(12)}catch(e){}})){leverG.rotation.z=2.3;D.st=5;todo2(D);chTwoEnd();return}
+    leverG.rotation.z=(F.done||0)*2.3+(on?.03*Math.sin(T*40):0);
+    // the closer it gets, the louder they are
+    if(on){D.pull=F.done;clearTimeout(say.h);say(n0>1?`Keep holding. ${n0}`:'Almost!');const v=.25+.6*F.done;for(const e of['ripL','ripR'])$(e).style.opacity=v*(.6+.4*Math.sin(T*22+(e==='ripL'?0:2)));hunt.lit=Math.random()<.06?.5*F.done:hunt.lit;D.told=0}else if(F.cam&&!D.told){D.told=1;hint(touch?'Do not let go. Hold Pull!':'Do not let go. Hold Space!',4000)}}}
 // an arrow round the middle of the picture, to the next thing to find
 function chArrow(yawTo,label,hide){const e=$('chWay');if(hide){e.hidden=true;return}e.hidden=false;const s=-Math.sin(yawTo),c=Math.cos(yawTo),R=Math.min(innerWidth*.36,300);e.style.transform=`translate(-50%,-50%) translate(${s*R}px,${-c*R*.55}px)`;$('chWayA').style.transform=`rotate(${-yawTo}rad)`;if($('chWayT').textContent!==label)$('chWayT').textContent=label}
 const doorTo=(x,z,to,tx,tz)=>{const h=roomAt(x,z);if(h===to)return[tx,tz];const p=PASS[h][to];return p[Math.hypot(p[0][0]-x,p[0][1]-z)<.55?1:0]};
-function chLight(){if(!chap.on||chap.n!==2)return;const D=chap.d;if(!D||D.st>4)return;const f=[Math.sin(pl.cy),Math.cos(pl.cy)];amb.intensity=.36+hunt.lit*2.4;lampL.intensity*=.4;kitP.intensity=.0;bedP.intensity=D.st<3?.38:.12;bedP.color.copy(moonCol);torch.intensity=D.light?13:0;torch.position.set(pl.x+f[0]*.25,1.30,pl.z+f[1]*.25);torch.target.position.set(pl.x+f[0]*3,.95,pl.z+f[1]*3)}
+function chLight(){if(!chap.on||chap.n!==2)return;const D=chap.d;if(!D||D.st>4)return;const f=[Math.sin(pl.cy),Math.cos(pl.cy)];amb.intensity=.36+hunt.lit*2.4;lampL.intensity*=.4;kitP.intensity=.0;bedP.intensity=D.st<3?.38:.12;bedP.color.copy(moonCol);torch.intensity=D.light?13:0;torch.position.set(pl.x+f[0]*.25,1.30,pl.z+f[1]*.25);torch.target.position.set(pl.x+f[0]*3,.95,pl.z+f[1]*3);if(chap.free&&chap.free.cam){torch.position.set(1.7,2.0,3.12);torch.target.position.copy(BOX);torch.intensity=7;amb.intensity+=.35}}
 
 /* ---- the swarm: one mosquito, drawn many times ---- */
-const SWN=170,swBody=new THREE.InstancedMesh(bugBody.geometry,bugBody.material,SWN),swWing=bugWing.map(([m])=>new THREE.InstancedMesh(m.geometry,m.material,SWN)),swarm={on:false,mode:'cloud',t:0,s:2.2,c:V(),r:V(.6,.4,.6),face:0,b:Array.from({length:SWN},(_,i)=>({p:V(),v:V(),g:V(),y:0,a:Math.random()*TAU,h:Math.random()*2-1,q:.4+.6*Math.random(),d:Math.random()*.7,i}))},swO=new THREE.Object3D(),swW=new THREE.Matrix4();
+const SWN=170,swBody=new THREE.InstancedMesh(bugBody.geometry,bugBody.material,SWN),swWing=wingBlur.map(g=>new THREE.InstancedMesh(g,blurM,SWN)),swarm={on:false,mode:'cloud',t:0,s:2.2,c:V(),r:V(.6,.4,.6),face:0,b:Array.from({length:SWN},(_,i)=>({p:V(),v:V(),g:V(),y:0,a:Math.random()*TAU,h:Math.random()*2-1,q:.4+.6*Math.random(),d:Math.random()*.7,i}))},swO=new THREE.Object3D(),swW=new THREE.Matrix4();
 for(const m of[swBody,...swWing]){m.frustumCulled=false;m.castShadow=false;m.visible=false;scene.add(m)}
 function swarmOn(c,r,s,mode='cloud'){Object.assign(swarm,{on:true,mode,t:0,s});swarm.c.copy(c);swarm.r.copy(r);for(const b of swarm.b){swarmAt(b,0);b.p.copy(b.g);b.v.set(0,0,0)}for(const m of[swBody,...swWing])m.visible=true}
 function swarmOff(){swarm.on=false;for(const m of[swBody,...swWing])m.visible=false}
-function swarmAt(b,t){const a=b.a+t*(.5+b.q*.9),k=Math.sqrt(1-b.h*b.h*.8)*b.q;b.g.set(Math.cos(a)*k*swarm.r.x,b.h*swarm.r.y+.05*Math.sin(t*2+b.i),Math.sin(a)*k*swarm.r.z).add(swarm.c)}
+function swarmAt(b,t){const a=b.a+t*(.5+b.q*.9),k=Math.sqrt(1-b.h*b.h*.8)*b.q;b.g.set(Math.cos(a)*k*swarm.r.x,b.h*swarm.r.y+.05*Math.sin(t*2+b.i),Math.sin(a)*k*swarm.r.z).add(b.c||swarm.c)}
 // fly into the shape of some words. right = the way the words run
 function swarmWrite(txt,c,right,w){const W=150,H=56,k=canvasTex(W,H,g=>{g.clearRect(0,0,W,H);g.fillStyle='#fff';g.font='900 54px Arial,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(txt,W/2,H/2+2)}).image,D=k.getContext('2d').getImageData(0,0,W,H).data,P0=[];for(let y=0;y<H;y+=2)for(let x=0;x<W;x+=2)if(D[(y*W+x)*4+3]>128)P0.push([x,y]);
   swarm.mode='write';swarm.t=0;swarm.b.forEach((b,i)=>{const q=P0[(i*P0.length/SWN)|0];b.g.copy(c).addScaledVector(right,(q[0]/W-.5)*w+(Math.random()-.5)*.012);b.g.y+=(.5-q[1]/H)*w*H/W+(Math.random()-.5)*.012})}
 function swarmBurst(to){swarm.mode='burst';swarm.t=0;for(const b of swarm.b)b.v.copy(to).sub(b.p).normalize().multiplyScalar(1.6+Math.random()*1.6).add(V((Math.random()-.5)*1.5,(Math.random()-.5)*1.2,(Math.random()-.5)*1.5))}
 function swarmStep(dt){if(!swarm.on)return;swarm.t+=dt;const w=swarm.mode;for(const b of swarm.b){if(w==='cloud')swarmAt(b,T);if(w!=='burst'&&(w!=='write'||swarm.t>b.d)){b.v.addScaledVector(V().copy(b.g).sub(b.p),dt*(w==='write'?26:16)).multiplyScalar(Math.exp(-dt*(w==='write'?6.5:4)))}b.p.addScaledVector(b.v,dt);const sp=Math.hypot(b.v.x,b.v.z),y=sp>.12?Math.atan2(b.v.x,b.v.z):swarm.face;b.y+=wrap(y-b.y)*(1-Math.exp(-dt*7));
-    swO.position.copy(b.p);swO.position.y+=.004*Math.sin(T*9+b.i);swO.rotation.set(-.15,b.y,0);swO.scale.setScalar(w==='cloud'&&b.p.distanceTo(camera.position)<.26?.0001:swarm.s);swO.updateMatrix();swBody.setMatrixAt(b.i,swO.matrix);bugWing.forEach(([,p,s],j)=>{swW.makeRotationZ(s*(.35+.75*Math.sin(T*95+b.i)));swW.setPosition(p);swWing[j].setMatrixAt(b.i,swW.premultiply(swO.matrix))})}
+    swO.position.copy(b.p);swO.position.y+=.004*Math.sin(T*9+b.i);swO.rotation.set(-.15,b.y,0);swO.scale.setScalar(w==='cloud'?swarm.s*(b.c?.0001+ss(.8,1.7,b.p.distanceTo(camera.position)):b.p.distanceTo(camera.position)<.26?.0001:1):swarm.s);swO.updateMatrix();swBody.setMatrixAt(b.i,swO.matrix);bugWing.forEach(([,p,s],j)=>{swW.makeRotationZ(s*(.20+.05*Math.sin(T*43+b.i)));swW.setPosition(p);swWing[j].setMatrixAt(b.i,swW.premultiply(swO.matrix))})}
   for(const m of[swBody,...swWing])m.instanceMatrix.needsUpdate=true}
 
-async function chTwoEnd(){chCut(true);for(const i of['chPad','chMeters'])$(i).hidden=true;chGoal('');say('');chap.lock=true;chap.go=false;torch.intensity=0;noise(.12,900,1.6);await wait(.15);hunt.darkTo=0;hunt.dark=.2;bedP.color.copy(bedCol);tone(110,.5,.14,'square',0,220);await wait(.9);hint('YES! Light!',1100);await wait(1.4);
+async function chTwoEnd(){say('');chap.free.cam=null;freeOff();hunt.blend=1;moveHand('L',huntHand('L'),.5);chCut(true);sClick();noise(.25,140,2.2,'lowpass');for(const i of['chPad','chMeters'])$(i).hidden=true;chGoal('');say('');chap.lock=true;chap.go=false;torch.intensity=0;noise(.12,900,1.6);await wait(.15);hunt.darkTo=0;hunt.dark=.2;bedP.color.copy(bedCol);tone(110,.5,.14,'square',0,220);await wait(.9);hint('YES! Light!',1000);await wait(1.2);say('Interview at nine. Bed. Now.');await wait(1.5);say('');
   // they are not flying around any more. They are writing
   await fade(1,.25);hunt.on=false;bugs.forEach(b=>{b.ph='';b.st='off';b.g.visible=false});document.body.classList.remove('hunting');act={kind:'cut',step:cutStep};cam.free=true;orbit.x=orbit.y=0;hunt.kind='bat';standAt(.95,3.55,1.15);face.frown=.3;look.t.set(2.3,1.55,4.35);
   const C=V(2.2,1.52,4.35);swarm.face=-Math.PI/2;const tall=camera.aspect<1;swarmOn(C,V(.35,.45,tall?.45:.75),tall?1.15:1.9);hp();mo.loud=.5;mo.p.copy(C);mo.c=C.clone();shot([.98,1.46,4.18],[2.4,1.50,4.35],50);shot([1.12,1.48,4.24],[2.4,1.52,4.35],47,6);await fade(0,.25);say('What are they doing?');await wait(1.6);say('');swarmWrite('3:00',C,V(0,0,1),tall?.70:1.16);await wait(3.0);say('Three o’clock?');await wait(1.8);say('');
-  face.frown=.9;look.speed=9;shot([1.95,1.52,4.16],[1.0,1.42,3.58],34);await wait(.4);say('What happens at three o’clock?');await wait(2.2);say('');shot([1.02,1.48,4.24],[2.4,1.52,4.35],47);await wait(.25);tone(520,1.2,.12,'sawtooth',0,760);tone(610,1.2,.10,'sawtooth',.05,860);mo.loud=1;swarmBurst(V(.9,1.5,4.2));await wait(.55);await fade(1,.3);mo.loud=0;swarmOff();await wait(.3);startChap(3)}
+  face.frown=.9;look.speed=9;shot([1.95,1.52,4.16],[1.0,1.42,3.58],34);await wait(.4);say('What happens at three o’clock?');await wait(2.2);say('');shot([1.02,1.48,4.24],[2.4,1.52,4.35],47);await wait(.25);tone(520,1.2,.12,'sawtooth',0,760);tone(610,1.2,.10,'sawtooth',.05,860);mo.loud=1;swarmBurst(V(.9,1.5,4.2));await wait(.55);await fade(1,.3);mo.loud=0;swarmOff();await wait(.3);cliff(2)}
 function cutStep(dt){lamp.on=1;kitP.intensity=5;bedP.intensity=4;lampL.intensity=9;lampL.position.set(.6,2.4,4.2);lampL.target.position.set(2.4,1.3,4.3);amb.intensity=1.35;tvL.intensity=0;swarmStep(dt)}
 
 /* ---- chapter 3: you are the mosquito ---- */
@@ -2446,13 +2511,12 @@ function airSlap(S,at,why){const d0=why==='run'?runT():FLY.slap;mozz.slap={S,at:
 function thrown(at){const m=(mozz.toyN=(mozz.toyN||0)+1)%2?slipM:canM,a=V(-1.75,1.25,flyRoom()==='Bedroom'?4.7:2.95),d=runT();mozz.slap={S:'R',at:at.clone(),t:d,T:d,why:'run',on:-1,m};m.visible=true;m.scale.setScalar(1);m.position.copy(a);mozz.toy={m,a,b:at.clone(),t:0,T:d,v:0};noise(.18,700,.3);if(!mozz.said.toy){mozz.said.toy=1;hint('She is throwing things!',1300)}}
 // a hit on the way home: she is knocked about, but she is still flying
 function grazed(){hp(mozz.hp);sSlap();noise(.15,300,1.2,'lowpass');const o=$('ouch');o.classList.remove('go');void o.offsetWidth;o.classList.add('go');mozz.v.multiplyScalar(.2).add(V((Math.random()-.5)*1.2,-.5,(Math.random()-.5)*1.2));mozz.next=1.5;hint(mozz.hp>1?'Ouch! Two lives left.':'Last life! Watch for the ring.',1500)}
-function squash(){sSlap();noise(.2,200,1.6,'lowpass');mozz.st='dead';mozz.on=-1;hunt.shake=0;chArrow(0,'',true);flinch.v+=2;const n=mozz.no,o=$('ouch');o.classList.remove('go');void o.offsetWidth;o.classList.add('go');$('fade').style.transitionDuration='.12s';$('fade').style.opacity=1;
-  (async()=>{await wait(.8);await queenSay(['Number '+n+' was brave. Number '+(n+1)+', you are up.','Flat. Number '+(n+1)+'.','I had such hopes for '+n+'. Next.','Number '+(n+1)+', please learn from '+n+'.'][(n-47)%4],2.5);mozz.no++;mozz.alert=0;mozz.itch=0;mozz.slap=null;mozz.ears=0;mozz.stir=3;const F=mozz.full;if(F){mozz.next=2.2;mozz.fell=(mozz.fell||0)+1;flyHp();mozz.p.y=1.4;flyPush(mozz.p)}else mozz.p.set(-1.95,1.55,2.75);{const d=F&&(flyRoom()==='Hall'?[NEST.x,NEST.z]:doorTo(mozz.p.x,mozz.p.z,'Hall',NEST.x,NEST.z));mozz.yaw=F?Math.atan2(d[0]-mozz.p.x,d[1]-mozz.p.z):.05}mozz.pitch=0;mozz.sp=0;mozz.v.set(0,0,0);moveHand('L',rested(1),.3);moveHand('R',rested(-1),.3);mozz.cp.set(0,0,0);mozz.st='fly';await fade(0,.35);if(!mozz.said['d'+n]){mozz.said['d'+n]=1;hint(mozz.lastWhy==='itch'?'Stop drinking when she stirs.':mozz.lastWhy==='run'?'Watch the red ring. Dodge it.':'Let go to glide. Holding is loud.',2300)}})()}
+function squash(){const at3=mozz.on;sSlap();noise(.2,200,1.6,'lowpass');mozz.st='dead';mozz.on=-1;hunt.shake=0;chArrow(0,'',true);flinch.v+=2;const n=mozz.no,o=$('ouch');o.classList.remove('go');void o.offsetWidth;o.classList.add('go');(async()=>{if(at3>=0){const p=SPOT3[at3].at();mos.visible=false;mozz.cam=[p.clone().add(V(at3?.40:-.34,.40,-.36)),p.clone(),46];smear(p,V(0,1,-.2),Math.max(mozz.blood[at3],mozz.blood.reduce((a,b)=>a+b,0)/3),['handL','cheekL','earL'][at3]);await wait(1.25)}$('fade').style.transitionDuration='.12s';$('fade').style.opacity=1;await wait(at3>=0?.3:.8);mozz.cam=null;mos.visible=true;await queenSay(['Number '+n+' was brave. Number '+(n+1)+', you are up.','Flat. Number '+(n+1)+'.','I had such hopes for '+n+'. Next.','Number '+(n+1)+', please learn from '+n+'.'][(n-47)%4],2.5);mozz.no++;mozz.alert=0;mozz.itch=0;mozz.slap=null;mozz.ears=0;mozz.stir=3;const F=mozz.full;if(F){mozz.next=2.2;mozz.fell=(mozz.fell||0)+1;flyHp();mozz.p.y=1.4;flyPush(mozz.p)}else mozz.p.set(-1.95,1.55,2.75);{const d=F&&(flyRoom()==='Hall'?[NEST.x,NEST.z]:doorTo(mozz.p.x,mozz.p.z,'Hall',NEST.x,NEST.z));mozz.yaw=F?Math.atan2(d[0]-mozz.p.x,d[1]-mozz.p.z):.05}mozz.pitch=0;mozz.sp=0;mozz.v.set(0,0,0);moveHand('L',rested(1),.3);moveHand('R',rested(-1),.3);mozz.cp.set(0,0,0);mozz.st='fly';await fade(0,.35);if(!mozz.said['d'+n]){mozz.said['d'+n]=1;hint(mozz.lastWhy==='itch'?'Stop drinking when she stirs.':mozz.lastWhy==='run'?'Watch the red ring. Dodge it.':'Let go to glide. Holding is loud.',2300)}})()}
 // one button. Hold: fly, and get louder the longer you hold. Let go: glide, silent. She finds the way by herself
 function flyStep(dt){const night3=mozz.full&&mozz.lampOn;amb.color.copy(ambBase).lerp(ambNight,night3?.15:.55);amb.intensity=night3?1.1:.72;lamp.on=1;lampP.intensity=0;lampL.color.copy(night3?warmCol:moonCol);tvL.intensity=0;kitP.intensity=.5;kitP.color.copy(moonCol);bedP.color.copy(night3?bedCol:moonCol);bedP.intensity=night3?4.2:1.5;bedLamp.color.set(0xffd9a0).multiplyScalar(night3?1:.1);
   const inBed=flyRoom()==='Bedroom';lampL.intensity=inBed?(night3?15:8):7;if(inBed){lampL.position.set(-2.9,2.2,4.5);lampL.target.position.set(-1.9,.5,5.3)}else{lampL.position.set(1.2,2.35,.9);lampL.target.position.set(1.9,.6,-.7)}
   swarmStep(dt);const q=bugs[QUEEN];if(q.g.visible)q.w.forEach(([w,s])=>w.rotation.z=s*(-.2+.08*Math.sin(T*3)));
-  const w=mozz.st==='on'||mozz.st==='cut';wings.forEach(([m,s])=>m.rotation.z=w?s*-.2:s*(.35+.75*Math.sin(T*95)));
+  const w=mozz.st==='on'||mozz.st==='cut';wingsDo(wings,!w);
   const play3=mozz.st==='fly'||mozz.st==='on',hold=play3&&(chap.hold||chHeld()),key=(K.KeyD||K.ArrowRight?1:0)-(K.KeyA||K.ArrowLeft?1:0),sd=Math.sign(chap.sx||0)*Math.max(0,Math.abs(chap.sx||0)-.2),turn=play3?cl(key+(chap.hold?sd:0),-1,1):0;
   const ear=headPt(0,1.50,.04),spot=mozz.full?null:SPOT3[mozz.spot],sp=spot?spot.at():NEST.clone(),room=spot?'Bedroom':'Hall';let aim=null,label='';
   if(mozz.st==='fly'){mozz.free=turn&&!mozz.full?.7:Math.max(0,(mozz.free||0)-dt);if(!mozz.full)mozz.yaw-=turn*dt*2.1;
@@ -2478,7 +2542,7 @@ function flyStep(dt){const night3=mozz.full&&mozz.lampOn;amb.color.copy(ambBase)
     const off=(up=.5)=>{mozz.st='fly';mozz.on=-1;mozz.v.set(0,up,0);mozz.p.y+=.05;mozz.pitch=.35;mozz.alert=0;face.frown=0};
     // her hand is coming: letting go is what saves you
     if(mozz.slap&&!hold)off(1.4);
-    else if(mozz.blood[mozz.on]>=1){sChain(2+mozz.on);hint(['One drop. Now her cheek.','Two. The neck is last, right by her ear.','Three!'][mozz.on],1900);mozz.spot=mozz.on+1;if(mozz.spot<3)chGoal('Land on her '+SPOT3[mozz.spot].n.toLowerCase());else chFull();off()}}
+    else if(mozz.blood[mozz.on]>=1){bump(['handL','cheekL','earL'][mozz.on]);sChain(2+mozz.on);hint(['One drop. Now her cheek.','Two. The neck is last, right by her ear.','Three!'][mozz.on],1900);mozz.spot=mozz.on+1;if(mozz.spot<3)chGoal('Land on her '+SPOT3[mozz.spot].n.toLowerCase());else chFull();off()}}
   if(mozz.slap){const s=mozz.slap;s.t-=dt;if(s.t<=0){const S=s.S,hit=s.on>=0?mozz.st==='on'&&mozz.on===s.on:mozz.st==='fly'&&mozz.p.distanceTo(s.at)<.14;mozz.slap=null;if(hit&&s.why==='run'&&--mozz.hp>0)grazed();else if(hit)squash();else if(mozz.st!=='dead'){sSlap();hint(s.on>=0?'She slapped herself. Beautiful.':'Missed!',1100);mozz.itch=0}if(!s.m)wait(.25).then(()=>moveHand(S,rested(S==='L'?1:-1),.7,V(0,.06,0)))}}
   if(mozz.toy){const o=mozz.toy;o.t+=dt;if(o.t<o.T)o.m.position.lerpVectors(o.a,o.b,o.t/o.T).y+=.22*Math.sin(Math.PI*o.t/o.T);else{o.v-=6*dt;o.m.position.y+=o.v*dt;if(o.m.position.y<.03||o.t>o.T+1.2)o.m.visible=false}o.m.rotation.x+=dt*9;o.m.rotation.y+=dt*5}
   // the spot where her hand will land
@@ -2497,14 +2561,14 @@ async function chThreeEnd(){mozz.st='cut';mozz.slap=null;for(const i of['chMeter
   // everybody is here
   swarm.face=2.2;swarmOn(NEST.clone().add(V(.10,.02,-.04)),V(.46,.34,.46),1.35);mo.loud=.25;
   mozz.cam=[NEST.clone().add(V(-.34,.10,.30)),NEST.clone().add(V(.10,.03,-.04)),44];await fade(0,.5);await wait(.5);await queenSay(`Three drops. Well done, Number ${mozz.no}.`,2.6);await queenSay('Now we know where she sleeps.',2.5);await queenSay('At three o’clock, we ALL go.',2.4);mo.loud=1;tone(520,1.2,.12,'sawtooth',0,760);swarmBurst(NEST.clone().add(V(-.5,.12,.44)));await wait(.6);
-  await fade(1,.35);swarmOff();mo.loud=0;act=null;chEnd()}
-function chEnd(){$('chHud').hidden=true;$('chEnd').hidden=false;const left=450-chap.lost;{const d=mozz.no-47,s=100-chap.lost/3-d*6,g=s>94?'S':s>78?'A':s>58?'B':s>35?'C':'D',o='SABCD',b=chap.grade||'';if(!b||o.indexOf(g)<o.indexOf(b)){chap.grade=g;chStore()}$('chGrade').textContent=g;$('chBest').textContent=g==='S'?'A perfect night.':`Your best: ${chap.grade}. An S needs almost no bites.`}$('chEndS').textContent=`It took ${mozz.no-46===1?'one brave mosquito':mozz.no-46+' brave mosquitoes'}. She can still get ${mins(Math.max(0,450-chap.lost))} of sleep.`;chap.open=3;chStore();$('chEndA').focus({preventScroll:true})}
+  await fade(1,.35);swarmOff();mo.loud=0;act=null;cliff(3)}
+function chEnd(){chCut(false);$('chHud').hidden=true;$('chEnd').hidden=false;const s=chap.lost+Math.min(60,(mozz.no-47)*8),g=s<40?'S':s<95?'A':s<170?'B':s<260?'C':'D',o='SABCD',b=chap.grade||'';if(!b||o.indexOf(g)<o.indexOf(b))chap.grade=g;chap.open=6;chStore();$('chGrade').textContent=g;$('chBest').textContent=g==='S'?'A perfect night.':`Your best: ${chap.grade}. An S needs almost no bites.`;$('chEndS').textContent=`Played on ${DIFF[chap.diff][0]}. She slept ${mins(sleepLeft(6))} and went to work with ${chap.bumps||0} bite${chap.bumps===1?'':'s'}.`;$('chEndA').focus({preventScroll:true})}
 $('chEndA').onclick=()=>{chap.lost=0;startChap(1)};$('chEndM').onclick=chMenu;
 
 /* ---- controls. Three keys or three buttons in the dark, one in the air ---- */
 for(const[i,d]of[['chL',()=>darkHit('left')],['chR',()=>darkHit('right')],['chW',()=>chap.go=true]]){const e=$(i),up=()=>{if(i==='chW')chap.go=false};e.addEventListener('pointerdown',q=>{q.preventDefault();try{e.setPointerCapture(q.pointerId)}catch(x){}d()});e.addEventListener('pointerup',up);e.addEventListener('pointercancel',up);e.addEventListener('contextmenu',q=>q.preventDefault())}
 addEventListener('blur',()=>{chap.go=chap.hold=false});
-addEventListener('keydown',e=>{if(!chap.on)return;if(chap.cut&&$('chCard').hidden&&!e.repeat&&/KeyW|ArrowUp|Space/.test(e.code)){e.preventDefault();if(!chap.keep&&T-chap.cutT>1.2)ff=7;return}if(!$('chCard').hidden){if(/Space|Enter|KeyW/.test(e.code)&&!e.repeat)chCard.r&&chCard.r();return}if(/^Arrow|Space/.test(e.code)&&$('chEnd').hidden)e.preventDefault();if(e.repeat||chap.n!==2)return;if(e.code==='ArrowLeft'||e.code==='KeyA')darkHit('left');if(e.code==='ArrowRight'||e.code==='KeyD')darkHit('right')});
+addEventListener('keydown',e=>{if(!chap.on)return;if(chap.cut&&$('chCard').hidden&&!e.repeat&&/KeyW|ArrowUp|Space/.test(e.code)){e.preventDefault();if(!chap.keep&&T-chap.cutT>1.2)ff=7;return}if(!$('chCard').hidden){if(/Space|Enter|KeyW/.test(e.code)&&!e.repeat)chCard.r&&chCard.r();return}if(/^Arrow|Space/.test(e.code)&&$('chEnd').hidden)e.preventDefault();});
 // in the air: press anywhere to fly, slide sideways to steer
 {let d=null;$('stage').addEventListener('pointerdown',e=>{if(act?.kind==='fly'&&!d){d=[e.clientX,e.pointerId];chap.hold=true;chap.sx=0}});addEventListener('pointermove',e=>{if(d&&e.pointerId===d[1])chap.sx=cl((e.clientX-d[0])/110,-1.2,1.2)});const up=e=>{if(d&&e.pointerId===d[1]){d=null;chap.hold=false;chap.sx=0}};addEventListener('pointerup',up);addEventListener('pointercancel',up)}
 
@@ -2524,14 +2588,14 @@ const goalM=new THREE.Mesh(new THREE.RingGeometry(.17,.225,40).rotateX(-Math.PI/
 const leaf1=Array.from({length:9},()=>{const m=add(plane(.045,.10),mat(0x4f9a5d,.7,{side:THREE.DoubleSide}),[0,-9,0],{cast:false});m.visible=false;return{m,v:V(),t:9}});
 
 /* ---- the way there: straight if nothing is in between, otherwise round the furniture ---- */
-const NODE1=[[1.86,1.6],[1.86,-.60],[1.2,2.22],[-.3,2.2],[-.62,1.1],[-1.45,.9],[-1.5,-.62],[-.35,.8]];
-const clear1=(a,b)=>{const L=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.ceil(L/.09);for(let i=1;i<n;i++){const x=mix(a[0],b[0],i/n),z=mix(a[1],b[1],i/n);if(L*(1-i/n)<.45||L*i/n<.25)continue;if(solids.some(s=>x>s[0]-.15&&x<s[2]+.15&&z>s[1]-.15&&z<s[3]+.15))return false}return true};
+const NODE1=[[1.86,1.6],[1.86,-.60],[1.2,2.22],[-.3,2.2],[-.62,1.1],[-1.45,.9],[-1.5,-.62],[-.35,.8],[1.82,2.62],[1.82,3.42],[-2,2.62],[-2,3.42],[.12,3.82],[-.68,3.82],[1.1,3.45],[.95,4.9],[1.95,5.12],[-1.2,3.6]];
+const clear1=(a,b)=>{const L=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.ceil(L/.09);for(let i=1;i<n;i++){const x=mix(a[0],b[0],i/n),z=mix(a[1],b[1],i/n);const soft=L*(1-i/n)<.45||L*i/n<.25;if(solids.some(s=>!(soft&&!s.wall)&&x>s[0]-.15&&x<s[2]+.15&&z>s[1]-.15&&z<s[3]+.15))return false}return true};
 function way1(a,g){if(clear1(a,g))return g;const P=[g,...NODE1],D=P.map((p,i)=>i?99:0),done=new Set();for(;;){let m=-1;P.forEach((p,i)=>{if(!done.has(i)&&D[i]<99&&(m<0||D[i]<D[m]))m=i});if(m<0)break;done.add(m);P.forEach((p,i)=>{const d=D[m]+Math.hypot(p[0]-P[m][0],p[1]-P[m][1]);if(!done.has(i)&&d<D[i]&&clear1(p,P[m]))D[i]=d})}
   let b=g,bd=99;P.forEach((p,i)=>{const l=Math.hypot(p[0]-a[0],p[1]-a[1]),d=D[i]+l;if(l>.2&&d<bd&&clear1(a,p)){bd=d;b=p}});return b}
 
 /* ---- the opening: the game, the ear, and enough is enough ---- */
 // the player slaps. Too slow and it bites her ear first
-async function earSwat(i){const t0=T;await askTap('Swat!',i?3.2:5);say('');if(ff===1&&T-t0>(i?3.1:4.9)){chOuch();chLose(5);hint('It bit her ear.',1100)}await swat()}
+async function earSwat(i){const t0=T;await askTap('Swat!',(i?3.2:5)*lv(1.3,1,.7));say('');if(ff===1&&T-t0>(i?3.1:4.9)*lv(1.3,1,.7)){chOuch();chLose(5);bump('earR');hint('It bit her ear.',1100)}await swat()}
 async function chapOne(){await chCard(1);chap.keep=true;chCut(true);
   const atTV=()=>{shot([.16,1.62,-1.33],[-.16,1.04,1.9],50);shot([.05,1.50,-1.25],[-.17,1.06,1.9],46,4.5)};
   atTV();await fade(0,.6);say('One last race. Then straight to bed.');await wait(1.9);say('');
@@ -2545,7 +2609,7 @@ async function chapOne(){await chCard(1);chap.keep=true;chCut(true);
   sClick();lamp.on=.6;await wait(.06);lamp.on=.15;await wait(.07);tween(.3,k=>lamp.on=mix(.3,1,k));look.t.copy(BAT);look.speed=6;to(face,'frown',.55,.4);await stand();say('');roamOn()}
 
 /* ---- walking about ---- */
-function roamOn(){chCut(false);chap.keep=false;chap.roam=true;document.body.classList.add('ch1');P.hip.z=.62;startHunt('hands');hunt.wait=true;inp.ay=0;const R=chap.r={st:'bat',t:0,nag:0,kills:0,bites:0,spot:0,still:0,look:-9,way:null,wayT:0,help:''};
+function roamOn(){chCut(false);chap.keep=false;chap.roam=true;$('pads').hidden=!touch;document.body.classList.add('ch1');P.hip.z=.62;startHunt('hands');hunt.wait=true;inp.ay=0;const R=chap.r={st:'bat',t:0,nag:0,kills:0,bites:0,spot:0,still:0,look:-9,way:null,wayT:0,help:''};
   $('bHit').textContent='Swing';chKeys('<b>W A S D</b>or<b>arrows</b>walk<b>Space</b>or<b>click</b>swing<b>Drag</b>look');
   R.help=touch?'Left thumb walks. Follow the yellow ring.':'Walk with the arrows or W A S D. Follow the yellow ring.';hint(R.help,4200);chGoal('Get the bat')}
 function roamOff(){chap.roam=false;chap.r=null;document.body.classList.remove('ch1');goalM.material.opacity=0;thumbOff();for(const l of leaf1){l.t=9;l.m.visible=false}}
@@ -2559,44 +2623,41 @@ function roamStart(st){const R=chap.r;R.st=st;R.t=0;R.nag=0;
   else if(st==='plant'){const b=R.b=roamBug(2,body(.3,1.7,1.0));R.hid=false;roamSay('One in the plant','It is flying into my plant!',2200)}
   else if(st==='bait'){const b=R.b=bugs[3];b.st='off';b.g.visible=false;R.come=false;R.still=0;R.armT=0;roamSay('One is hiding','Gone. But it can smell her breath. Stand still and it will come.',3600)}
   else if(st==='sofa')roamSay('Back to the sofa','Silence! Now sit down and finish that race.',3000)}
-function roamBit(b){const R=chap.r;R.bites++;chOuch();b.warned=false;const pay=R.bites<4;if(pay)chLose(ROAM.bite);const how=touch?'Tap the big Swing button':'Press Space, or click';hint(R.bites>1?`${b.name} bit her. ${how} when the ring turns red.`:`${b.name} bit her. ${ROAM.bite} minutes of sleep gone.`,R.bites>1?3000:1800)}
+function roamBit(b){const R=chap.r;R.bites++;b.fed=true;if(R.st!=='arm')fill(b,1);bump(R.st==='arm'?'armL':R.bites%2?'earR':'cheekR');chOuch();b.warned=false;const pay=R.bites<4;if(pay)chLose(ROAM.bite);const how=touch?'Tap the big Swing button':'Press Space, or click';hint(R.bites>1?`${b.name} bit her. ${how} when the ring turns red.`:`${b.name} bit her. ${ROAM.bite} minutes of sleep gone.`,R.bites>1?3000:1800)}
 // every hit comes through here, from kill() in 11
-function roamKill(b){const R=chap.r;if(!R||b.st==='dead'||b.st==='off')return;letGo(b);b.st='dead';b.t=3;b.v.set((Math.random()-.5)*.5,.3,(Math.random()-.5)*.5);hunt.slow=.09;R.kills++;sChain(R.kills);
+function roamKill(b){const R=chap.r;if(!R||b.st==='dead'||b.st==='off')return;letGo(b);b.fed=false;b.st='dead';b.t=3;dieFx(b,hunt.kind==='bat');hunt.slow=.09;R.kills++;sChain(R.kills);
   const s=R.st;if(R.cam)wait(.9).then(()=>chap.r===R&&baitOff(R));hint(s==='face'?`Got ${b.name}. Hello, bat.`:s==='wall'?`Goodbye, ${b.name}.`:s==='plant'?`Got it. Wait. Why is there old water in that pot?`:s==='arm'?`She zapped her own arm. Worth it.`:`Got ${b.name}.`,s==='plant'?2600:1500);
   roamGo({face:'wall',wall:'plant',plant:'bait',bait:'sofa',arm:'sofa'}[s]||'sofa',s==='plant'?2.7:1.6)}
 // called by strike(): the plant and her own arm are not things the normal swing can hit
 function roamSwing(){const R=chap.r,b=R.b;if(R.st==='plant'&&R.hid&&Math.hypot(POT.x-pl.x,POT.z-pl.z)<ROAM.plant)wait(.2).then(()=>{if(chap.r!==R||!R.hid)return;R.hid=false;R.out=true;noise(.3,1700,1.1);noise(.2,500,.8);hunt.shake=.015;for(const l of leaf1){l.t=0;l.m.visible=true;l.m.position.copy(POT).add(V((Math.random()-.5)*.4,(Math.random()-.3)*.4,(Math.random()-.5)*.3));l.v.set((Math.random()-.5)*1.6,1+Math.random(),(Math.random()-.2)*1.6)}
       b.st='tease';b.warned=false;b.t=4.2;b.g.visible=true;b.p.copy(POT);b.v.set(-1,1.2,1);roamSay('There it is!','Found it! Swing!',1500)});
   else if(R.st==='arm')wait(.18).then(()=>{if(chap.r===R&&R.st==='arm'&&b.st==='sit'){zapFx(b);flinch.v+=3;roamKill(b)}})}
-function roamFly(b,c,k,mx,dt){const t=T+b.seed;c=c.clone().add(V(.06*Math.sin(t*5.1),.05*Math.sin(t*6.7),.06*Math.sin(t*4.3)));b.v.addScaledVector(c.sub(b.p),k*dt).multiplyScalar(Math.exp(-dt*5));const l=b.v.length();if(l>mx)b.v.multiplyScalar(mx/l);b.p.addScaledVector(b.v,dt);b.g.position.copy(b.p);if(l>.03)b.g.quaternion.slerp(qe(-.15,Math.atan2(b.v.x,b.v.z),0),1-Math.exp(-dt*7));b.w.forEach(([w,s])=>w.rotation.z=s*(.35+.75*Math.sin(t*95)))}
+function roamFly(b,c,k,mx,dt){const t=T+b.seed;c=c.clone();const near=b.p.distanceTo(c);if(k===20&&near<.4)mx=.55;mx=Math.min(mx,AIR.top)*mix(1,AIR.full,b.full);b.down=false;c.add(jink(t,k===20?.02:.06));b.v.addScaledVector(c.sub(b.p),k*dt).multiplyScalar(Math.exp(-dt*5));const l=b.v.length();if(l>mx)b.v.multiplyScalar(mx/l);b.p.addScaledVector(b.v,dt);b.g.position.copy(b.p);faceFly(b,dt);wingsDo(b.w,true)}
 // circles her face, then dives at her neck
 function roamTease(b,dt){const t=T+b.seed,D=NIGHTS[CH].dive;b.t-=dt;if(b.t<D){const q=1-cl(b.t/D);b.warned=true;roamFly(b,body(-mix(.30,.17,q),1.43,mix(.52,.22,q)),30,1.5,dt)}else roamFly(b,body(-.10+.30*Math.sin(t*1.25),1.42+.13*Math.sin(t*1.8),.56+.08*Math.sin(t*2.2)),18,1.7,dt);
   if(b.t<0&&!(sw&&sw.b===b)){roamBit(b);b.t=ROAM.circle+D;b.v.add(V(0,1,0))}}
 function roamStep(dt){const R=chap.r;if(!chap.roam||!R)return;hunt.charge=hunt.cap;R.t-=dt;const b=R.b,sp=Math.hypot(pl.vx,pl.vz);let goal=null,label='';
   for(const l of leaf1)if(l.t<2.5){l.t+=dt;l.v.y-=3*dt;l.v.multiplyScalar(Math.exp(-dt*1.6));l.m.position.addScaledVector(l.v,dt);l.m.rotation.x+=dt*5;l.m.rotation.z+=dt*3;if(l.m.position.y<.03||l.t>=2.5){l.t=9;l.m.visible=false}}
   if(R.st==='gap'){if(R.t<0)roamStart(R.next)}
-  else if(R.st==='bat'){goal=[BATP.x+.12,BATP.z];label='Bat';if(Math.hypot(goal[0]-pl.x,goal[1]-pl.z)<.5){hunt.kind='bat';batHeld=batTwist=1;cable.visible=false;batLed.color.set(0x35ff6a);ledHalo.material.color.set(0x35ff6a);moveHand('R',huntHand('R'),.35);moveHand('L',huntHand('L'),.35);sClick();tone(300,.5,.07,'sawtooth',.05,900);hint('The bat. Fully charged.',1300);chGoal('');roamGo('face',1.0)}}
+  else if(R.st==='bat'){goal=[BATP.x+.12,BATP.z];label='Bat';if(Math.hypot(goal[0]-pl.x,goal[1]-pl.z)<.5){hunt.kind='bat';batHeld=batTwist=1;cable.visible=false;batLed.color.set(0x35ff6a);ledHalo.material.color.set(0x35ff6a);moveHand('R',huntHand('R'),.35);moveHand('L',huntHand('L'),.35);sClick();tone(300,.5,.07,'sawtooth',.05,900);hint('The bat. Air goes through it, so they do not feel it coming.',2300);chGoal('');roamGo('face',1.9)}}
   else if(R.st==='face'){roamTease(b,dt)}
   else if(R.st==='wall'){const s=SPOTS[WALLS1[R.spot%WALLS1.length]];goal=[s.p.x+s.n.x*.72,s.p.z+s.n.z*.72];label='On the wall';
     if(R.sit&&b.st!=='sit'){R.sit=false;letGo(b);R.spot++;b.st='fly';hint('Missed! It moved.',1200)}
-    else if(R.sit){b.g.position.copy(b.p);b.g.quaternion.slerp(sitQ(s.n),1-Math.exp(-dt*9));b.w.forEach(([w,q])=>w.rotation.z=q*-.25);if(Math.hypot(b.p.x-pl.x,b.p.z-pl.z)<.9&&sp>2.1){b.st='fly';hint('Too fast. It felt the wind. Walk, do not run.',1800);R.sit=false;letGo(b);R.spot++}}
-    else{const c=s.p.clone().addScaledVector(s.n,.024);roamFly(b,c,20,2.1,dt);if(b.p.distanceTo(c)<.12){b.p.copy(s.p).addScaledVector(s.n,.018);b.v.set(0,0,0);b.st='sit';b.spot=s;s.by=b;R.sit=true}}}
+    else if(R.sit){sitFx(b,s.n);b.g.quaternion.slerp(sitQ(s.n),1-Math.exp(-dt*9));if(Math.hypot(b.p.x-pl.x,b.p.z-pl.z)<.9&&sp>2.1){b.st='fly';hint('Too fast. It felt the wind. Walk, do not run.',1800);R.sit=false;letGo(b);R.spot++}}
+    else{const c=s.p.clone().addScaledVector(s.n,.024);roamFly(b,c,20,2.1,dt);if(b.p.distanceTo(c)<.12){b.p.copy(s.p).addScaledVector(s.n,.024);b.v.set(0,0,0);b.st='sit';b.spot=s;s.by=b;R.sit=true}}}
   else if(R.st==='plant'){if(b.st==='tease')roamTease(b,dt);else{goal=[1.92,-.66];label='Plant';if(!R.hid){roamFly(b,POT,20,2.2,dt);if(b.p.distanceTo(POT)<.2){R.hid=true;R.rust=.2;b.st='off';b.g.visible=false;noise(.2,1800,.5);roamSay('Hit the plant','They love dark, damp places. Walk over and hit the plant.',3400)}}
       else if((R.rust-=dt)<0){R.rust=1.3+Math.random();const v=.05+.10*Math.exp(-Math.hypot(POT.x-pl.x,POT.z-pl.z));tone(560,.35,v,'sawtooth',0,600);noise(.12,2200,v*2)}}}
   else if(R.st==='bait'){const arm=hand.L.out.p.clone().add(V(0,.035,0));
     if(!R.come){R.still=sp<.2&&!sw?R.still+dt:0;if(R.still>ROAM.still){R.come=true;Object.assign(roamBug(3,body(1.3,1.9,.9)),{seed:3});baitOn(R);chGoal('Do not move');R.help='Do not move. Let it land.';hint('Here it comes. Do not move.',2000)}}
     else if(sp>.45){R.come=false;baitOff(R);R.still=-.4;b.st='off';b.g.visible=false;chGoal('Stand still');hint('She moved. It got scared.',1500)}
     else{roamFly(b,arm,12,.95,dt);if(b.p.distanceTo(arm)<.17){R.st='arm';b.st='sit';b.v.set(0,0,0);R.armT=ROAM.arm;roamSay('On her arm!',touch?'It is on her arm. Swing!':'It is on her arm. Space or click!',2000)}}}
-  else if(R.st==='arm'){b.p.copy(hand.L.out.p).add(V(0,.030,0));b.g.position.copy(b.p);b.w.forEach(([w,q])=>w.rotation.z=q*-.25);R.armT-=dt;if(b.st==='sit'&&!sw&&(R.armT<0||sp>.6)){if(R.armT<0)roamBit(b);else hint('She moved. It got scared.',1500);R.st='bait';R.come=false;baitOff(R);R.still=-1;b.st='off';b.g.visible=false;chGoal('Stand still')}}
+  else if(R.st==='arm'){b.p.copy(hand.L.out.p).add(V(0,.030,0));sitFx(b,V(0,1,0));R.armT-=dt;fill(b,cl(1.3*(1-R.armT/ROAM.arm)-.3));if(b.st==='sit'&&!sw&&(R.armT<0||sp>.6)){if(R.armT<0)roamBit(b);else hint('She moved. It got scared.',1500);R.st='bait';R.come=false;baitOff(R);R.still=-1;b.st='off';b.g.visible=false;chGoal('Stand still')}}
   else if(R.st==='sofa'){goal=SOFA1;label='Sofa';if(Math.hypot(goal[0]-pl.x,goal[1]-pl.z)<.42){R.st='end';roamEnd();return}}
   if(chap.r!==R||!chap.roam)return;
   // stuck for a while: say it again
   if((R.nag+=dt)>ROAM.nag){R.nag=0;if(R.st!=='gap'&&R.st!=='end')hint(R.help,2600)}
   // the view turns to the next thing by itself, so forward is nearly always right. Dragging, or walking sideways, takes over
-  if(inp.drag)R.look=T;let a=null;if(goal){if((R.wayT-=dt)<0||!R.way){R.wayT=.2;R.way=way1([pl.x,pl.z],goal)}const w=R.way;a=wrap(Math.atan2(w[0]-pl.x,w[1]-pl.z)-pl.cy);const side=Math.abs(inp.sx)>.45||K.KeyA||K.KeyD||K.ArrowLeft||K.ArrowRight||K.KeyS||K.ArrowDown||inp.sz<-.3;
-    if(!side&&T-R.look>1.6&&Math.hypot(w[0]-pl.x,w[1]-pl.z)>.25)pl.cy+=a*(1-Math.exp(-dt*(sp>.3?2.8:1.5)));
-    goalM.position.x=goal[0];goalM.position.z=goal[1]}else R.way=null;
-  goalM.material.opacity+=((goal?.55+.35*Math.sin(T*5):0)-goalM.material.opacity)*(1-Math.exp(-dt*8));goalM.scale.setScalar(1+.10*Math.sin(T*5));chArrow(a||0,label,a===null||Math.abs(a)<.5)}
+  guide1(R,goal,label,dt)}
 
 // she holds her arm out as bait, and the view comes round to the front so the landing can be seen
 const baitArm=()=>mk(body(.13,1.17+.004*Math.sin(T*1.9),.36),bdir(-.75,.10,.65),V(0,-1,0),bdir(.9,-.8,-.1),[.25,.28,.33,.38],.25);
@@ -2612,11 +2673,333 @@ async function roamEnd(){hunt.over=true;chArrow(0,'',true);chGoal('');await fade
 
 /* ---- the thumb: touch anywhere on the left half and the stick appears there ---- */
 let thumb=null;const thumbOff=()=>{thumb=null;inp.sx=inp.sz=0;const e=$('walk');e.style.left=e.style.top=e.style.bottom='';e.querySelector('i').style.transform=''};
-$('stage').addEventListener('pointerdown',e=>{if(!chap.roam||halt)return;
-  if(e.pointerType==='mouse'){thumb&&thumbOff();chap.clk=e.button===0?[e.clientX,e.clientY,performance.now()]:null;return}
+$('stage').addEventListener('pointerdown',e=>{if(!walking()||halt)return;
+  if(e.pointerType==='mouse'){thumb&&thumbOff();chap.mouse=e.button===0;chap.clk=e.button===0?[e.clientX,e.clientY,performance.now()]:null;return}
   if(thumb||e.clientX>innerWidth*.5)return;const el=$('walk'),r=el.offsetWidth/2;thumb=[e.clientX,e.clientY,e.pointerId];Object.assign(el.style,{left:Math.max(4,e.clientX-r)+'px',top:Math.min(innerHeight-2*r-4,e.clientY-r)+'px',bottom:'auto'})});
 addEventListener('pointermove',e=>{if(!thumb||e.pointerId!==thumb[2])return;let x=(e.clientX-thumb[0])/46,y=(e.clientY-thumb[1])/46;const l=Math.hypot(x,y);if(l>1){x/=l;y/=l}inp.sx=l<.18?0:x;inp.sz=l<.18?0:-y;$('walk').querySelector('i').style.transform=`translate(${x*36}px,${y*36}px)`});
-for(const k of['pointerup','pointercancel'])addEventListener(k,e=>{if(thumb&&e.pointerId===thumb[2])thumbOff();if(chap.clk&&e.pointerType==='mouse'){const c=chap.clk;chap.clk=null;if(chap.roam&&k==='pointerup'&&Math.hypot(e.clientX-c[0],e.clientY-c[1])<10&&performance.now()-c[2]<450)strike('hit')}});
+for(const k of['pointerup','pointercancel'])addEventListener(k,e=>{if(thumb&&e.pointerId===thumb[2])thumbOff();if(e.pointerType==='mouse')chap.mouse=false;if(chap.clk&&e.pointerType==='mouse'){const c=chap.clk;chap.clk=null;if(walking()&&k==='pointerup'&&Math.hypot(e.clientX-c[0],e.clientY-c[1])<10&&performance.now()-c[2]<450)strike('hit')}});
+
+// ===== src/11k-tools.js =====
+/* ============================================================
+   11k. WHAT CHAPTERS 2, 4, 5 AND 6 SHARE
+   chap.free is set while she walks about in one of them. It holds
+   step(dt), and if wanted press(), light(dt), cam {p,l,f}, speed.
+   One button: a tap calls press(), holding it is held().
+   Also here: easy/medium/hard, blood, bite marks, the to-do list and
+   the "next chapter" screen.
+   ============================================================ */
+
+/* ---- easy, medium, hard ---- */
+const DIFF=[['Easy','More time, softer bites.'],['Medium','A real night.'],['Hard','They are quick, and every bite counts.']];
+const lv=(a,b,c)=>[a,b,c][chap.diff];
+function setDiff(d){chap.diff=d;
+  Object.assign(ROAM,{circle:lv(6.5,5.5,4),bite:lv(10,15,20),arm:lv(4.4,3.4,2.2),still:lv(.9,1.1,1.4)});NIGHTS[CH].dive=lv(2.5,2,1.3);
+  Object.assign(DARK,{near:lv(4,3.2,2.4),lit:lv(2.7,2.1,1.6),win:lv(1.6,1.1,.8),batWin:lv(1,.65,.5),bite:lv(10,15,20),pull:lv(3,3.5,5)});
+  Object.assign(FLY,{slap:lv(.95,.7,.55),run:lv(1.45,1.15,.95),drink:lv(1.9,2.3,2.6),itch:lv(2.1,1.7,1.4),wake:lv(1.2,1.7,2.1),rest:lv(1,.7,.45)});
+  for(const r of['chDiff','pauD'])[...$(r).children].forEach((b,i)=>b.setAttribute('aria-pressed',i===d));$('chDiffT').textContent=DIFF[d][1];chStore()}
+for(const r of['chDiff','pauD'])$(r).append(...DIFF.map(([t],i)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>setDiff(i);return b}));
+
+/* ---- the one button ---- */
+const walking=()=>chap.roam||!!chap.free;
+const held=()=>!!(chap.btn||chap.mouse||K.Space)&&!halt;
+{const b=$('bHit');let x=null;b.addEventListener('pointerdown',e=>{if(!walking())return;chap.btn=true;x=[e.clientX,e.clientY];try{b.setPointerCapture(e.pointerId)}catch(q){}});
+  // sliding the thumb on the button turns the view, so she can aim the fan while she holds it
+  b.addEventListener('pointermove',e=>{if(!x||!chap.free)return;pl.cy-=(e.clientX-x[0])*.009;chap.free.look=T;x=[e.clientX,e.clientY]});
+  for(const k of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(k,()=>{chap.btn=false;x=null})}
+const button=(t,key=t.toLowerCase())=>{if($('bHit').textContent===t)return;$('bHit').textContent=t;chKeys(`<b>W A S D</b>or<b>arrows</b>walk<b>Space</b>or<b>mouse</b>${key}<b>Drag</b>look`)};
+const ringBtn=k=>$('bHit').style.setProperty('--p',cl(k)*100);
+const meter=(name,k,hot=false)=>{$('chMeters').hidden=!name;if(!name)return;if($('chM1').textContent!==name)$('chM1').textContent=name;$('chB1').style.transform=`scaleX(${cl(k)})`;$('chB1').classList.toggle('hot',hot)};
+
+/* ---- starting and stopping a free walk ---- */
+function freeOn(o){chCut(false);chap.lock=false;chap.free=Object.assign({look:-9,way:null,wayT:0,nag:0,help:'',hold:0,camK:0,speed:1},o);document.body.classList.add('ch1');chap.btn=chap.mouse=false;$('pads').hidden=!touch;$('chHud').hidden=false;ringBtn(0);return chap.free}
+function freeOff(){chap.free=null;chap.btn=chap.mouse=false;document.body.classList.remove('ch1');goalM.material.opacity=0;thumbOff();chArrow(0,'',true);chTodo();meter();ringBtn(0);$('pads').hidden=true;$('chKeys').hidden=true}
+// put her somewhere, looking some way, ready to walk
+function spawn(x,z,yaw){standAt(x,z,yaw);Object.assign(pl,{x,z,y:0,vx:0,vz:0,cy:yaw,cp:.17,surf:null,hop:null,aimT:0});for(const F of[feet.L,feet.R])F.i=null;hunt.blend=1;pl.dist=1.6}
+// from a scene into the walking code, in any room
+function walkFrom(x,z,yaw,kind='hands'){chap.tvOff=true;quick(kind);$('chHud').hidden=false;hunt.wait=true;hunt.dark=hunt.darkTo=0;$('hud').hidden=true;$('chain').hidden=true;$('keys').hidden=true;bugs.forEach(b=>{letGo(b);b.ph='';b.st='off';b.g.visible=false});spawn(x,z,yaw)}
+const tell=(goal,help,ms=2800)=>{const F=chap.free;chGoal(goal);if(F){F.help=help;F.nag=0}hint(help,ms)};
+const nearTo=(x,z,r)=>Math.hypot(x-pl.x,z-pl.z)<r;
+// the ring on the floor, the arrow, and a view that turns to the goal by itself. Used by every chapter
+function guide1(F,goal,label,dt){const sp=Math.hypot(pl.vx,pl.vz);if(inp.drag)F.look=T;let a=null;
+  if(goal){if((F.wayT-=dt)<0||!F.way){F.wayT=.2;F.way=way1([pl.x,pl.z],goal)}const w=F.way;a=wrap(Math.atan2(w[0]-pl.x,w[1]-pl.z)-pl.cy);const side=Math.abs(inp.sx)>.45||K.KeyA||K.KeyD||K.ArrowLeft||K.ArrowRight||K.KeyS||K.ArrowDown||inp.sz<-.3;
+    if(!side&&!F.noTurn&&T-F.look>1.6&&Math.hypot(w[0]-pl.x,w[1]-pl.z)>.25)pl.cy+=a*(1-Math.exp(-dt*(sp>.3?2.8:1.5)));goalM.position.x=goal[0];goalM.position.z=goal[1]}else F.way=null;
+  goalM.material.opacity+=((goal?.55+.35*Math.sin(T*5):0)-goalM.material.opacity)*(1-Math.exp(-dt*8));goalM.scale.setScalar(1+.10*Math.sin(T*5));chArrow(a||0,label,a===null||Math.abs(a)<.5)}
+function freeStep(dt){const F=chap.free;if(!F)return;if(F.help&&!F.cam&&(F.nag+=dt)>12){F.nag=0;hint(F.help,2600)}F.step(dt)}
+// hold the button at a place for some seconds. Letting go keeps what is done, so nothing is ever lost
+function holdHere(F,key,secs,dt,sound){if(F.key!==key){F.key=key;F.done=0;F.tick=0}const on=held();if(on){F.nag=0;const a=F.done;F.done=Math.min(1,F.done+dt/secs);if((F.tick-=dt)<0){F.tick=.17;sound&&sound(F.done)}if(a<1&&F.done>=1){ringBtn(0);F.key=null;chap.btn=chap.mouse=false;delete K.Space;return true}}ringBtn(F.done);return false}
+// a close view that eases in from wherever the camera is
+function freeCam(dt){const F=chap.free;if(!F||!F.cam&&F.camK<=0)return false;if(F.cam&&F.camK<=0){F.from=cam.p.clone();F.fromL=cam.l.clone();F.fromF=cam.f;F.cs=F.cam}if(F.cam)F.cs=F.cam;F.camK=cl(F.camK+dt/(F.cam?.55:-.35));if(F.camK<=0){hunt.blend=0;camSave.p.copy(cam.p);camSave.l.copy(cam.l);camSave.f=cam.f;return false}
+  const k=ease(F.camK),c=F.cs;cam.p.copy(F.from).lerp(c.p,k);cam.l.copy(F.fromL).lerp(c.l,k);cam.f=mix(F.fromF,c.f||42,k);hunt.shake*=Math.exp(-dt*9);camera.position.copy(cam.p).add(V(Math.sin(T*71),Math.sin(T*83),0).multiplyScalar(calm?0:hunt.shake));camera.lookAt(cam.l);
+  camera.fov=Math.atan(Math.tan(cam.f*Math.PI/360)*Math.max(1,Math.min(1.45,.80/camera.aspect)))*360/Math.PI;camera.updateProjectionMatrix();return true}
+
+/* ---- the to-do list on screen ---- */
+function chTodo(L){const e=$('chTodo');e.hidden=!L;if(L){const s=L.map(([t,d])=>(d?'1':'0')+t).join('|');if(e.dataset.s!==s){e.dataset.s=s;e.replaceChildren(...L.map(([t,d])=>{const p=document.createElement('p');p.textContent=(d?'\u2713 ':'\u25CB ')+t;p.className=d?'on':'';return p}))}}else e.dataset.s=''}
+
+/* ---- blood, and the marks that bites leave. They stay on her all night ---- */
+// what a hand leaves: one thin smear, dragged one way, with a few dark crumbs of mosquito in it. Mostly empty picture, so it stays small
+const splatT=canvasTex(128,128,(g,w)=>{g.clearRect(0,0,w,w);const r=g.createRadialGradient(54,64,3,58,64,30);r.addColorStop(0,'#8c0f16e6');r.addColorStop(.55,'#9d161dcc');r.addColorStop(1,'#a51c2200');g.fillStyle=r;g.beginPath();g.ellipse(58,64,30,17,.12,0,7);g.fill();g.lineCap='round';for(let i=0;i<7;i++){g.strokeStyle=`rgba(150,22,28,${.45-.05*i})`;g.lineWidth=3.4-.3*i;const y=54+i*3.4;g.beginPath();g.moveTo(66,y);g.lineTo(88+(i*13)%22,y+2);g.stroke()}g.strokeStyle='#2a1c18';g.lineWidth=1.5;for(const[x,y,u,v]of[[48,58,38,49],[52,70,43,80],[60,57,67,46],[57,66,66,68]]){g.beginPath();g.moveTo(x,y);g.lineTo(u,v);g.stroke()}g.fillStyle='#2a1c18';g.beginPath();g.ellipse(54,64,6,3,.3,0,7);g.fill()});
+const bumpT=canvasTex(64,64,(g,w)=>{const r=g.createRadialGradient(32,32,2,32,32,30);r.addColorStop(0,'#c0303a');r.addColorStop(.09,'#f0b0a6dd');r.addColorStop(.45,'#ea8a84bb');r.addColorStop(1,'#ee7d7d00');g.fillStyle=r;g.fillRect(0,0,w,w)});
+// a small curved patch, so it lies on a cheek and not through it
+const patchG=grid(8,8,(u,v)=>{const x=u-.5,y=v-.5;return[x,y,-(x*x+y*y)*.30]},false),patchM=[[splatT,.35],[bumpT,.7]].map(([map,r])=>mat(0xffffff,r,{map,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-6,polygonOffsetUnits:-6}));
+const SKIN={earL:[.078,1.418,.07,1,0,.35],earR:[-.078,1.418,.07,-1,0,.35],cheekL:[.066,1.495,.095,.6,0,1],cheekR:[-.066,1.495,.095,-.6,0,1],nose:[0,1.50,.13,0,0,1],brow:[0,1.575,.11,0,.2,1],handL:[.66,1.335,-.012,0,1,0],armL:[.52,1.35,-.012,0,1,0],armR:[-.52,1.35,-.012,0,1,0]};
+const marks=[];let markN=0;
+// find the skin nearest to a named spot, once, while she still stands in her first pose
+function skinSpot(n){const s=SKIN[n];if(s.b)return s;const m=[];let bd=9;for(const k of skins){if(k.material!==skin)continue;const p=k.geometry.attributes.position,q=k.geometry.attributes.normal,I=k.geometry.attributes.skinIndex,W=k.geometry.attributes.skinWeight;for(let i=0;i<p.count;i++){const nx=q.getX(i)*s[3]+q.getY(i)*s[4]+q.getZ(i)*s[5];if(nx<.2)continue;const d=Math.hypot(p.getX(i)-s[0],p.getY(i)-s[1],p.getZ(i)-s[2]);if(d<bd){bd=d;let w=0;for(let j=1;j<4;j++)if(W.getComponent(i,j)>W.getComponent(i,w))w=j;m[0]=[p.getX(i),p.getY(i),p.getZ(i)];m[1]=[q.getX(i),q.getY(i),q.getZ(i)];m[2]=list[I.getComponent(i,w)]}}}
+  const R=REST[m[2].name];s.b=m[2];s.n=V(...m[1]).normalize();s.p=V(...m[0]).sub(V(...R)).addScaledVector(s.n,.0022);return s}
+function mark(spot,kind,size){const s=skinSpot(spot);let m=marks[markN%26];if(!m){m=marks[markN%26]=new THREE.Mesh(patchG,patchM[0]);m.receiveShadow=true}markN++;m.material=patchM[kind];const j=()=>(Math.random()-.5)*.016,t=V(j(),j(),j());t.addScaledVector(s.n,-t.dot(s.n));s.b.add(m);m.position.copy(s.p).add(t);m.quaternion.setFromUnitVectors(Z,s.n).multiply(qe(0,0,Math.random()*6));m.renderOrder=2;m.visible=true;tween(kind?5:.12,k=>m.scale.setScalar(size*(.2+.8*k)));return V().setFromMatrixPosition(s.b.matrixWorld).add(s.p.clone().applyQuaternion(wq(s.b)))}
+const clean=()=>{for(const m of marks)if(m){m.visible=false;m.removeFromParent()}chap.bumps=0};
+const DROPS=46,dropM=new THREE.InstancedMesh(new THREE.SphereGeometry(1,7,5),mat(0xb3101a,.25),DROPS),drops=Array.from({length:DROPS},()=>({p:V(0,-9,0),v:V(),s:0,t:9}));dropM.frustumCulled=false;dropM.castShadow=false;dropM.visible=false;scene.add(dropM);let dropN=0;
+function dropStep(dt){if(!dropM.visible)return;let any=false;drops.forEach((d,i)=>{if(d.t<3){any=true;d.t+=dt;if(d.p.y>.012){d.v.y-=6.5*dt;d.p.addScaledVector(d.v,dt);if(d.p.y<=.012){d.p.y=.012;d.v.set(0,0,0);d.flat=1}}}swO.position.copy(d.p);swO.rotation.set(0,0,0);const s=d.t<3?d.s*(d.t>2.5?(3-d.t)*2:1):0;swO.scale.set(s*(d.flat?1.7:1),s*(d.flat?.15:1),s*(d.flat?1.7:1));swO.updateMatrix();dropM.setMatrixAt(i,swO.matrix)});dropM.instanceMatrix.needsUpdate=true;dropM.visible=any}
+// a hand on a mosquito that has drunk: a smear about as wide as a fingertip and two or three specks. big = how much she drank (0 to 1).
+// Never call this for the bat, and never for one that has not bitten: there is no blood in it
+function smear(p,n,big,spot){dropM.visible=true;const c=1+Math.round(big*2);for(let i=0;i<c;i++){const d=drops[dropN++%DROPS];d.p.copy(p);d.flat=0;d.t=1.6+Math.random()*.3;d.s=.0009+Math.random()*.0007;d.v.copy(n).multiplyScalar(.25+Math.random()*.35).add(V((Math.random()-.5)*.5,Math.random()*.3,(Math.random()-.5)*.5))}
+  if(spot)mark(spot,0,.024+.012*big);noise(.05,700,.35,'lowpass')}
+// the bat: a crack, a thread of smoke, and what is left falls down. No blood
+const smokes=Array.from({length:7},()=>({m:halo(0xb9c0c8,.05,[0,-9,0],scene,0),t:9,v:V()}));let smokeN=0;
+function smoke(p){for(let i=0;i<4;i++){const q=smokes[smokeN++%7];q.t=-i*.07;q.m.position.copy(p);q.v.set((Math.random()-.5)*.06,.10+Math.random()*.08,(Math.random()-.5)*.06)}}
+function smokeStep(dt){for(const q of smokes){if(q.t>1.2)continue;q.t+=dt;if(q.t<0)continue;const k=q.t/1.1;q.m.position.addScaledVector(q.v,dt);q.m.scale.setScalar(.5+1.6*k);q.m.material.opacity=k<1?.20*Math.sin(Math.PI*Math.sqrt(k)):0}}
+// a bite leaves a red bump
+function bump(spot){chap.bumps=(chap.bumps||0)+1;mark(spot,1,.026);scratch(spot)}
+
+/* ---- the screen between chapters: one question, and the next one starts by itself ---- */
+const CLIFF=[null,['That was not one mosquito.','How many are there?'],['They wrote 3:00 in the air.','What happens at three o\u2019clock?'],['The Queen sends everyone.','It is 2:40. She has twenty minutes, and no idea.'],['The window is shut. One is still inside.','So where do they come from?'],['She has been feeding them all along.','And the Queen is awake.']];
+async function cliff(n){chap.open=Math.max(chap.open,n+1);chap.at[n+1]=chap.lost;chStore();const me=run;chGoal('');say('');$('chHud').hidden=true;$('fade').style.transitionDuration='0s';$('fade').style.opacity=1;$('skip').hidden=true;ff=1;chap.cut=false;
+  $('cliN').textContent=`Chapter ${n} done. Sleep left: ${mins(sleepLeft(n+1))}`;$('cliA').textContent=CLIFF[n][0];$('cliB').textContent=CLIFF[n][1];$('cliGo').textContent='Next: '+CHAPS[n+1].t;$('chNext').hidden=false;$('cliGo').style.animation='none';void $('cliGo').offsetWidth;$('cliGo').style.animation='';tone(98,1.4,.16,'sine');tone(104,1.6,.12,'sine',.5);tone(65,2,.2,'sine',1.1);
+  await new Promise(r=>{cliff.r=r;wait(8).then(r)});if(run!==me||!chap.on)return;$('chNext').hidden=true;startChap(n+1)}
+$('cliGo').onclick=()=>cliff.r&&cliff.r();$('cliX').onclick=()=>{$('chNext').hidden=true;chMenu()};
+addEventListener('keydown',e=>{if(!$('chNext').hidden&&!e.repeat&&/Space|Enter/.test(e.code)&&T-(cliff.t||0)>.6){e.preventDefault();e.stopImmediatePropagation();cliff.r&&cliff.r()}},true);
+
+// ===== src/11l-chapter4.js =====
+/* ============================================================
+   11l. CHAPTER 4: THE TRAP
+   2:40 to 3:00: make the hall the only bright place, open the window,
+   fetch the fan. Any order. At 3:00 they come in clouds and she blows
+   them out. No swatting. True: they follow light, they hate wind.
+   ============================================================ */
+const TRAP={clouds:()=>lv(3,5,6),time:()=>lv(70,52,40),slow:()=>lv(.28,.46,.62),bite:()=>lv(4,8,12),help:()=>lv(1,.65,.25)};
+const WIN4=V(2.62,1.42,.9),FAN0=V(.62,0,4.66);
+// the lower half of the hall window. It slides up
+const sashG=new THREE.Group();{const g=sashG,w=mat(0xefe8da,.6);for(const[p,s]of[[[0,-.30,0],[.035,.05,1.30]],[[0,.30,0],[.035,.05,1.30]],[[0,0,-.62],[.035,.62,.05]],[[0,0,.62],[.035,.62,.05]]])add(rbox(...s,.008),w,p,{to:g,cast:false});add(plane(1.2,.56),glow(0xbcd4ff,{transparent:true,opacity:.10,depthWrite:false}),[0,0,0],{to:g,r:[0,-Math.PI/2,0],cast:false,recv:false});g.position.set(2.655,1.20,.9);homeG.add(g)}
+// two light switches
+const swM={kit:add(rbox(.075,.11,.014,.004),mat(0xf4f1ea,.5),[1.08,1.18,3.062],{cast:false,to:homeG}),bed:add(rbox(.075,.11,.014,.004),mat(0xf4f1ea,.5),[-1.28,1.18,3.062],{cast:false,to:homeG})},knobs={};
+for(const k in swM)knobs[k]=add(rbox(.03,.045,.018,.004),mat(0xffd257,.5),[0,.012,.010],{to:swM[k],cast:false});
+// the fan
+const fanG=new THREE.Group(),fanB=new THREE.Group();{const w=mat(0xa9a69c,.6),t=mat(0x17706c,.6);const o={to:fanG,cast:true};
+  add(grid(40,8,(u,v)=>{const a=u*TAU,b=v*TAU,R=.165+.011*Math.cos(b);return[R*Math.sin(a),R*Math.cos(a),.055*Math.sin(b)]}),t,[0,0,0],o);
+  for(let i=0;i<14;i++){const a=i/14*Math.PI;add(rbox(.004,.32,.004,.0015),w,[0,0,.058],{...o,r:[0,0,a],cast:false})}add(ball(.028,.028,.02),t,[0,0,.05],o);
+  add(cyl(.05,.045,.09),w,[0,0,-.10],{...o,r:[Math.PI/2,0,0]});add(cyl(.016,.016,.13),w,[0,-.30,-.03],o);add(cyl(.10,.09,.03,28),t,[0,-.33,-.03],o);
+  for(let i=0;i<4;i++){const h=new THREE.Group();h.rotation.z=i*TAU/4;add(grid(6,8,(u,v)=>{const r=.02+.125*v,s=(u-.5)*(.05+.07*Math.sin(Math.PI*v));return[s,r,s*.35]}),mat(0xffd257,.5,{side:THREE.DoubleSide}),[0,0,0],{to:h,cast:false});fanB.add(h)}
+  fanG.add(fanB);scene.add(fanG);fanG.visible=false}
+const wind=Array.from({length:16},(_,i)=>{const m=add(rbox(.004,.004,.24,.0015),glow(0xdff3ff,{transparent:true,opacity:0,depthWrite:false}),[0,-9,0],{cast:false,recv:false});return{m,t:i/16,x:0,y:0}});
+// smells better than she does
+const sockM=new THREE.Group();{const c=mat(0xf3ead8,.95),o=mat(0xf2a65a,.95),t={to:sockM};add(tube([[0,0,-.08],[0,0,-.02],[0,0,.05],[.03,.001,.075],[.07,.002,.088]],()=>[.030,.026],16,10),c,[0,0,0],t);add(ball(.030,.026,.030,12),o,[.066,.002,.088],t);add(cyl(.034,.034,.02,16),o,[0,0,-.085],{...t,r:[Math.PI/2,0,0]});sockM.position.set(2.60,.935,1.16);sockM.visible=false;homeG.add(sockM)}
+let fanV=0;
+const fanHand=s=>()=>mk(body(s*.155,1.12+.006*Math.sin(T*2),.31),bdir(-s*.15,.15,1),bdir(-s,0,0),bdir(s*.9,-.8,-.1),[.9,.95,1,1.05],.5);
+const fanGrab=()=>{moveHand('L',fanHand(1),.35);moveHand('R',fanHand(-1),.35)},fanDrop=()=>{moveHand('L',huntHand('L'),.35);moveHand('R',huntHand('R'),.35)};
+// on = blowing. carried = in her hands
+function fanStep(dt,on,carried){fanV+=((on?34:0)-fanV)*(1-Math.exp(-dt*5));fanB.rotation.z-=fanV*dt;if(carried){fanG.position.copy(body(0,1.13,.37));fanG.rotation.set(0,P.yaw,0)}
+  const f=V(Math.sin(fanG.rotation.y),0,Math.cos(fanG.rotation.y)),r=V(f.z,0,-f.x);for(const w of wind){w.t+=dt*1.7;if(w.t>1){w.t-=1;w.x=(Math.random()-.5)*.24;w.y=(Math.random()-.5)*.24}const q=.15+w.t*2.5;w.m.position.copy(fanG.position).addScaledVector(f,q).addScaledVector(r,w.x*(1+w.t*3));w.m.position.y+=w.y*(1+w.t*2.4);w.m.rotation.y=fanG.rotation.y;w.m.material.opacity+=((on?.42*Math.sin(Math.PI*w.t):0)-w.m.material.opacity)*.4;w.m.visible=w.m.material.opacity>.01}
+  if(on&&(fanStep.t=(fanStep.t||0)-dt)<0){fanStep.t=.09;noise(.24,420+fanV*5,.22,'bandpass',.7);noise(.2,1500,.06)}}
+// put back everything chapters 4 to 6 move about
+function chExtra(){sockM.visible=false;fanG.visible=false;for(const w of wind)w.m.visible=false;sashG.position.y=1.20;bedP.position.set(-1.7,2.15,4.5);for(const k in knobs)knobs[k].rotation.x=0;kitP.color.set(0xfff0d4);chap.tvCall=null;dayM.visible=false;stingM.material.opacity=0;water6.visible=true;water6.scale.setScalar(1);wrg.visible=true;bugs[QUEEN].g.visible=false;moon.intensity=9;for(const b of swarm.b){b.c=null;b.gone=false}glassG.visible=false;leafQ.visible=false}
+
+async function chapFour(){await chCard(4);if(chap.n!==4)return;walkFrom(-2.0,2.2,2.5);const N=run;chCut(true);face.frown=.7;look.t.set(-.6,1.5,2.4);$('fade').style.opacity=1;
+  hunt.on=false;act={kind:'cut',step:hall4};mo.mode='act';mo.c=V(0,-5,0);mo.p.copy(mo.c);mo.loud=0;document.body.classList.remove('hunting');shot([-.55,1.55,.75],[-1.98,1.36,2.2],38);shot([-.80,1.52,1.0],[-1.98,1.38,2.2],34,8);await fade(0,.4);
+  say('Three o\u2019clock. They are ALL coming. I cannot hit them all.');await wait(2.9);say('Think. They follow smell, warmth and light. They hate wind.');to(face,'frown',.2,.6);await wait(2.7);face.smile=.7;say('One smelly sock. One big fan. Goodbye.');await wait(2.5);say('');if(run!==N)return;
+  act=null;face.smile=0;walkFrom(-2.0,2.2,2.5);fanG.visible=true;fanG.position.copy(FAN0).setY(.35);fanG.rotation.set(0,-2.4,0);
+  const F=freeOn({step:step4,light:light4,t:TRAP.time(),T:TRAP.time(),win:false,kit:false,bed:false,fan:false,st:'prep',heat:0,g:[]});todo4(F);button('Use','use');tell('Get ready for 3:00',touch?'Go to a yellow ring and hold the button. Any order you like.':'Go to a yellow ring and hold Space. Any order you like.',4200)}
+function hall4(dt){lamp.on=1;kitP.intensity=5;bedP.intensity=4;amb.intensity=1.5;tvL.intensity=0;swarmStep(dt)}
+const todo4=F=>chTodo([['Open the window',F.win],['Kitchen light off',F.kit],['Bedroom light off',F.bed],['Get the fan (kitchen)',F.fan]]);
+function light4(){const F=chap.free;if(!F)return;if(F.kit)kitP.intensity*=.05;if(F.bed)bedP.intensity=0;if(F.win){phoneH.position.set(2.56,1.02,.9);phoneH.material.opacity=.85+.1*Math.sin(T*5);if(F.bed){bedP.position.set(2.2,1.35,.9);bedP.color.set(0xa8c8ff);bedP.intensity=3.4}}if(F.kit&&F.bed)amb.intensity*=.62}
+const JOBS4=[{k:'win',at:[2.12,.9],n:'Window',s:1.3,say:'Window open. My gym sock and a light on the sill. Dinner, everyone!',go(F){const y=sashG.position.y;tween(.5,k=>sashG.position.y=mix(y,1.80,k));phoneM.visible=true;phoneM.position.set(2.62,.90,.9);sockM.visible=true;noise(1.2,300,.5,'lowpass')},snd:k=>{noise(.12,900+k*500,.5,'bandpass',5);sashG.position.y=1.2+.4*k}},
+  {k:'kit',at:[1.08,3.42],n:'Light switch',s:.35,say:'Kitchen: dark.',go(){sClick();knobs.kit.rotation.x=.5}},{k:'bed',at:[-1.28,3.42],n:'Light switch',s:.35,say:'Bedroom: dark.',go(){sClick();knobs.bed.rotation.x=.5}},
+  {k:'fan',at:[FAN0.x+.12,FAN0.z-.42],n:'Fan',s:.5,say:'My fan. The cord is very long. Do not ask.',go(F){fanGrab();sClick();F.speed=.95}}];
+function step4(dt){const F=chap.free;fanStep(dt,F.st!=='prep'&&F.on,F.fan);if(F.st==='prep')return prep4(F,dt);swarmStep(dt);if(F.st==='herd')herd4(F,dt);else if(F.st==='shut'){guide1(F,[2.12,.9],'Shut it!',dt);F.late+=dt;if(F.late>14&&!F.back){F.back=true;hint('Quick, before they come back!',1800);chLose(5)}
+    if(nearTo(2.12,.9,.6)){if(holdHere(F,'shut',1,dt,k=>{noise(.12,900-k*400,.6,'bandpass',5);sashG.position.y=1.8-.6*k})){F.st='end';fourEnd()}}else ringBtn(0)}else guide1(F,null,'',dt)}
+function prep4(F,dt){F.t-=dt;const L=JOBS4.filter(j=>!F[j.k]);meter('Until 3:00',F.t/F.T,F.t<10);if(F.t<10&&F.t>0&&(F.t|0)!==((F.t+dt)|0))tone(880,.06,.10,'square');
+  // too slow: the first ones are early
+  if(F.t<0){F.t+=12;F.T=12;chOuch();chLose(TRAP.bite());bump(Math.random()<.5?'armL':'cheekL');hint('One came early and bit her. Hurry!',1700)}
+  let m=null,md=99;for(const j of L){const d=Math.hypot(j.at[0]-pl.x,j.at[1]-pl.z)+(roomAt(pl.x,pl.z)===roomAt(...j.at)?0:2);if(d<md-(j===F.job?.6:0)){md=d;m=j}}F.job=m;if(!m){F.st='come';come4(F);return}
+  guide1(F,m.at,m.n,dt);if(nearTo(m.at[0],m.at[1],.62)){if(holdHere(F,m.k,m.s,dt,m.snd)){F[m.k]=true;m.go(F);todo4(F);hint(m.say,2300);F.nag=0}else if(!held())hint(touch?'Hold the button.':'Hold Space.',300)}else ringBtn(0)}
+async function come4(F){meter();chTodo();chGoal('');const early=F.t;if(early>5){chLose(-Math.min(10,early/3|0));hint(`Ready early! ${Math.min(10,early/3|0)} minutes of sleep back.`,1800);await wait(1.9)}if(chap.free!==F)return;
+  for(let i=0;i<3;i++){tone(392,1.3,.16,'sine');tone(784,.8,.05,'sine');say(['3','3:0','3:00'][i]);await wait(.6)}if(chap.free!==F)return;
+  // they say hello first
+  await fade(1,.2);if(chap.free!==F)return;spawn(-.6,1.0,2.5);await fade(0,.25);
+  const K=TRAP.clouds(),s=camera.aspect<1,C=body(0,1.62,1.75);C.x=cl(C.x,-1.9,1.9);C.z=cl(C.z,-.9,2.2);const y=pl.cy=Math.atan2(C.x-pl.x,C.z-pl.z),R=V(-Math.cos(y),0,Math.sin(y));swarmOn(V(2.1,1.2,-.9),V(.5,.4,.5),s?1.5:2.0);swarm.face=y+Math.PI;F.cam={p:V(pl.x,1.55,pl.z).addScaledVector(V(Math.sin(y),0,Math.cos(y)),.1),l:C,f:54};mo.loud=1;tone(470,1.6,.08,'sawtooth',0,640);swarmWrite('HI',C,R,s?1.0:2.1);say('');await wait(2.9);if(chap.free!==F)return;
+  F.cam=null;F.g=Array.from({length:K},(_,i)=>{const a=i/K*TAU+.6;return{c:V(cl(-.2+1.7*Math.cos(a),-2.2,1.5),1.5,cl(.9+1.5*Math.sin(a),-1,2.4)),v:V(),bite:0,i}});swarm.mode='cloud';swarm.s=1.4;swarm.r.set(.27,.24,.27);swarm.b.forEach(b=>{b.q=.4+.6*Math.random();b.c=F.g[b.i%K].c});
+  F.st='herd';F.K=K;F.outT=T;F.speed=1.05;button('Blow','blow');tell(`Blow them out: ${K} clouds`,touch?'Get behind a cloud and hold Blow. Push it to the window.':'Get behind a cloud and hold Space. Push it to the window.',5000);chTodo([['Stand behind a cloud',false],['Blow it to the window',false]])}
+function herd4(F,dt){const f=V(Math.sin(pl.cy),0,Math.cos(pl.cy)),L=F.g.filter(g=>!g.out);if(F.hot&&F.heat<.4)F.hot=false;const on=F.on=held()&&!F.hot&&F.fan;F.speed=on?.75:1.05;F.heat=cl(F.heat+(on?dt/lv(8,6,4.5):-dt/1.8));if(F.heat>=1&&!F.hot){F.hot=true;hint('The fan is hot. Let go for a moment.',1400);sDud()}meter('Fan heat',F.heat,F.heat>.7);
+  let near=null,nd=99;for(const g of L){const d=Math.hypot(g.c.x-pl.x,g.c.z-pl.z);if(d<nd){nd=d;near=g}}
+  for(const g of F.g){if(g.out){g.t+=dt;g.c.x+=dt*1.6;g.c.y+=dt*.15;continue}const t=T+g.i*2.1,her=V(pl.x-g.c.x,0,pl.z-g.c.z),d=her.length(),W=V(WIN4.x-g.c.x,WIN4.y-g.c.y,WIN4.z-g.c.z),wd=W.length();
+    g.v.addScaledVector(her.normalize(),dt*2.4*TRAP.slow()*(d<.35?-1:1)).add(V(Math.sin(t*1.3),(1.5-g.c.y)*2+.3*Math.sin(t*2),Math.cos(t*1.1)).multiplyScalar(dt*.45));
+    for(const q of F.g)if(q!==g&&!q.out){const e=g.c.clone().sub(q.c),l=e.length()||.1;if(l<.8)g.v.addScaledVector(e,dt*(.8-l)*3/l)}
+    // the wind: a cone in front of the fan
+    const a=Math.abs(wrap(Math.atan2(g.c.x-pl.x,g.c.z-pl.z)-pl.cy));if(on&&d<3&&(a<.62||d<.55)){const p=6.2*(1-d/3.6),u=W.clone().normalize();g.v.addScaledVector(f,p*dt);if(f.dot(u)>.15)g.v.addScaledVector(u,p*dt*TRAP.help());g.blown=T}
+    if(wd<1.25)g.v.addScaledVector(W.normalize(),dt*4.5); // the light on the sill does the rest
+    g.v.multiplyScalar(Math.exp(-dt*2.6));g.c.addScaledVector(g.v,dt);g.c.x=cl(g.c.x,-2.4,2.62);g.c.z=cl(g.c.z,-1.15,2.65);g.c.y=cl(g.c.y,1.1,1.95);
+    if(wd<.42||g.c.x>2.42&&Math.abs(g.c.z-.9)<.62){g.out=true;g.t=0;F.outT=T;const n=F.g.filter(q=>!q.out).length;sChain(F.K-n);hint(n?['Out you go!','Mind the step.','Do write.','Bye bye.'][(F.K-n)%4]+` ${n} left.`:'ALL OUT! Shut the window!',1700);chGoal(`Blow them out: ${n} left`);chTodo();if(!n){F.st='shut';F.noTurn=false;F.late=0;F.on=false;button('Shut','shut');tell('Shut the window',touch?'Run! Hold the button at the window.':'Run! Hold Space at the window.',2600);meter();return}continue}
+    // too close for too long: a bite
+    g.bite=d<.62&&!(T-(g.blown||-9)<.4)?g.bite+dt:Math.max(0,g.bite-dt);if(g.bite>lv(1.8,1.2,.9)){g.bite=-1.2;chOuch();chLose(TRAP.bite());bump(['armL','armR','cheekL','cheekR','brow'][(chap.bumps||0)%5]);g.v.addScaledVector(her,-2.6);hint('They got her! Blow them away.',1400)}}
+  if(!near){F.buzz=null;return}F.buzz=[.05+.16*Math.exp(-nd*.8),0,1];const c=near.c,W=V(WIN4.x-c.x,0,WIN4.z-c.z).normalize(),sp=push(V(cl(c.x-W.x*1.0,-2.45,2.4),0,cl(c.z-W.z*1.0,-1.2,2.4))),face1=Math.atan2(c.x-pl.x,c.z-pl.z),good=Math.abs(wrap(face1-Math.atan2(W.x,W.z)))<.75;
+  ring.position.copy(c);ring.material.color.set(near.bite>.3?0xff3a2a:good?0x8fe3b4:0xffffff);ring.material.opacity=.9;ring.scale.setScalar(2.4);
+  // when she stands well, or is blowing, the view goes to the cloud. Otherwise the ring on the floor shows where to stand
+  const go=!good&&!on&&(chap.diff<2||T-F.outT>10);guide1(Object.assign(F,{noTurn:!go}),go?[sp.x,sp.z]:null,'Stand here',dt);if(!go&&!inp.drag&&T-F.look>.7)pl.cy+=wrap(face1-pl.cy)*(1-Math.exp(-dt*(on?5:3)));if(good&&nd<2.4&&!on&&!F.hot)hint(touch?'Now! Hold Blow!':'Now! Hold Space!',300)}
+async function fourEnd(){const N=run;meter();chTodo();chGoal('');sashG.position.y=1.2;sClick();freeOff();fanG.visible=false;fanV=0;for(const w of wind)w.m.visible=false;chCut(true);hint('Shut.',900);await wait(.8);await fade(1,.25);if(run!==N)return;swarmOff();hunt.on=false;bugs.forEach(b=>{b.st='off';b.g.visible=false});document.body.classList.remove('hunting');act={kind:'cut',step:cut4};cam.free=true;fanDrop();standAt(1.75,1.62,1.9);face.frown=0;face.smile=.9;look.t.set(2.7,1.4,.9);look.speed=6;mo.mode='act';mo.loud=0;mo.c=V(.4,1.9,2.6);mo.p.copy(mo.c);mo.v.set(0,0,0);belly.visible=true;belly.scale.setScalar(1.25);mos.scale.setScalar(2.1);mos.visible=true;
+  shot([.55,1.60,.55],[1.85,1.36,1.55],42);shot([.72,1.56,.66],[1.85,1.38,1.52],38,5);await fade(0,.3);say('Goodnight, all of you.');await wait(1.9);say('');
+  // one of them is not going anywhere
+  mo.loud=.75;mo.c=V(1.35,1.50,1.35);await wait(1.0);face.smile=0;look.t.set(1.25,1.5,1.2);face.frown=.4;say('Zzz');await wait(1.0);say('The window is shut. So where are YOU going?');mo.c=V(.1,1.45,.9);look.t.set(-.4,1.4,.4);await wait(1.2);shot([1.9,1.55,2.2],[-.6,1.35,.2],44,1.4);mo.c=V(-1.1,1.35,1.2);await wait(1.5);mo.c=V(-2.0,1.25,2.7);await wait(1.0);mo.loud=.2;mo.c=V(-2.0,1.2,3.6);await wait(.9);say('');mo.loud=0;await fade(1,.35);if(run!==N)return;act=null;belly.visible=false;cam.free=false;cliff(4)}
+function cut4(dt){lamp.on=1;kitP.intensity=0;bedP.intensity=1.8;bedP.position.set(2.2,1.35,.9);bedP.color.set(0xa8c8ff);amb.intensity=1.15;tvL.intensity=0}
+
+// ===== src/11m-chapter5.js =====
+/* ============================================================
+   11m. CHAPTER 5: THE DETECTIVE
+   Follow the last one, very quietly: walk when it flies, freeze when it
+   turns round. It leads her past still water. Then she has to work out
+   which water in the hall is the nest. It is her own plant.
+   True: they lay eggs in still, old water, and the young live in it.
+   ============================================================ */
+const TAIL={fly:()=>lv(.62,.72,.86),grace:()=>lv(1.0,.75,.5),turn:()=>lv(5.2,4.2,3.2),stay:()=>lv(1.3,1.5,1.9),bite:()=>lv(4,8,12)};
+const water=mat(0x5d5a2c,.12,{transparent:true,opacity:.86}),SAUCER=V(2.30,.0,-1.02);
+// a big saucer under the plant. It has been there since chapter 1
+add(lathe([[0,0],[.25,0],[.30,.055],[.285,.055],[.24,.012],[0,.012]],36),mat(0xa9552f,.8),[SAUCER.x,.002,SAUCER.z],{to:homeG});const water6=add(grid(36,1,(u,v)=>[.272*v*Math.sin(u*TAU),0,.272*v*Math.cos(u*TAU)],true),water,[SAUCER.x,.040,SAUCER.z],{to:homeG,cast:false});
+const WRG=60,wrg=new THREE.InstancedMesh(tube([[0,0,-.010],[.002,0,-.004],[-.002,0,.004],[0,0,.010]],t=>{const r=.0024*Math.sqrt(Math.sin(Math.PI*cl(t*.86+.12)))*(1.2-t*.7);return[r,r]},12,8),mat(0x2a2216,.6),WRG);wrg.castShadow=false;wrg.frustumCulled=false;homeG.add(wrg);
+function wriggle(){if(!wrg.visible)return;for(let i=0;i<WRG;i++){const a=i*2.4,r=.165+.095*((i*37%100)/100),t=T*(1.2+(i%5)*.3)+i;swO.position.set(SAUCER.x+r*Math.cos(a)+.012*Math.sin(t*.7),.043+.002*Math.sin(t),SAUCER.z+r*Math.sin(a)+.012*Math.cos(t*.6));swO.rotation.set(0,a+1.1*Math.sin(t*3.1)*((Math.sin(t*.9)>.2)?1:.15),.5*Math.sin(t*5));swO.scale.setScalar(1.5+(i%4)*.3);swO.updateMatrix();wrg.setMatrixAt(i,swO.matrix)}wrg.instanceMatrix.needsUpdate=true}
+// her glass of water on a stool at the end of the bed, and the other wet things in the hall
+const glassG=new THREE.Group();{const g=glassG,gl=mat(0xcfe8f2,.08,{transparent:true,opacity:.35});add(cyl(.15,.15,.03),oak,[0,.36,0],{to:g});for(let i=0;i<3;i++)add(cyl(.012,.014,.36,8),dark,[.10*Math.cos(i*2.1),0,.10*Math.sin(i*2.1)],{to:g});add(lathe([[0,0],[.028,0],[.034,.11],[.031,.11],[.026,.006],[0,.006]],20),gl,[0,.39,0],{to:g,cast:false});add(cyl(.028,.031,.07),mat(0x9fc8dc,.1,{transparent:true,opacity:.55}),[0,.397,0],{to:g,cast:false});g.position.set(-2.55,0,3.62);g.visible=false;scene.add(g)}
+const drip=add(ball(.006,.009,.006,8),mat(0xbfe6ff,.1),[0,-9,0],{cast:false});
+// where it flies. stop = what it shows her there
+const PATH5=[[.85,1.38,2.0],[1.80,1.38,2.1],[1.82,1.38,3.2],[1.25,1.35,4.0],[1.45,1.25,5.05],{stop:'sink'},[1.1,1.35,4.9],[.55,1.38,3.9],[-.25,1.38,3.82],[-1.2,1.35,3.65],[-2.3,1.0,3.66],{stop:'glass'},[-2.0,1.38,3.3],[-2.0,1.38,2.6],[-1.6,1.35,1.4]];
+const STOP5={sink:{at:[1.72,5.12],r:.62,n:'Look in the sink',rest:V(1.98,.93,5.62),cam:[V(1.55,1.38,5.15),V(2.08,.93,5.74),40],say:['My tap drips. Drip. Drip. The water keeps moving.','No. They need water that stands STILL.'],clue:'Still water'},
+  glass:{at:[-2.18,3.46],r:.6,n:'Look at the glass',rest:V(-2.52,.52,3.62),cam:[V(-2.15,.86,3.30),V(-2.55,.46,3.62),36],say:['My glass from tonight. Still, but clean and fresh.','No. They want it OLD. Brown. Forgotten.'],clue:'Old water'}};
+const SUS=[{k:'tea',n:'Cup of tea',at:[.10,1.12],r:.55,cam:[V(-.28,.86,1.12),V(.10,.43,1.55),36],no:'Tea. Still, but only an hour old. Not it.'},{k:'mug',n:'Mug on the desk',at:[-1.62,-.60],r:.5,cam:[V(-1.35,1.18,-.62),V(-1.62,.80,-1.08),34],no:'Coffee from Monday. Old, but no wrigglers. Just mould. Hello, mould.'},{k:'win',n:'Window sill',at:[2.12,.9],r:.6,cam:[V(1.75,1.35,.45),V(2.66,.93,.95),38],no:'Bone dry. And they did not come from outside.'},{k:'pot',n:'Plant',at:[1.92,-.66],r:.62}];
+const clue5=F=>chTodo([['Still water',F.clue>0],['Old water',F.clue>1],['Dark and damp',F.clue>2]]);
+
+async function chapFive(){await chCard(5);if(chap.n!==5)return;walkFrom(-.35,2.2,1.75);const N=run;chap.tvOff=true;phoneM.visible=false;glassG.visible=true;wrg.visible=true;
+  belly.visible=true;belly.scale.setScalar(1.35);mos.scale.setScalar(1.7);const F=freeOn({step:step5,light:light5,p:V(...PATH5[0]),i:0,st:'gap',t:4.6,clue:0,turn:3,look5:0,spook:0,yaw:0,tried:{},speed:.72});mos.visible=true;mos.position.copy(F.p);clue5(F);chTodo();chap.lock=true;button('Look','look');
+  $('fade').style.opacity=1;await fade(0,.5);chGoal('Follow it');hint('There. The last one. It is so full it can hardly fly.',2300);await wait(2.4);if(chap.free!==F)return;hint('It is going home. If I am quiet, it will show me where.',2400);await wait(2.3);if(chap.free!==F)return;chap.lock=false;F.st='tail';F.turn=3.5;tell('Follow it, quietly',touch?'Walk behind it. When it turns round: FREEZE.':'Walk behind it. When it turns round, let go of the keys: FREEZE.',4200)}
+function light5(){const F=chap.free;if(!F)return;kitP.intensity*=.10;bedP.intensity=.45;bedP.color.copy(moonCol);lampL.intensity*=.55;lampP.intensity*=.5;amb.intensity*=.55;const f=[Math.sin(pl.cy),Math.cos(pl.cy)];torch.intensity=9;torch.position.set(pl.x+f[0]*.25,1.30,pl.z+f[1]*.25);const L=F.cam?F.cam.l:V(pl.x+f[0]*3,.95,pl.z+f[1]*3);torch.target.position.copy(L)}
+function bug5(F,dt,flying){const t=T;mos.position.copy(F.p).add(V(.03*tri(t*3),.045*tri(t*2.1)-.02,.03*tri(t*2.6)).multiplyScalar(flying?1:0));mos.quaternion.slerp(qe(flying?-.12:.05,F.yaw,0),1-Math.exp(-dt*(F.look5?14:5)));wingsDo(wings,flying);
+  if(bz&&AC){const d=Math.hypot(F.p.x-pl.x,F.p.z-pl.z),r=[-Math.cos(pl.cy),Math.sin(pl.cy)];F.buzz=[flying?Math.exp(-d*.6)*(F.look5?.05:.17):0,cl(((F.p.x-pl.x)*r[0]+(F.p.z-pl.z)*r[1])/(d+.3),-1,1)*.8,1]}}
+function step5(dt){const F=chap.free,sp=Math.hypot(pl.vx,pl.vz);wriggle();
+  if(F.st==='tail')tail5(F,dt,sp);
+  else if(F.st==='stop'){bug5(F,dt,false);const S=STOP5[F.stop];guide1(F,F.cam?null:S.at,S.n,dt);if(!F.cam&&nearTo(S.at[0],S.at[1],S.r)){hint(touch?'Hold Look.':'Hold Space to look.',300);if(holdHere(F,F.stop,.4,dt))look5(F,S)}else ringBtn(0)}
+  else if(F.st==='find')find5(F,dt);
+  else{if(F.st!=='lost')bug5(F,dt,F.st==='gap');guide1(F,null,'',dt)}
+  if(F.drip){F.drip.t+=dt;const q=F.drip.t%1.1;drip.position.set(2.10,1.15-4.9*q*q,5.86);if(drip.position.y<.92)drip.position.y=-9;if(q<dt)tone(1500,.05,.09,'sine',.18,900)}else drip.position.y=-9}
+function tail5(F,dt,sp){const d=Math.hypot(F.p.x-pl.x,F.p.z-pl.z),W=PATH5[F.i];
+  if(!W){F.st='lost';lost5(F);return}if(W.stop){F.st='stop';F.stop=W.stop;F.i++;F.look5=0;F.p.copy(STOP5[W.stop].rest);if(W.stop==='sink')F.drip={t:0};chGoal('What did it land on?');hint('Silence. It landed.',1500);sClick();return}
+  // now and then it turns round and listens
+  if(F.look5>0){F.look5-=dt;F.yaw=Math.atan2(pl.x-F.p.x,pl.z-F.p.z);F.gr-=dt;const e=F.gr>0?0:cl(-F.gr/TAIL.stay());if(F.gr<0&&sp>.28){F.look5=0;F.turn=TAIL.turn();F.bad=(F.bad||0)+1;chOuch();chLose(TAIL.bite());bump(['cheekR','armR','brow','armL'][(chap.bumps||0)%4]);hint(F.bad>1?'It saw her move and bit her. Let go of EVERYTHING when it turns.':'It saw her move. Bitten!',2200);F.i=Math.max(0,F.i-(PATH5[F.i-1]?.stop?0:1))}else if(F.look5<=0){F.turn=TAIL.turn()*(.8+.5*Math.random());hint('It did not see her. Go.',900);sClick()}
+    meter('FREEZE!',1-e,true);ring.position.copy(F.p);ring.material.color.set(0xff3a2a);ring.material.opacity=1;ring.scale.setScalar(.9)}
+  else{F.turn-=dt;meter();const to3=V(...W).sub(F.p),l=to3.length(),far=d>2.5,v=TAIL.fly()*(far?0:1)*(d<.9?1.35:1);if(l<.12)F.i++;else if(!far){F.p.addScaledVector(to3.normalize(),Math.min(l,v*dt));const y=Math.atan2(to3.x,to3.z);F.yaw+=wrap(y-F.yaw)*(1-Math.exp(-dt*4))}
+    if(far&&T-(F.farT||0)>5){F.farT=T;hint('It waits for her. Do not lose it.',1500)}
+    if(F.turn<0&&!far&&!inWall5(F.p)){F.gr=TAIL.grace();F.look5=F.gr+TAIL.stay();tone(1250,.12,.16,'square');tone(1650,.16,.14,'square',.10);clearTimeout(say.h);hint('FREEZE!',900+TAIL.stay()*500)}
+    ring.position.copy(F.p);ring.material.color.set(0xffffff);ring.material.opacity=.55;ring.scale.setScalar(1.1)}
+  bug5(F,dt,true);const fp=push(V(F.p.x,0,F.p.z));guide1(F,d>1.05&&!F.look5?[fp.x,fp.z]:null,'It went this way',dt);goalM.material.opacity=0}
+const inWall5=p=>Math.abs(p.z-3)<.55||Math.abs(p.x+.25)<.55&&p.z>3;
+async function look5(F,S){F.cam={p:S.cam[0],l:S.cam[1],f:S.cam[2]};chap.lock=true;moveHand('R',()=>mk(body(-.14,1.20,.36),bdir(.1,.1,1),bdir(1,0,0),bdir(-.8,-.8,-.2),[1,1.1,1.1,1.1],.6),.4);await wait(.7);for(const s of S.say){if(chap.free!==F)return;say(s);await wait(2.7)}say('');if(chap.free!==F)return;F.clue++;clue5(F);sChain(F.clue);F.cam=null;moveHand('R',huntHand('R'),.4);F.drip=null;chap.lock=false;F.st='tail';F.turn=2.6;F.p.y+=.25;tell('Follow it, quietly',`Clue: ${S.clue.toLowerCase()}. There it goes again.`,2300)}
+async function lost5(F){mos.visible=false;F.buzz=null;meter();goalM.material.opacity=0;hint('It is gone! It is in here somewhere.',2000);await wait(2.1);if(chap.free!==F)return;F.clue=3;clue5(F);sChain(3);F.st='find';F.speed=1;button('Search','search');tell('Where is the nest?','Still. Old. Dark and damp. Think. Where would they live?',4600)}
+function find5(F,dt){let m=null,md=9;for(const s of SUS){if(F.tried[s.k])continue;const d=Math.hypot(s.at[0]-pl.x,s.at[1]-pl.z);if(d<md){md=d;m=s}}F.t5=(F.t5||0)+dt;
+  // after a while the plant starts to hum, so nobody is stuck
+  const hint5=F.t5>lv(14,24,40);if(hint5&&(F.hum=(F.hum||0)-dt)<0){F.hum=1.6;const d=Math.hypot(POT.x-pl.x,POT.z-pl.z);tone(560,.5,.03+.10*Math.exp(-d),'sawtooth',0,620)}
+  guide1(Object.assign(F,{noTurn:true}),!F.cam&&hint5?[1.92,-.66]:!F.cam&&md<1.1?m.at:null,hint5?'Something hums':m?.n||'',dt);if(F.cam||!m)return;
+  if(md<m.r){hint(`${m.n}. ${touch?'Hold Search.':'Hold Space to search.'}`,300);if(holdHere(F,m.k,m.k==='pot'?1.4:.5,dt,m.k==='pot'?k=>{noise(.1,500+500*k,.5,'bandpass',3);hunt.shake=.006}:null)){F.tried[m.k]=1;m.k==='pot'?nest5(F):wrong5(F,m)}}else ringBtn(0)}
+async function wrong5(F,s){F.cam={p:s.cam[0],l:s.cam[1],f:s.cam[2]};chap.lock=true;await wait(.7);say(s.no);await wait(3);say('');if(chap.free!==F)return;chLose(lv(0,5,10));F.cam=null;chap.lock=false;if(!SUS.some(q=>!F.tried[q.k]&&q.k!=='pot'))F.t5=99}
+async function nest5(F){const N=run;chap.lock=true;chCut(true);chTodo();chGoal('');F.cam={p:V(1.86,.62,-.52),l:V(2.22,.05,-.98),f:40};moveHand('R',huntHand('R'),.4);sCloth();await wait(1.2);say('Oh no.');await wait(1.5);F.cam={p:V(2.04,.30,-.74),l:V(2.17,.04,-.90),f:30};F.camK=.45;F.from=cam.p.clone();F.fromL=cam.l.clone();F.fromF=cam.f;say('Wrigglers. Hundreds of baby mosquitoes.');await wait(2.8);say('I water this plant every Sunday.');await wait(2.5);say('I have been FEEDING them.');await wait(2.3);say('');if(run!==N)return;
+  // and up she comes
+  F.from=cam.p.clone();F.fromL=cam.l.clone();F.fromF=cam.f;F.camK=.01;F.cam={p:V(1.72,1.02,-.40),l:V(2.28,1.06,-1.0),f:42};leafShake(2.4);hunt.shake=.01;const q=bugs[QUEEN];breed(q,'queen');q.name='';q.st='off';q.g.visible=true;q.g.scale.setScalar(6);q.g.rotation.set(-.1,Math.atan2(1.72-2.2,-.40+.92),0);const y={v:.45};tween(1.9,k=>{q.g.position.set(2.18,mix(.62,1.09,k),-.90);y.v=k});tone(62,2.4,.28,'sawtooth',0,48);leafQ.visible=true;await wait(2.3);
+  F.q=true;await queenSay('You are late with the water.',2.7);if(run!==N)return;$('fade').style.transitionDuration='0s';$('fade').style.opacity=1;sCut();q.g.visible=false;leafQ.visible=false;await wait(.5);freeOff();mos.visible=true;belly.visible=false;glassG.visible=false;hunt.on=false;document.body.classList.remove('hunting');cliff(5)}
+// a few leaves that move, in front of the ones that are part of the house
+const leafQ=new THREE.Group();leafQ.visible=false;{const m=mat(0x4f9a5d,.7,{side:THREE.DoubleSide});for(let i=0;i<7;i++){const a=i*.9+2.2,h=new THREE.Group();h.rotation.y=a;add(grid(4,10,(u,v)=>{const w=.055*Math.sin(Math.PI*Math.pow(cl(v),.7))+.002,r=.26*v,y=.52*(v-.35*v*v);return[(u-.5)*2*w,y,r]}),m,[0,0,0],{to:h,cast:false});leafQ.add(h)}leafQ.position.set(2.36,.28,-1.08);scene.add(leafQ)}
+function leafShake(s){leafQ.visible=true;for(let i=0;i<s*8;i++)noise(.1+Math.random()*.1,1500+Math.random()*900,.35);tween(s,k=>leafQ.children.forEach((h,i)=>h.rotation.x=.12*Math.sin(k*s*26+i*2)*(1-k)))}
+
+// ===== src/11n-chapter6.js =====
+/* ============================================================
+   11n. CHAPTER 6: THE QUEEN, and the interview
+   1 guards: blow them off with the fan, then hit her when she dives
+   2 the sting: step out of the red circle, hit her while she is stuck
+   3 the water: pour the nest out, and let go to swing when she comes
+   last: she lands on her nose. Then it is nine o'clock.
+   ============================================================ */
+const BOSS={guard:()=>lv(1.7,2.2,2.8),dive:()=>lv(2.5,1.9,1.4),stings:()=>lv(2,3,4),warn:()=>lv(1.75,1.35,1.08),stuck:()=>lv(3.6,2.7,2),pour:()=>lv(3,4,5),nose:()=>lv(2.4,1.5,.95),bite:()=>lv(6,10,15),out:()=>lv(15,25,40)};
+const stingM=new THREE.Mesh(new THREE.CircleGeometry(.46,40).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xff2f24,transparent:true,opacity:0,depthWrite:false}));stingM.position.y=.02;scene.add(stingM);
+const dayM=new THREE.Group();homeG.add(dayM);{const m=glow(0xffffff,{map:canvasTex(256,256,(g,W,H)=>{const s=g.createLinearGradient(0,0,0,H);s.addColorStop(0,'#8fc7ee');s.addColorStop(.7,'#ffe3b8');s.addColorStop(1,'#ffc98f');g.fillStyle=s;g.fillRect(0,0,W,H);g.fillStyle='#fff6d8';g.beginPath();g.arc(180,120,22,0,7);g.fill();for(let i=0;i<9;i++){const h=50+(i*71)%80;g.fillStyle=i%2?'#7f93ad':'#93a6bd';g.fillRect(i*30-6,H-h,28,h)}})});add(plane(1.3,1.25),m,[2.692,1.5,.9],{r:[0,-Math.PI/2,0],cast:false,recv:false,to:dayM});add(plane(1.36,1.30),m,[-3.275,1.52,4.82],{r:[0,Math.PI/2,0],cast:false,recv:false,to:dayM})}dayM.visible=false;
+const hearts6=F=>chGoal('The Queen '+'\u2665'.repeat(F.hp)+'\u2661'.repeat(3-F.hp));
+// one question, two or three answers
+function ask2(q,L){if(ff>1)return wait(.3).then(()=>0);$('ask2Q').textContent=q;const e=$('ask2');return new Promise(r=>{const done=i=>{if(e.hidden)return;e.hidden=true;r(i)};$('ask2A').replaceChildren(...L.map((t,i)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>done(i);return b}));e.hidden=false;wait(14).then(()=>done(0))})}
+async function chapSix(){await chCard(6);if(chap.n!==6)return;walkFrom(-.45,1.05,1.75);const N=run;dayM.visible=false;wrg.visible=true;water6.visible=true;water6.scale.setScalar(1);face.frown=.8;hp(3);
+  const g=bugs[QUEEN];breed(g,'queen');g.name='';g.st='off';g.g.visible=true;g.g.scale.setScalar(4.4);
+  const F=freeOn({step:step6,light:light6,st:'cut',q:V(1.95,1.45,-.35),qv:V(),yaw:0,hp:3,her:3,guard:1,t:0,a:0,dawn:0});chap.lock=true;chCut(true);chap.keep=false;swarmOn(F.q,V(.42,.34,.42),1.5);F.cam={p:V(.75,1.50,.55),l:V(1.95,1.40,-.35),f:44};$('fade').style.opacity=1;await fade(0,.4);
+  await queenSay('This was a quiet home. Then you bought a BAT.',2.9);if(chap.free!==F)return;say('It is MY plant.');await wait(1.7);await queenSay('Guards!',1.0);if(chap.free!==F)return;chCut(false);chap.lock=false;F.cam=null;hearts6(F);round6(F,1)}
+const SAY6=[null,['Her guards protect her','Hold Blow and blow her guards away.','Hold Space and blow her guards away.'],['She stings the floor','Get OUT of the red circle!','Get OUT of the red circle!'],['The water is her nest','Go to the plant. Hold Pour to empty it.','Go to the plant. Hold Space to empty it.']];
+function tool6(F,k){if(F.tool===k)return;F.tool=k;if(k==='fan'){hunt.kind='hands';batHeld=0;batTwist=0;bat.position.copy(BAT);bat.quaternion.copy(qe(0,Math.PI/2,0));fanG.visible=true;fanGrab();button('Blow','blow')}else{fanG.visible=false;for(const w of wind)w.m.visible=false;hunt.kind='bat';batHeld=batTwist=1;cable.visible=false;batLed.color.set(0x35ff6a);ledHalo.material.color.set(0x35ff6a);fanDrop();button('Swing','swing')}}
+function round6(F,n){F.n=n;F.press=()=>swing6(F);if(n===1){F.st='guard';F.guard=1;tool6(F,'fan');swarm.on||swarmOn(F.q,V(.42,.34,.42),1.5);swarm.mode='cloud'}else if(n===2){F.st='sting';F.left=BOSS.stings();F.t=1.6;tool6(F,'bat');swarmOff();sCut();hunt.shake=.03}else{F.st='pour';F.pop=0;F.t=0;tool6(F,'bat');button('Pour','pour')}tell('',SAY6[n][touch?1:2],3600);hearts6(F)}
+function light6(){const F=chap.free;if(!F)return;F.dawn+=((F.n||1)/3-F.dawn)*.004;kitP.intensity*=.25;bedP.position.set(2.1,1.6,.9);bedP.color.set(0xffa868);bedP.intensity=1.2+3*F.dawn;if(F.n===2){lampL.intensity*=.55;lampP.intensity*=.35;amb.intensity*=.7}}
+function swing6(F){if(F.cam&&F.st!=='nose'||sw||F.cd>0)return;if(F.tool==='fan')return;if(F.st==='pour'&&!F.div)return;
+  F.cd=.5;sSwish();sw={type:'hit',b:null,t:0,done:true,br:true,C:F.q.clone(),clap:false,dud:false,perfect:false};pl.aimT=.8;const d=Math.hypot(F.q.x-pl.x,F.q.z-pl.z);
+  if(F.div){if(F.div.t/F.div.T<.62)wait(.16).then(()=>hit6(F));else hint('Too early! Wait for red.',900)}else if(F.st==='stuck'){if(d<1.15)wait(.16).then(()=>hit6(F));else hint('Closer!',700)}else hint('She is too far away.',900)}
+function hit6(F){if(chap.free!==F||!(F.div||F.st==='stuck'))return;F.div=null;spP.copy(F.q);sZap();spT=.35;spark.visible=true;hunt.shake=.035;hunt.slow=.12;smoke(F.q);flash.position.copy(F.q);flash.material.color.set(0xbfe6ff);tween(.35,k=>flash.material.opacity=1-k,t=>t);
+  if(F.st==='pour'){F.pop++;F.qv.set(1.5,1.4,-1);hint('Back to the water!',1200);sChain(2+F.pop);button('Pour','pour');return}
+  F.hp--;hearts6(F);sChain(3+F.n);F.st='gap';F.t=2.2;F.next=F.n+1;F.qv.set((Math.random()-.5)*2,2,-2);hint(F.n===1?'ONE! She did not like that.':'TWO! Her crown is crooked.',1700)}
+function hurt6(F,spot,line){chOuch();bump(spot);if((F.falls||0)<3)chLose(BOSS.bite());F.her--;hp(F.her);hint(line,1500);if(F.her<1){F.her=3;F.falls=(F.falls||0)+1;if(F.falls<3)chLose(BOSS.out());(async()=>{const st=F.st;F.st='down';chap.lock=true;ringBtn(0);await fade(1,.25);say(F.falls>1&&chap.diff?'Too hard? Pause and pick Easy.':'She fell over. The Queen laughed.');await wait(1.8);say('');if(chap.free!==F)return;hp(3);F.div=null;chap.lock=false;if(st==='sting'||st==='stuck')spawn(-.45,1.05,1.75);F.st=st==='stuck'?'sting':st;if(F.st==='sting'){F.left=Math.max(1,BOSS.stings()-1);F.t=1.6}F.guard=Math.min(F.guard,.6);await fade(0,.3)})()}}
+// the Queen moves towards a point, and bobs
+function fly6(F,to,k,mx,dt){F.qv.addScaledVector(to.clone().sub(F.q),k*dt).multiplyScalar(Math.exp(-dt*3.4));const l=F.qv.length();if(l>mx)F.qv.multiplyScalar(mx/l);F.q.addScaledVector(F.qv,dt);F.q.y=Math.max(.06,F.q.y)}
+// she comes for the player. The ring closes and turns red when a swing will land
+function dive6(F,dt,miss){const d=F.div;d.t-=dt/(1+.2*Math.min(3,F.falls||0));const q=1-cl(d.t/d.T);fly6(F,body(-mix(.35,.12,q)*Math.cos(q*5),mix(1.75,1.48,q),mix(1.0,.42,q)),24,3,dt);ring.position.copy(F.q);ring.material.color.set(q>.38?0xff3a2a:0xffffff);ring.material.opacity=1;ring.scale.setScalar(1.3+2.4*(1-q));if(q>.38&&!d.told){d.told=1;tone(980,.12,.14,'square')}if(d.t<0){F.div=null;F.qv.set(0,1.5,-1.5);miss()}}
+function step6(dt){const F=chap.free,g=bugs[QUEEN];F.cd=(F.cd||0)-dt;F.t-=dt;wriggle();swarmStep(dt);let on=false,goal=null,label='',buzz=.5;const away=body(.9*Math.sin(T*.5),1.62+.1*Math.sin(T*1.3),1.7);away.x=cl(away.x,-2.3,2.3);away.z=cl(away.z,-1.1,2.4);
+  if(F.st==='cut'||F.st==='down'){fly6(F,F.st==='cut'?V(1.95,1.45+.03*Math.sin(T*2),-.35):away,8,1,dt)}
+  else if(F.st==='gap'){fly6(F,V(1.7,1.9,-.6),9,2.4,dt);meter();if(F.t<0)round6(F,F.next)}
+  else if(F.st==='guard'){if(F.div)dive6(F,dt,()=>{hurt6(F,'brow','She got her. The guards are back!');F.guard=.7;tool6(F,'fan');swarmOn(F.q,V(.42,.34,.42),1.5)});
+    else{fly6(F,away,7,.9,dt);const a=Math.atan2(F.q.x-pl.x,F.q.z-pl.z),d=Math.hypot(F.q.x-pl.x,F.q.z-pl.z);on=held()&&F.tool==='fan';if(!inp.drag&&T-F.look>.7)pl.cy+=wrap(a-pl.cy)*(1-Math.exp(-dt*(on?6:2.2)));
+      const inWind=on&&d<2.9&&Math.abs(wrap(a-pl.cy))<.55;F.guard=cl(F.guard+(inWind?-dt/BOSS.guard():dt/9));swarm.c.copy(F.q);const r=.42+.55*(1-F.guard);swarm.r.set(r,r*.7,r);if(inWind)swarm.c.addScaledVector(V(Math.sin(pl.cy),0,Math.cos(pl.cy)),.5*(1-F.guard));meter('Guards',F.guard);ring.position.copy(F.q);ring.material.color.set(0xffffff);ring.material.opacity=.7;ring.scale.setScalar(2.2);
+      if(F.guard<=0){swarmBurst(F.q.clone().add(V(Math.sin(pl.cy)*3,1,Math.cos(pl.cy)*3)));wait(1.2).then(()=>chap.free===F&&F.st!=='guard'||F.div?swarmOff():0);meter();tool6(F,'bat');F.div={t:BOSS.dive()+.7,T:BOSS.dive()+.7};hint(touch?'She is alone! Tap Swing when the ring is red!':'She is alone! Press Space when the ring is red!',1700)}}}
+  else if(F.st==='sting'){if(!F.mark){fly6(F,body(.2*Math.sin(T),1.95,.9),14,2.2,dt);if(F.t<0){F.mark=push(V(cl(pl.x+pl.vx*.25,-2.5,2.5),0,cl(pl.z+pl.vz*.25,-1.2,2.5)));F.t=F.T=BOSS.warn()+.25*Math.min(3,F.falls||0);stingM.position.x=F.mark.x;stingM.position.z=F.mark.z;tone(420,F.T,.10,'sawtooth',0,980)}}
+    else{const q=1-F.t/F.T;stingM.material.opacity=.35+.35*Math.abs(Math.sin(q*q*22));stingM.scale.setScalar(1);const top=V(F.mark.x,q<.8?2.15:mix(2.15,.08,(q-.8)/.2),F.mark.z);if(q>.8){F.q.copy(top);F.qv.set(0,0,0)}else fly6(F,top,26,4,dt);
+      if(F.t<=0){const d=Math.hypot(F.mark.x-pl.x,F.mark.z-pl.z);noise(.16,150,2,'lowpass');hunt.shake=.03;stingM.material.opacity=0;F.mark=null;F.t=.9;if(d<.47){hurt6(F,(F.left%2?'armL':'armR'),'Stung! Walk out of the circle.')}else{F.left--;sChain(BOSS.stings()-F.left);if(F.left<1&&F.st==='sting'){F.st='stuck';F.t=BOSS.stuck();hint('She is stuck in the floor! HIT HER!',1800)}else hint(['Missed!','Too slow, Your Majesty.'][F.left%2],800)}}}}
+  else if(F.st==='stuck'){F.q.y=.09+.02*Math.sin(T*40);goal=[F.q.x,F.q.z];label='Hit her!';ring.position.copy(F.q);ring.material.color.set(0xff3a2a);ring.material.opacity=1;ring.scale.setScalar(1.6);buzz=.9;if(F.t<0){F.st='sting';F.left=2;F.t=1;hint('She got free!',1200)}}
+  else if(F.st==='pour'){const at=[1.92,-.66],by=nearTo(at[0],at[1],.62);if(F.div)dive6(F,dt,()=>{hurt6(F,'cheekR',touch?'Bitten! Let go, then tap when it is red.':'Bitten! Let go, then press when it is red.');F.pop++;button('Pour','pour')});
+    else{fly6(F,V(1.3+.5*Math.sin(T*1.1),1.9,.2+.4*Math.cos(T)),10,1.6,dt);goal=at;label='Pour it out';if(by){goal=null;if(!sw&&F.cd<0&&holdHere(F,'pour',BOSS.pour(),dt,k=>{noise(.2,260+400*Math.random(),1.1,'lowpass');tone(150+Math.random()*160,.12,.09,'sine',0,90);water6.scale.setScalar(Math.max(.05,1-k));wrg.visible=k<.75}))F.st='wet';else{meter('Water',1-(F.done||0));if(F.pop<2&&F.done>[.3,.68][F.pop]){F.div={t:BOSS.dive()+.3,T:BOSS.dive()+.3};ringBtn(0);button('Swing','swing');hint('LET GO! She is coming!',1300)}}}else ringBtn(0)}
+    if(F.st==='wet'){water6.visible=wrg.visible=false;meter();nose6(F)}}
+  else if(F.st==='nose')nosy6(F,dt);
+  if(F.st!=='sting')stingM.material.opacity*=.8;fanStep(dt,on,F.tool==='fan');
+  F.noTurn=!goal;guide1(F,goal,label,dt);
+  if(F.st!=='nose'){F.yaw+=wrap(Math.atan2(pl.x-F.q.x,pl.z-F.q.z)-F.yaw)*(1-Math.exp(-dt*6));g.g.position.copy(F.q);g.g.quaternion.slerp(qe(F.st==='stuck'?1.1:-.12,F.yaw,0),1-Math.exp(-dt*9))}wingsDo(g.w,!F.still);
+  const d=F.q.distanceTo(body(0,1.4,0));F.buzz=[F.still?0:Math.exp(-d*.6)*.22*buzz,cl(((F.q.x-pl.x)*-Math.cos(pl.cy)+(F.q.z-pl.z)*Math.sin(pl.cy))/(d+.3),-1,1)*.8,.62]}
+/* ---- right before her eyes ---- */
+async function nose6(F){F.st='wait';F.press=null;chap.lock=true;chGoal('');hint('The nest is gone.',1500);sCloth();await wait(1.6);if(chap.free!==F)return;await fade(1,.2);if(chap.free!==F)return;tool6(F,'bat');hunt.kind='hands';batHeld=batTwist=0;bat.position.copy(BAT);bat.quaternion.copy(qe(0,Math.PI/2,0));fanDrop();spawn(-1.45,1.25,.9);settle();F.still=false;F.cam={p:body(.05,1.52,.80),l:headPt(0,1.50,.06),f:40};F.camK=.99;F.from=F.cam.p;F.fromL=F.cam.l;F.fromF=40;bugs[QUEEN].g.scale.setScalar(2.7);button('Slap','slap');F.nt=0;F.st='nose';F.ns='fly';F.t=2.4;await fade(0,.3);hint('Where is she?',1500)}
+function nosy6(F,dt){const g=bugs[QUEEN],tip=headPt(0,1.512,.142);F.cam.p=body(.05,1.53,.80);F.cam.l=headPt(0,1.50,.06);
+  if(F.ns==='fly'){F.still=false;const t=T*2;const c=F.t<.7?tip.clone().add(V(0,.03,0)):headPt(.22*Math.sin(t),1.55+.06*Math.sin(t*1.7),.24);fly6(F,c,30,2.4,dt);look.t.copy(F.q);if(F.t<0){F.ns='sit';F.still=true;F.t=F.T=BOSS.nose()+(F.nt?.4*Math.min(4,F.nt):.9);sClick();hint(touch?'On her nose. NOW! Tap Slap!':'On her nose. NOW! Press Space!',1500)}}
+  else if(F.ns==='sit'){F.q.copy(tip);look.t.copy(tip);ring.position.copy(tip);ring.material.color.set(0xff3a2a);ring.material.opacity=1;ring.scale.setScalar(.7+1.3*cl(F.t/F.T));if(F.t<0){F.nt++;F.ns='fly';F.t=2;F.still=false;F.qv.set(0,1.5,.4);chOuch();bump('nose');if(F.nt<4)chLose(BOSS.bite());hint('She bit her on the NOSE. Again!',1500)}}
+  F.press=()=>{if(F.ns==='fly'){hint('Not yet. Wait until she lands.',900);sSwish();return}if(F.ns!=='sit')return;F.ns='dead';ring.material.opacity=0;queenDead(F)};
+  g.g.position.copy(F.q);const y=P.yaw+Math.PI;g.g.quaternion.slerp(qe(F.still?.5:-.1,y,0),1-Math.exp(-dt*10))}
+async function queenDead(F){const N=run;hunt.slow=.25;moveHand('R',nearNose,.09,V(),t=>t*t);await wait(.10);sSlap();noise(.3,120,2.4,'lowpass');flinch.v+=6;hunt.shake=.05;face.shut=1;bugs[QUEEN].g.visible=false;const p=headPt(0,1.51,.15);smear(p,bdir(0,.5,1),1,'nose');F.hp=0;chap.crowned=true;await wait(.5);moveHand('R',rest(-1),.8);await wait(.6);face.shut=0;face.frown=0;say('...');await wait(1.2);say('Got you, Your Majesty.');to(face,'smile',.9,.6);sWin();await wait(2.6);say('');if(run!==N||chap.free!==F)return;hp();await fade(1,.6);morning()}
+const nearNose=()=>mk(headPt(-.075,1.44,.155),headDir(.45,.9,-.15),headDir(.25,0,-1),bdir(-.8,-.7,.1),[.1,.08,.1,.14],.1);
+
+/* ---- nine o'clock ---- */
+function callTV(){const g=tvG,W=640,H=360,c=chap.tvCall,t=T;g.fillStyle='#cfd9df';g.fillRect(0,0,W,H);g.fillStyle='#aebfca';g.fillRect(0,250,W,110);
+  // his office: a tall window, a sign, and a plant that nobody looks after
+  g.fillStyle='#9fd0ea';g.fillRect(40,34,170,170);g.fillStyle='#7f97ab';for(let i=0;i<5;i++)g.fillRect(46+i*33,204-50-(i*47)%70,26,50+(i*47)%70);g.strokeStyle='#f4f1ea';g.lineWidth=8;g.strokeRect(40,34,170,170);g.fillStyle='#24323a';g.font='400 24px "Lilita One",sans-serif';g.textAlign='center';g.fillText('QUIET NIGHTS HOTEL',455,52);
+  g.fillStyle='#b9633f';g.beginPath();g.moveTo(520,300);g.lineTo(600,300);g.lineTo(588,360);g.lineTo(532,360);g.fill();g.fillStyle='#4c7d3f';for(let i=0;i<7;i++){g.save();g.translate(560,302);g.rotate((i-3)*.34+.03*Math.sin(t*1.3+i));g.beginPath();g.ellipse(0,-56,13,58,0,0,7);g.fill();g.restore()}
+  if(c.bugs)for(let i=0;i<c.bugs;i++){const x=560+80*Math.sin(t*2.1+i*1.7)+30*Math.sin(t*5+i),y=210+70*Math.sin(t*1.7+i*2.3);g.fillStyle='#1c1512';g.beginPath();g.ellipse(x,y,5,2.6,t+i,0,7);g.fill();g.fillStyle='#ffffff88';g.beginPath();g.ellipse(x,y-4,5,2,Math.sin(t*60)*.5,0,7);g.fill()}
+  const x=320+3*Math.sin(t*.9),y=172+2*Math.sin(t*1.5)+(c.jolt||0)*10,talk=c.talk?Math.abs(Math.sin(t*11))*Math.abs(Math.sin(t*3.7)):0;g.fillStyle='#2f3f63';g.beginPath();g.moveTo(170,360);g.quadraticCurveTo(190,268,290,256);g.lineTo(350,256);g.quadraticCurveTo(450,268,470,360);g.fill();g.fillStyle='#f4f1ea';g.beginPath();g.moveTo(286,256);g.lineTo(354,256);g.lineTo(320,322);g.fill();g.fillStyle='#c9553f';g.beginPath();g.moveTo(312,264);g.lineTo(328,264);g.lineTo(334,330);g.lineTo(320,344);g.lineTo(306,330);g.fill();
+  g.fillStyle='#b97f58';g.fillRect(296,y+44,48,46);g.fillStyle='#cf966c';g.beginPath();g.ellipse(x,y,62,76,0,0,7);g.fill();g.beginPath();g.ellipse(x-62,y+4,10,17,0,0,7);g.ellipse(x+62,y+4,10,17,0,0,7);g.fill();g.fillStyle='#3a2b24';g.beginPath();g.ellipse(x,y-52,64,34,0,Math.PI,0);g.fill();g.fillRect(x-64,y-54,9,34);g.fillRect(x+55,y-54,9,34);
+  const bl=Math.sin(t*1.1)>.985||c.shut;g.strokeStyle='#23292e';g.lineWidth=5;for(const s of[-1,1]){g.fillStyle='#fff';g.beginPath();g.ellipse(x+s*26,y-8,16,bl?2:13,0,0,7);g.fill();if(!bl){g.fillStyle='#2c1c14';g.beginPath();g.arc(x+s*26+(c.side||0)*7,y-7,6,0,7);g.fill()}g.beginPath();g.arc(x+s*26,y-8,20,0,7);g.stroke()}g.beginPath();g.moveTo(x-6,y-8);g.lineTo(x+6,y-8);g.stroke();g.fillStyle='#b97f58';g.beginPath();g.ellipse(x,y+14,8,11,0,0,7);g.fill();g.fillStyle='#5a241c';g.beginPath();g.ellipse(x,y+42,20-5*talk,3+13*talk,0,0,7);g.fill();
+  if(c.hand){g.fillStyle='#cf966c';g.beginPath();g.ellipse(x+58,y+52,26,17,-.6,0,7);g.fill();g.lineWidth=30;g.strokeStyle='#2f3f63';g.beginPath();g.moveTo(462,350);g.lineTo(x+74,y+66);g.stroke()}
+  if(c.splat){g.fillStyle='#b3101a';g.beginPath();g.ellipse(388,212,5,3,.4,0,7);g.fill()}
+  g.fillStyle='#0b1a20c0';g.fillRect(0,328,W,32);g.fillStyle='#fff';g.font='800 19px Nunito,sans-serif';g.textAlign='left';g.fillText('Mr. Bose, Quiet Nights Hotel',16,350);g.textAlign='right';g.fillText('9:0'+Math.min(9,c.min||0)+' am',W-16,350);g.textAlign='left';tvT.needsUpdate=true}
+const he=async(t,s=2.6)=>{const c=chap.tvCall;c.talk=1;say(t);for(let i=0;i<5;i++)tone(150+Math.random()*50,.10,.06,'triangle',i*.13,130);await wait(s);if(chap.tvCall)chap.tvCall.talk=0;say('')},she=async(t,s=2.2)=>{say(t);await wait(s);say('')};
+function dawnStep(dt){tvL.intensity=16;lamp.on=.15;amb.color.set(0xfff0dc);amb.intensity=2.1;moon.intensity=0;kitP.intensity=0;bedP.position.set(2.2,1.7,.9);bedP.color.set(0xffc98f);bedP.intensity=9;swarmStep(dt)}
+async function morning(){const me=chap.free;freeOff();hunt.on=false;document.body.classList.remove('hunting');bugs.forEach(b=>{b.st='off';b.g.visible=false});stingM.material.opacity=0;ring.material.opacity=0;swarmOff();fanG.visible=false;$('chHud').hidden=true;chCut(true);const N=run,left=sleepLeft(6),poor=left<110,great=left>190;
+  $('fade').style.opacity=1;$('cardN').textContent='Monday';$('cardT').textContent='9:00 am';$('cardA').textContent='The interview';$('cardS').textContent=`She slept ${mins(left)}.`;$('chCard').hidden=false;[523,659,784].forEach((f,i)=>tone(f,.5,.12,'triangle',.2+i*.16));await new Promise(r=>{chCard.r=r;wait(2.6).then(r)});$('chCard').hidden=true;if(run!==N)return;
+  chCut(true);act={kind:'cut',step:dawnStep};cam.free=false;lightStage(0);chap.tvOff=false;chap.tvCall={talk:0,min:0,bugs:0};dayM.visible=true;seat();paused=1;P.pitch=-.05;moveHand('R',lap(-1),.1);moveHand('L',lap(1),.1);pad.visible=false;padT.p.set(SX+.29,.475,.20);padT.q.copy(qe(0,.35,0));pad.visible=true;look.t.set(-.1,1.28,2.87);mos.visible=false;mo.mode='act';mo.loud=0;mo.c=V(0,-5,0);mo.p.copy(mo.c);face.smile=great?.8:.3;face.shut=poor?.45:0;settle();
+  const tv=(d=0)=>shot([.30,1.50,-1.0],[-.12,1.20,2.9],d?40:46,d),her=()=>{shot([.20,1.22,1.30],[-.30,1.04,.04],30);shot([.10,1.20,1.16],[-.30,1.05,.05],28,6)};
+  tv();await fade(0,.5);await he('Good morning! So. Tell me about yourself.');her();chCut(false);const a=await ask2('What does she say?',['I never give up.','I am good at night work.','I am very, very tired.']);if(run!==N)return;chCut(true);
+  tv();chap.tvCall.min=1;await he(['Never? We will see about that.','Night work! Interesting.','I like honest people.'][a],2.3);
+  if(poor){her();to(face,'shut',1,.5);to(P,'tilt',.22,1.2);await wait(1.7);say('Zzz');await wait(1.2);tone(300,.2,.1);tv();await he('Hello? Are you asleep?',1.9);her();to(face,'shut',.35,.1);to(P,'tilt',0,.2);flinch.v+=3;await she('I was closing my eyes to think.',2.2);tv()}
+  chap.tvCall.side=.6;await he('Sorry. What is that on your FACE?',2.5);her();to(face,'smile',.9,.5);await she('Someone I used to live with.',2.4);tv();chap.tvCall.min=3;await he(`And ${chap.bumps>4?'all those bites':'last night'}? What happened?`,2.4);her();await she(great?'I blew an army out of the window, and beat their Queen.':'A fan. A bat. A Queen. I won.',2.9);if(run!==N)return;
+  // it goes quiet. And then it does not
+  tv();const c=chap.tvCall;c.side=0;await wait(1.0);mo.loud=.5;c.bugs=1;tone(560,1.2,.09,'sawtooth',0,640);say('Zzz');await wait(1.2);c.side=1;await wait(.7);say('');c.hand=1;c.shut=1;c.jolt=1;sSlap();mo.loud=0;c.splat=1;await wait(.35);c.jolt=0;c.shut=0;await wait(.9);c.side=0;c.hand=0;
+  await he('You are hired. Can you start TODAY?',2.5);her();face.frown=.3;await she('Why? What is the problem?',1.9);tv();c.bugs=5;await he('Four hundred beds. No guest has slept since Friday.',3.0);shot([-.02,1.36,1.0],[-.02,1.26,2.9],38,3);c.bugs=16;mo.loud=.6;await he('It started on Floor 47.',2.6);if(run!==N)return;her();face.frown=0;to(face,'smile',1,.4);look.t.copy(BAT);look.speed=6;mo.loud=0;await wait(.9);await she('I will bring my bat.',2.2);sCut();$('fade').style.transitionDuration='0s';$('fade').style.opacity=1;await wait(.6);if(run!==N)return;act=null;chap.tvCall=null;dayM.visible=false;chEnd()}
 
 // ===== src/12-rig-view.js =====
 /* ============================================================
@@ -2631,8 +3014,8 @@ $('rigb').onclick=()=>{rigOn=!rigOn;$('rigb').setAttribute('aria-pressed',rigOn)
 
 /* go: build both lighting set-ups now, so nothing stutters later */
 for(const h of[1,0]){lightStage(h);renderer.compile(scene,camera)}
-reset();drawTV(0);chClear();
-nightRow();window.__g={way1,ROAM,POT,get bz(){return bz},get AC(){return AC},get near(){return camera.near},chap,mozz,hearts3:()=>flyHp(),startChap,chMenu,SPOT3,NEST,PHONE,BOX,swarm,darkHit,work,PLACES,setPlace,workOpen,takeJob,jobEnd,offers,ROOMS,PASS,roomAt,camWalls,pauseOn,pauseOff,playing,get halt(){return halt},gear,useGear,gearDrop,props,knock,smash,bill,vigil,lastShow,lastBegin,packLast,readLast,waveRules,waveBugs,duel,duelBegin,duelShow,packRun,readRun,dareIn,get ghost(){return ghost},openCert,licence,level,todo,titles,photoOf:()=>photo,interlude,tvAct,bedAct,steerIn,race,get act(){return act},set skipQuiet(v){skipQuiet=v},setNight,save,NIGHTS,win,lose,queenIn,ls:lightStage,hunt,pl,inp,K,bugs,strike,hop,quick,alive,cand:()=>candidate(),aimPoint,solids,SPOTS,climbs,free,P,cam,face,look,hand,feet,mo,lamp,shot,tick,drawTV,renderer,scene,camera,story,goBat,goHands,bones,orbit,get T(){return T},stop:false,render:()=>{drawTV(.05);if(rigOn)rigDraw();renderer.render(scene,camera)}};
+reset();drawTV(0);chClear();setDiff(chap.diff);
+nightRow();window.__g={get bossy(){return bugs[QUEEN]},setDiff,smear,smoke,mark,bump,clean,marks,cliff,held,sleepLeft,PATH5,SUS,STOP5,JOBS4,leverG,way1,ROAM,POT,get bz(){return bz},get AC(){return AC},get near(){return camera.near},chap,mozz,hearts3:()=>flyHp(),startChap,chMenu,SPOT3,NEST,PHONE,BOX,swarm,darkHit,work,PLACES,setPlace,workOpen,takeJob,jobEnd,offers,ROOMS,PASS,roomAt,camWalls,pauseOn,pauseOff,playing,get halt(){return halt},gear,useGear,gearDrop,props,knock,smash,bill,vigil,lastShow,lastBegin,packLast,readLast,waveRules,waveBugs,duel,duelBegin,duelShow,packRun,readRun,dareIn,get ghost(){return ghost},openCert,licence,level,todo,titles,photoOf:()=>photo,interlude,tvAct,bedAct,steerIn,race,get act(){return act},set skipQuiet(v){skipQuiet=v},setNight,save,NIGHTS,win,lose,queenIn,ls:lightStage,hunt,pl,inp,K,bugs,strike,hop,quick,alive,cand:()=>candidate(),aimPoint,solids,SPOTS,climbs,free,P,cam,face,look,hand,feet,mo,lamp,shot,tick,drawTV,renderer,scene,camera,story,goBat,goHands,bones,orbit,get T(){return T},stop:false,render:()=>{drawTV(.05);if(rigOn)rigDraw();renderer.render(scene,camera)}};
 if(!window.__manual)requestAnimationFrame(t=>{last=t;requestAnimationFrame(frame)});
 $('start').disabled=false;$('start').textContent='Start the story';$('quick').hidden=false;chRow();
 $('start').onclick=()=>{chap.lost=0;startChap(1)};
